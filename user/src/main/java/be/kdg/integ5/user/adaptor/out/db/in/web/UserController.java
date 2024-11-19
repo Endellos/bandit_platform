@@ -2,7 +2,7 @@ package be.kdg.integ5.user.adaptor.out.db.in.web;
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
 import be.kdg.integ5.user.port.UserDemographicUseCase;
-import be.kdg.integ5.user.port.UserSignUpUseCase;
+import be.kdg.integ5.user.port.out.UserSignUpUseCase;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;

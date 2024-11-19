@@ -1,7 +1,7 @@
 package be.kdg.integ5.user.adaptor.out.db;
 import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.User;
-import be.kdg.integ5.user.port.UserUpdatePort;
+import be.kdg.integ5.user.port.out.UserUpdatePort;
 import be.kdg.integ5.user.port.out.UserCreatePort;
 import be.kdg.integ5.user.port.out.UserLoadPort;
 import org.springframework.stereotype.Repository;
@@ -58,16 +58,11 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
 
     @Override
     public void updateDemographicData(UUID userId, String country, LocalDate birth, Gender gender) {
-        // Use the provided userId to find the user
         JpaUserEntity jpaUserEntity = userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("User with ID " + userId + " not found"));
-
-        // Update the demographic fields
         jpaUserEntity.setCountry(country);
         jpaUserEntity.setBirthDate(birth);
         jpaUserEntity.setGender(gender);
-
-        // Save the updated user entity
         userRepository.save(jpaUserEntity);
     }
 

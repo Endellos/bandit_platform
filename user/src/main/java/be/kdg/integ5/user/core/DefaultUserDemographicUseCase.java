@@ -2,7 +2,7 @@ package be.kdg.integ5.user.core;
 import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.UserDemographicUseCase;
-import be.kdg.integ5.user.port.UserUpdatePort;
+import be.kdg.integ5.user.port.out.UserUpdatePort;
 import be.kdg.integ5.user.port.out.UserLoadPort;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;

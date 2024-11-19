@@ -1,4 +1,4 @@
-package be.kdg.integ5.user.port;
+package be.kdg.integ5.user.port.out;
 
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 

@@ -1,6 +1,4 @@
 package be.kdg.integ5.user.adaptor.out.db;
-
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -37,12 +35,4 @@ public class UserAchievementActivity {
 
     @Column(name = "achievement_timestamp")
     private LocalDateTime achievementTimestamp;
-
-
-
-
-
-
-
-
 }
