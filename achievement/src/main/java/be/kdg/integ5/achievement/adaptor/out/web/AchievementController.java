@@ -1,4 +1,4 @@
-package be.kdg.integ5.achievement.adaptor.out.db.in.web;
+package be.kdg.integ5.achievement.adaptor.out.web;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
