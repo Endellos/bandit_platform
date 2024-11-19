@@ -14,6 +14,8 @@
       volumes:
         - ./mysql/data:/var/lib/mysql
 
+
+
     app_rabbitmq:
       image: rabbitmq:3.13.7-management-alpine
       environment:
@@ -44,6 +46,8 @@
       networks:
         - kc
 
+
+
     idp_keycloak:
       image: quay.io/keycloak/keycloak:25.0.5
       environment:
@@ -70,4 +74,3 @@
     backend:
       name: back-network
       driver: bridge
-

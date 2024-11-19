@@ -1,41 +1,36 @@
 package be.kdg.integ5.user.adaptor.out.db.in.web;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import be.kdg.integ5.user.core.commands.UserSignUpCommand;
+import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
+import be.kdg.integ5.user.port.UserDemographicUseCase;
+import be.kdg.integ5.user.port.UserSignUpUseCase;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/user")
 public class UserController {
 
+    private final UserSignUpUseCase userSignUpUseCase;
+    private final UserDemographicUseCase userUpdateDemographicUseCase;
 
 
-
-    //http://localhost:8092/api/user
-    @GetMapping
-    public String hello() {
-        return "Hello, User!";
+    public UserController(UserSignUpUseCase userSignUpUseCase, UserDemographicUseCase userUpdateDemographicUseCase) {
+        this.userSignUpUseCase = userSignUpUseCase;
+        this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
     }
 
-
-
-    //player
-    public ResponseEntity<HttpStatus> addNewUser() {
-        return new ResponseEntity<>(HttpStatus.CREATED);
+    @PostMapping("/signup")
+    public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
+        userSignUpUseCase.signUp(userSignUpCommand);
     }
 
-    //player
-    public ResponseEntity<HttpStatus> updateUser() {
-        return new ResponseEntity<>(HttpStatus.OK);
+    @PutMapping("/update-demographics")
+    public void updateUserDemographics(@RequestBody UserUpdateDemographicCommand userUpdateDemographicCommand) {
+        userUpdateDemographicUseCase.updateDemographicData(
+                UUID.fromString(userUpdateDemographicCommand.userId()),
+                userUpdateDemographicCommand.country(),
+                userUpdateDemographicCommand.birthDate(),
+                userUpdateDemographicCommand.gender());
     }
-
-    //player
-    public ResponseEntity<HttpStatus> fetchUserProfile() {
-        return new ResponseEntity<>(HttpStatus.OK);
-    }
-
-
-
-
 }

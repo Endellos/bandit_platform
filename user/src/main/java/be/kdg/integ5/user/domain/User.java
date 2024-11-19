@@ -11,6 +11,8 @@ public class User {
 
     private UUID userId;
     private String username;
+    private Gender gender;
+    private String email;
     private String firstName;
     private String lastName;
     private int gamesPlayed;
@@ -22,7 +24,6 @@ public class User {
     private List<User> friends = new ArrayList<>();
     private List<Game> favoriteGames = new ArrayList<>();
     private List<Achievement> achievements = new ArrayList<>();
-
 
     public void addFriend(User friend) {
         if (!friends.contains(friend)) {

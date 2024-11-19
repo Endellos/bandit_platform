@@ -1,0 +1,28 @@
+###
+### Sign up
+POST http://localhost:8090/api/user/signup
+Content-Type: application/json
+
+{
+  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "username": "johndoe",
+  "email": "johndoe@example.com",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+###
+### update the information of the user
+
+PUT http://localhost:8090/api/user/update-demographics
+Content-Type: application/json
+
+{
+  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "country": "USA",
+  "birthDate": "1990-05-20",
+  "gender": "MALE"
+}
+
+
+
