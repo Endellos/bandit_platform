@@ -30,4 +30,11 @@ GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174001
 Content-Type: application/json
 
 ###
+POST http://localhost:8090/api/user/add-friend
+Content-Type: application/json
+
+{
+  "inviterUsername": "alexsmith",
+  "friendUsername": "janedoe"
+}
 

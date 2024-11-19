@@ -1,7 +1,10 @@
 package be.kdg.integ5.user.domain;
+
 import lombok.Getter;
 import lombok.Setter;
+
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -25,10 +28,15 @@ public class User {
     private List<Game> favoriteGames = new ArrayList<>();
     private List<Achievement> achievements = new ArrayList<>();
 
-    public void addFriend(User friend) {
+    public FriendShipActivity addFriend(User friend) {
         if (!friends.contains(friend)) {
+            final FriendShipActivity friendShipActivity = new FriendShipActivity(userId, friend.getUserId(), username, friend.getUsername(), LocalDateTime.now(), LinkingAction.CONNECT);
             friends.add(friend);
+            return friendShipActivity;
         }
+        return null;
+
+
     }
 
     public void removeFriend(User friend) {
