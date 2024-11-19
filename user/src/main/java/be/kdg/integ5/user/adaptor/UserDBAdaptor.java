@@ -1,4 +1,6 @@
-package be.kdg.integ5.user.adaptor.out.db;
+package be.kdg.integ5.user.adaptor;
+import be.kdg.integ5.user.adaptor.UserRepository;
+import be.kdg.integ5.user.adaptor.db.JpaUserEntity;
 import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.out.UserUpdatePort;
@@ -52,6 +54,8 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
         user.setRating(jpaUserEntity.getRating());
         user.setGamesLost(jpaUserEntity.getGamesLost());
         user.setGamesWon(jpaUserEntity.getGamesWon());
+        user.setGender(jpaUserEntity.getGender());
+        user.setUsername(jpaUserEntity.getUsername());
         return user;
     }
 

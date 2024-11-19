@@ -1,4 +1,4 @@
-package be.kdg.integ5.user.adaptor.out.db;
+package be.kdg.integ5.user.adaptor.db;
 import be.kdg.integ5.user.domain.Gender;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -19,7 +19,7 @@ public class JpaUserEntity {
     @Column(name = "user_id")
     private UUID id;
 
-    @Column(name = "username")
+    @Column(name = "username", unique = true)
     private String username;
 
     @Enumerated(EnumType.STRING)

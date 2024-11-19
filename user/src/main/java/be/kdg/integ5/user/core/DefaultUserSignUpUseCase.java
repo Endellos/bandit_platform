@@ -1,7 +1,7 @@
 package be.kdg.integ5.user.core;
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 import be.kdg.integ5.user.domain.User;
-import be.kdg.integ5.user.port.out.UserSignUpUseCase;
+import be.kdg.integ5.user.port.in.UserSignUpUseCase;
 import be.kdg.integ5.user.port.out.UserCreatePort;
 import be.kdg.integ5.user.port.out.UserLoadPort;
 import jakarta.transaction.Transactional;

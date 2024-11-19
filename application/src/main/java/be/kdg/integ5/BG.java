@@ -9,9 +9,9 @@ import org.springframework.context.annotation.FilterType;
 @ComponentScan(excludeFilters = {
         @ComponentScan.Filter(type = FilterType.REGEX, pattern="be.kdg.integ5.*.*Application")
 })
-public class CompleteApplication {
+public class BG {
 
     public static void main(String[] args) {
-        SpringApplication.run(CompleteApplication.class, args);
+        SpringApplication.run(BG.class, args);
     }
 }

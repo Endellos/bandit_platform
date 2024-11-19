@@ -1,0 +1,26 @@
+POST http://localhost:8090/api/store/uploadGameMetadata
+Content-Type: application/json
+
+{
+  "name": "Chess",
+  "description": "Classic strategy board game",
+  "genre": "SIMULATION",
+  "price": 19.99,
+  "releaseDate": "2024-01-01",
+  "rating": 4.5,
+  "ageLimit": 8
+}
+
+
+####
+POST http://localhost:8090/api/store/uploadGameJarFile
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="file"; filename="javafx-swt.jar"
+Content-Type: application/java-archive
+
+< store/build/libs/javafx-swt.jar
+------Boundary--
+###
+

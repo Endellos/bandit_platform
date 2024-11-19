@@ -1,5 +1,5 @@
 package be.kdg.integ5.user.adaptor.out.db.in.listener;
-import be.kdg.integ5.user.port.out.UserSignUpUseCase;
+import be.kdg.integ5.user.port.in.UserSignUpUseCase;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import java.util.Map;
