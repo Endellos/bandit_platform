@@ -5,8 +5,6 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import java.sql.Types;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -17,15 +15,16 @@ public class JpaUserEntity {
 
     @Id
     @JdbcTypeCode(Types.VARCHAR)
+    @Column(name = "user_id")
     private UUID id;
 
-    @Column(name = "email_as_username")
+    @Column(name = "email_as_username", nullable = false)
     private String username;
 
-    @Column(name = "first_name")
+    @Column(name = "first_name", nullable = false)
     private String firstName;
 
-    @Column(name = "last_name")
+    @Column(name = "last_name", nullable = false)
     private String lastName;
 
     @Column(name = "birth_date")
@@ -34,33 +33,16 @@ public class JpaUserEntity {
     @Column(name = "country")
     private String country;
 
-    @Column(name = "games_played")
+    @Column(name = "games_played", nullable = false)
     private int gamesPlayed;
 
-    @Column(name = "games_won")
+    @Column(name = "games_won", nullable = false)
     private int gamesWon;
 
-    @Column(name = "games_lost")
+    @Column(name = "games_lost", nullable = false)
     private int gamesLost;
 
-    @Column(name = "rating")
+    @Column(name = "rating", nullable = false)
     private double rating;
-
-    @ManyToMany
-    @JoinTable(
-            name = "players_friends",
-            joinColumns = @JoinColumn(name = "player_id"),
-            inverseJoinColumns = @JoinColumn(name = "friend_id")
-    )
-    private List<JpaUserEntity> friends = new ArrayList<>();
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "owner_id")
-    private List<JpaGameEntity> favoriteGames = new ArrayList<>();
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "owner_id")
-    private List<JpaAchievementEntity> achievements = new ArrayList<>();
-
 
 }
