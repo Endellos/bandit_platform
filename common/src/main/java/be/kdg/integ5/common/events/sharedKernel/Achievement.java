@@ -1,4 +1,4 @@
-package be.kdg.integ5.user.domain;
+package be.kdg.integ5.common.events.sharedKernel;
 import lombok.Data;
 import java.util.UUID;
 

@@ -1,4 +1,6 @@
 package be.kdg.integ5.user.adaptor.db;
+
+import be.kdg.integ5.user.domain.Friend;
 import be.kdg.integ5.user.domain.FriendShipActivity;
 import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.User;
@@ -16,10 +18,12 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
+    private final FriendRepository friendRepository;
 
-    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository) {
+    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, FriendRepository friendRepository) {
         this.userRepository = userRepository;
         this.friendshipActivityRepository = friendshipActivityRepository;
+        this.friendRepository = friendRepository;
     }
 
     @Override
@@ -43,6 +47,43 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
 
     @Override
     public User loadUser(UUID userId) {
+        List<JpaFriendshipActivityEntity> jpaFriendshipActivities = friendshipActivityRepository.findAllByInviterId(userId);
+        List<UUID> friends = new ArrayList<>();
+
+        for (JpaFriendshipActivityEntity jpaFriendshipActivity : jpaFriendshipActivities) {
+            friends.add(jpaFriendshipActivity.getInviteeId());
+        }
+
+        for (UUID friendId : friends) {
+            JpaUserEntity jpaUserEntity = userRepository.findById(friendId).orElseThrow();
+            Friend friend = new Friend();
+            friend.setUserId(jpaUserEntity.getId());
+            friend.setUsername(jpaUserEntity.getUsername());
+            friend.setGender(jpaUserEntity.getGender());
+            friend.setEmail(jpaUserEntity.getEmail());
+            friend.setFirstName(jpaUserEntity.getFirstName());
+            friend.setLastName(jpaUserEntity.getLastName());
+            friend.setRating(jpaUserEntity.getRating());
+            friend.setBirthDate(jpaUserEntity.getBirthDate());
+            friend.setCountry(jpaUserEntity.getCountry());
+        }
+
+        List<Friend> friendList = new ArrayList<>();
+        for (UUID friendId : friends) {
+            JpaUserEntity jpaUserEntity = userRepository.findById(friendId).orElseThrow();
+            Friend friend = new Friend();
+            friend.setUserId(jpaUserEntity.getId());
+            friend.setUsername(jpaUserEntity.getUsername());
+            friend.setGender(jpaUserEntity.getGender());
+            friend.setEmail(jpaUserEntity.getEmail());
+            friend.setFirstName(jpaUserEntity.getFirstName());
+            friend.setLastName(jpaUserEntity.getLastName());
+            friend.setRating(jpaUserEntity.getRating());
+            friend.setBirthDate(jpaUserEntity.getBirthDate());
+            friend.setCountry(jpaUserEntity.getCountry());
+            friendList.add(friend);
+        }
+
         JpaUserEntity jpaUserEntity = userRepository.findById(userId).orElseThrow();
         User user = new User();
         user.setFirstName(jpaUserEntity.getFirstName());
@@ -56,6 +97,7 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
         user.setGamesWon(jpaUserEntity.getGamesWon());
         user.setGender(jpaUserEntity.getGender());
         user.setUsername(jpaUserEntity.getUsername());
+        user.setFriends(friendList);
         return user;
     }
 

@@ -1,7 +1,9 @@
 package be.kdg.integ5.user.domain;
 
+import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -10,6 +12,7 @@ import java.util.List;
 import java.util.UUID;
 @Getter
 @Setter
+@ToString
 public class User {
 
     private UUID userId;
@@ -24,11 +27,11 @@ public class User {
     private double rating;
     private LocalDate birthDate;
     private String country;
-    private List<User> friends = new ArrayList<>();
+    private List<Friend> friends = new ArrayList<>();
     private List<Game> favoriteGames = new ArrayList<>();
     private List<Achievement> achievements = new ArrayList<>();
 
-    public FriendShipActivity addFriend(User friend) {
+    public FriendShipActivity addFriend(Friend friend) {
         if (!friends.contains(friend)) {
             final FriendShipActivity friendShipActivity = new FriendShipActivity(userId, friend.getUserId(), username, friend.getUsername(), LocalDateTime.now(), LinkingAction.CONNECT);
             friends.add(friend);

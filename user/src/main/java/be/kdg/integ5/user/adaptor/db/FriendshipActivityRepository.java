@@ -1,11 +1,7 @@
 package be.kdg.integ5.user.adaptor.db;
-
 import org.springframework.data.jpa.repository.JpaRepository;
-
 import java.util.List;
 import java.util.UUID;
-
-public interface FriendshipActivityRepository extends JpaRepository<JpaFriendshipActivityEntity, Long> {
-
+public interface FriendshipActivityRepository extends JpaRepository<JpaFriendshipActivityEntity, UUID> {
     List<JpaFriendshipActivityEntity> findAllByInviterId(UUID inviterId);
 }
