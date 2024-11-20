@@ -15,9 +15,8 @@ public class DefaultUserViewProfileUseCase implements UserViewProfileQuery {
         this.userLoadPort = userLoadPort;
     }
 
-
     @Override
-    public User viewProfile(UUID id) {
+    public User viewProfileAndFriends(UUID id) {
         User user =  userLoadPort.loadUser(id);
         log.info(user.toString());
         return user;

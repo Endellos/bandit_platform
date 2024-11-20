@@ -1,15 +1,14 @@
 package be.kdg.integ5.user.adaptor.db;
 
-import be.kdg.integ5.user.domain.Friend;
-import be.kdg.integ5.user.domain.FriendShipActivity;
-import be.kdg.integ5.user.domain.Gender;
-import be.kdg.integ5.user.domain.User;
+import be.kdg.integ5.user.domain.*;
 import be.kdg.integ5.user.port.out.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Repository
@@ -47,42 +46,44 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
 
     @Override
     public User loadUser(UUID userId) {
+
         List<JpaFriendshipActivityEntity> jpaFriendshipActivities = friendshipActivityRepository.findAllByInviterId(userId);
-        List<UUID> friends = new ArrayList<>();
 
-        for (JpaFriendshipActivityEntity jpaFriendshipActivity : jpaFriendshipActivities) {
-            friends.add(jpaFriendshipActivity.getInviteeId());
-        }
 
-        for (UUID friendId : friends) {
-            JpaUserEntity jpaUserEntity = userRepository.findById(friendId).orElseThrow();
-            Friend friend = new Friend();
-            friend.setUserId(jpaUserEntity.getId());
-            friend.setUsername(jpaUserEntity.getUsername());
-            friend.setGender(jpaUserEntity.getGender());
-            friend.setEmail(jpaUserEntity.getEmail());
-            friend.setFirstName(jpaUserEntity.getFirstName());
-            friend.setLastName(jpaUserEntity.getLastName());
-            friend.setRating(jpaUserEntity.getRating());
-            friend.setBirthDate(jpaUserEntity.getBirthDate());
-            friend.setCountry(jpaUserEntity.getCountry());
-        }
+        Map<UUID, JpaFriendshipActivityEntity> latestActivities = jpaFriendshipActivities.stream()
+                .collect(Collectors.toMap(
+                        JpaFriendshipActivityEntity::getInviteeId,
+                        Function.identity(),
+                        (existing, replacement) -> {
 
-        List<Friend> friendList = new ArrayList<>();
-        for (UUID friendId : friends) {
-            JpaUserEntity jpaUserEntity = userRepository.findById(friendId).orElseThrow();
-            Friend friend = new Friend();
-            friend.setUserId(jpaUserEntity.getId());
-            friend.setUsername(jpaUserEntity.getUsername());
-            friend.setGender(jpaUserEntity.getGender());
-            friend.setEmail(jpaUserEntity.getEmail());
-            friend.setFirstName(jpaUserEntity.getFirstName());
-            friend.setLastName(jpaUserEntity.getLastName());
-            friend.setRating(jpaUserEntity.getRating());
-            friend.setBirthDate(jpaUserEntity.getBirthDate());
-            friend.setCountry(jpaUserEntity.getCountry());
-            friendList.add(friend);
-        }
+                            return existing.getTimestamp().isAfter(replacement.getTimestamp()) ? existing : replacement;
+                        }
+                ));
+
+
+        List<UUID> activeFriends = latestActivities.values().stream()
+                .filter(activity -> activity.getLinkingAction() == LinkingAction.CONNECT)
+                .map(JpaFriendshipActivityEntity::getInviteeId)
+                .toList();
+
+
+        List<Friend> friendList = activeFriends.stream()
+                .map(friendId -> {
+                    JpaUserEntity jpaUserEntity = userRepository.findById(friendId).orElseThrow();
+                    return new Friend(
+                            jpaUserEntity.getId(),
+                            jpaUserEntity.getUsername(),
+                            jpaUserEntity.getGender(),
+                            jpaUserEntity.getEmail(),
+                            jpaUserEntity.getFirstName(),
+                            jpaUserEntity.getLastName(),
+                            jpaUserEntity.getRating(),
+                            jpaUserEntity.getBirthDate(),
+                            jpaUserEntity.getCountry()
+                    );
+                })
+                .toList();
+
 
         JpaUserEntity jpaUserEntity = userRepository.findById(userId).orElseThrow();
         User user = new User();
@@ -98,6 +99,7 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
         user.setGender(jpaUserEntity.getGender());
         user.setUsername(jpaUserEntity.getUsername());
         user.setFriends(friendList);
+
         return user;
     }
 

@@ -32,19 +32,17 @@ public class User {
     private List<Achievement> achievements = new ArrayList<>();
 
     public FriendShipActivity addFriend(Friend friend) {
-        if (!friends.contains(friend)) {
             final FriendShipActivity friendShipActivity = new FriendShipActivity(userId, friend.getUserId(), username, friend.getUsername(), LocalDateTime.now(), LinkingAction.CONNECT);
             friends.add(friend);
             return friendShipActivity;
-        }
-        return null;
-
-
     }
 
-    public void removeFriend(User friend) {
-        friends.remove(friend);
+    public FriendShipActivity removeFriend(Friend friend) {
+            final FriendShipActivity friendShipActivity = new FriendShipActivity(userId, friend.getUserId(), username, friend.getUsername(), LocalDateTime.now(), LinkingAction.DISCONNECT);
+            friends.remove(friend);
+            return friendShipActivity;
     }
+
 
     public void addFavoriteGame(Game game) {
         if (favoriteGames.stream().noneMatch(fav -> fav.getId().equals(game.getId()))) {

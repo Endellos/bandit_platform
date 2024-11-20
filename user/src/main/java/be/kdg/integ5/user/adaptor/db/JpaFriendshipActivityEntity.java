@@ -34,7 +34,7 @@ public class JpaFriendshipActivityEntity {
     @Column(name = "timestamp")
     private LocalDateTime timestamp;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     @Column(name = "linking_action")
     private LinkingAction linkingAction;
 }

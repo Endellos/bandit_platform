@@ -4,5 +4,5 @@ import java.util.UUID;
 
 public interface UserViewProfileQuery {
 
-    User viewProfile(UUID id);
+    User viewProfileAndFriends(UUID id);
 }

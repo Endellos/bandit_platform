@@ -38,3 +38,11 @@ Content-Type: application/json
   "friendUsername": "janedoe"
 }
 
+###
+POST http://localhost:8090/api/user/remove-friend
+Content-Type: application/json
+
+{
+  "inviterUsername": "alexsmith",
+  "friendUsername": "janedoe"
+}
