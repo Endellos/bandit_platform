@@ -11,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 public class PlayerObtainedAchievement {
 
+
     private UUID playerAchievementId;
     private UUID playerId;
     private UUID achievementId;
