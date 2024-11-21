@@ -1,24 +1,31 @@
-# Created by https://www.toptal.com/developers/gitignore/api/java,gradle
-# Edit at https://www.toptal.com/developers/gitignore?templates=java,gradle
+# System files #
+.DS_Store
+Thumbs.db
 
-infrastructure/idp_mysql_data/
-infrastructure/mysql/
-infrastructure/rabbitmq/
+# IDEs and Editors #
+.idea/
+*.iml
+out/
+.project
+.classpath
+.settings/
+.vscode/
 
-### Java ###
-# Compiled class file
-*.class
-
-# Log file
+# Logs #
 *.log
 
-# BlueJ files
-*.ctxt
+# Temporary files #
+*.tmp
+*.swp
+*.swo
+*.bak
+*.orig
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
+# Build and Dependencies #
+.gradle/
+build/
+**/build/
+*.class
 *.jar
 *.war
 *.nar
@@ -27,39 +34,19 @@ infrastructure/rabbitmq/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Gradle #
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+*.bin
+*.lock
+
+# Infrastructure data #
+infrastructure/idp_mysql_data/
+infrastructure/mysql/
+infrastructure/rabbitmq/
+
+# Application-specific #
 hs_err_pid*
 replay_pid*
-
-### Gradle ###
-.gradle
-**/build/
-!src/**/build/
-
-# Ignore Gradle GUI config
-gradle-app.setting
-
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
-
-# Avoid ignore Gradle wrappper properties
-!gradle-wrapper.properties
-
-# Cache of project
-.gradletasknamecache
-
-# Eclipse Gradle plugin generated files
-# Eclipse Core
-.project
-# JDT-specific (Eclipse Java Development Tools)
-.classpath
-
-### Gradle Patch ###
-# Java heap dump
 *.hprof
-
-# End of https://www.toptal.com/developers/gitignore/api/java,gradle
-.gradle/
-build/
-*.lock
-buildSrc/.gradle/
