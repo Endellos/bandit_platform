@@ -1,10 +1,8 @@
 package be.kdg.integ5.user.domain;
-
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -50,9 +48,11 @@ public class User {
         }
     }
 
+
     public void removeFavoriteGame(UUID gameId) {
         favoriteGames.removeIf(game -> game.getId().equals(gameId));
     }
+
 
     public void calculateRating() {
         double winRate = (gamesPlayed > 0) ? (double) gamesWon / gamesPlayed : 0;

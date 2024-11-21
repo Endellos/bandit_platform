@@ -7,4 +7,6 @@ public record FriendShipActivity(
         String inviterUserName,
         String inviteeUserName,
         LocalDateTime timestamp,
-        LinkingAction linkingAction){}
+        LinkingAction linkingAction){
+
+}

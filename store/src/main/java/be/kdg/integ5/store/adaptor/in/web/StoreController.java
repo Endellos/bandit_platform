@@ -1,29 +1,26 @@
 package be.kdg.integ5.store.adaptor.in.web;
 import be.kdg.integ5.store.commands.AddGameCommand;
+import be.kdg.integ5.store.commands.SellGameCommand;
 import be.kdg.integ5.store.ports.in.AddGameToStoreUseCase;
+import be.kdg.integ5.store.ports.in.SellGameUseCase;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.UUID;
-
 @Slf4j
 @RestController
 @RequestMapping("/store")
 public class StoreController {
 
     private final AddGameToStoreUseCase addGameToStoreUseCase;
+    private final SellGameUseCase sellGameUseCase;
 
-
-    public StoreController(be.kdg.integ5.store.ports.in.AddGameToStoreUseCase addGameToStoreUseCase) {
+    public StoreController(be.kdg.integ5.store.ports.in.AddGameToStoreUseCase addGameToStoreUseCase,
+                           SellGameUseCase sellGameUseCase) {
         this.addGameToStoreUseCase = addGameToStoreUseCase;
-    }
-
-    @GetMapping
-    public String hello() {
-        return "Hello, Store!";
+        this.sellGameUseCase = sellGameUseCase;
     }
 
     @PostMapping("/uploadGameMetadata")
@@ -32,7 +29,6 @@ public class StoreController {
         addGameToStoreUseCase.saveGameMetaData(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
-
 
     @PostMapping(value = "/uploadGameJarFile", consumes = {"multipart/form-data"})
     public ResponseEntity<String> uploadGameJarFile(
@@ -46,4 +42,8 @@ public class StoreController {
         }
 
 
-}
+    public ResponseEntity<UUID> sell(@RequestBody SellGameCommand command) {
+        sellGameUseCase.sellThisGame(command);
+
+        return new ResponseEntity<>(HttpStatus.CREATED);
+    }}

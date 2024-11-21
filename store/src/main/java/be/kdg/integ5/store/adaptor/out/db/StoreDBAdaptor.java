@@ -3,10 +3,13 @@ import be.kdg.integ5.store.domain.Game;
 import be.kdg.integ5.store.domain.Store;
 
 import be.kdg.integ5.store.ports.out.GameCreatePort;
+import be.kdg.integ5.store.ports.out.GameLoadPort;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
-public class StoreDBAdaptor implements GameCreatePort {
+public class StoreDBAdaptor implements GameCreatePort, GameLoadPort {
 
     private final GameRepository gameRepository;
 
@@ -38,5 +41,19 @@ public class StoreDBAdaptor implements GameCreatePort {
         jpaGameEntity.setAgeLimit(game.getAgeLimit());
         gameRepository.save(jpaGameEntity);
 
+    }
+
+    @Override
+    public Game loadGameByName(String gameName) {
+        JpaGameEntity jpaGameEntity = gameRepository.findByName(gameName);
+        return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
+    }
+
+    @Override
+    public Game loadGameById(UUID gameId) {
+        JpaGameEntity jpaGameEntity = gameRepository.findById(gameId).orElseThrow();
+        return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
     }
 }
