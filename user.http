@@ -12,6 +12,7 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=p
 ### Sign up
 POST http://localhost:8090/api/user/signup
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "userId": "123e4567-e89b-12d3-a456-426614174000",
@@ -26,6 +27,7 @@ Content-Type: application/json
 
 PUT http://localhost:8090/api/user/update-demographics
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "userId": "123e4567-e89b-12d3-a456-426614174000",
@@ -38,10 +40,12 @@ Content-Type: application/json
 
 GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174003
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ###
 POST http://localhost:8090/api/user/add-friend
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "inviterUsername": "alexsmith",
@@ -51,6 +55,7 @@ Content-Type: application/json
 ###
 POST http://localhost:8090/api/user/remove-friend
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "inviterUsername": "alexsmith",

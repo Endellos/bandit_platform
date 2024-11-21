@@ -1,5 +1,6 @@
 POST http://localhost:8090/api/store/uploadGameMetadata
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "name": "Chess",
@@ -15,6 +16,7 @@ Content-Type: application/json
 ####
 POST http://localhost:8090/api/store/uploadGameJarFile
 Content-Type: multipart/form-data; boundary=----Boundary
+Authorization: Bearer {{access_token}}
 
 ------Boundary
 Content-Disposition: form-data; name="file"; filename="javafx-swt.jar"
