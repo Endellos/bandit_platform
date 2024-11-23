@@ -15,16 +15,18 @@ import java.util.stream.Collectors;
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
         FriendshipActivityCreatePort, FriendshipActivityDeletePort, FriendshipActivityLoadPort, FriendShipActivityRemovePort,
-ShoppingActivityCreatePort {
+ShoppingActivityCreatePort, AchievementCreatePort {
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
     private final ShoppingActivityRepository shoppingActivityRepository;
+    private final AchievementActivityRepository achievementActivityRepository;
 
-    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, ShoppingActivityRepository shoppingActivityRepository) {
+    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, ShoppingActivityRepository shoppingActivityRepository, AchievementActivityRepository achievementActivityRepository) {
         this.userRepository = userRepository;
         this.friendshipActivityRepository = friendshipActivityRepository;
         this.shoppingActivityRepository = shoppingActivityRepository;
+        this.achievementActivityRepository = achievementActivityRepository;
     }
     @Override
     public void singUpUser(User user) {
@@ -180,5 +182,16 @@ ShoppingActivityCreatePort {
         jpaShoppingActivity.setAgeLimit(ageLimit);
         jpaShoppingActivity.setGameId(gameId);
         shoppingActivityRepository.save(jpaShoppingActivity);
+    }
+
+    @Override
+    public void createAchievement(String userId, String achievementId, String achievementName, int points, String timestamp) {
+        JpaAchievementActivity jpaAchievementActivity = new JpaAchievementActivity();
+        jpaAchievementActivity.setUserId(UUID.fromString(userId));
+        jpaAchievementActivity.setAchievementId(UUID.fromString(achievementId));
+        jpaAchievementActivity.setAchievementName(achievementName);
+        jpaAchievementActivity.setPoints(points);
+        jpaAchievementActivity.setTimestamp(LocalDateTime.parse(timestamp));
+        achievementActivityRepository.save(jpaAchievementActivity);
     }
 }

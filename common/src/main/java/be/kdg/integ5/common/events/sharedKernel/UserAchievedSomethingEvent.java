@@ -1,0 +1,12 @@
+package be.kdg.integ5.common.events.sharedKernel;
+
+import java.util.UUID;
+
+public record UserAchievedSomethingEvent(
+        UUID userId,
+        UUID achievementId,
+        String achievementName,
+        int points,
+        String timestamp
+) {
+}

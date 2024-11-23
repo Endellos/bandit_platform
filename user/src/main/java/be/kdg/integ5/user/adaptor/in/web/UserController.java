@@ -1,4 +1,5 @@
 package be.kdg.integ5.user.adaptor.in.web;
+import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;
@@ -25,12 +26,13 @@ public class UserController {
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
+    private final UserAchievedUseCase userAchievedUseCase;
 
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
                           UserViewProfileQuery userViewProfileQuery,
-                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase) {
+                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase, UserAchievedUseCase userAchievedUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
         this.userViewProfileQuery = userViewProfileQuery;
@@ -38,6 +40,7 @@ public class UserController {
         this.userAddFriendUseCase = userAddFriendUseCase;
         this.userRemoveFriendUseCase = userRemoveFriendUseCase;
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
+        this.userAchievedUseCase = userAchievedUseCase;
     }
 
     @PostMapping("/signup")
@@ -83,6 +86,14 @@ public class UserController {
     public ResponseEntity<String> addGame(@RequestBody UserBoughtGameEvent event) {
         userBoughtNewGameUseCase.boughtThisGame(event);
         return ResponseEntity.ok("Game added successfully");
+    }
+
+
+
+    @PostMapping("/achieved")
+    public ResponseEntity<String> userAchievedSomeythingEventFromRabbitMQ(@RequestBody UserAchievedSomethingEvent event) {
+        userAchievedUseCase.userAchieved(event.userId().toString(), event.achievementId().toString(), event.achievementName(), event.points(), event.timestamp());
+        return ResponseEntity.ok("Achievement added successfully");
     }
 
 

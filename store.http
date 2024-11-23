@@ -59,3 +59,20 @@ Authorization: Bearer {{access_token}}
   "ageLimit": 18
 }
 
+###
+
+### POST Request to /achieved
+POST http://localhost:8090/api/user/achieved
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "userId": "123e4567-e89b-12d3-a456-426614174003",
+  "achievementId": "456e7890-e12b-34d3-a456-426614174001",
+  "achievementName": "First Win",
+  "points": 10,
+  "timestamp": "2024-11-23T12:34:56"
+}
+
+###
+
