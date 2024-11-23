@@ -11,19 +11,3 @@ VALUES
      'UK', 'alexsmith@example.com', 'Alex', 'NON_BINARY', 'Smith', 'alexsmith');
 
 
-INSERT INTO jpa_user_shopping_activity (
-    id, game_id, user_id, game_name, purchase_time_stamp
-)
-VALUES
-    ('234e4567-e89b-12d3-a456-426614174001', '345e4567-e89b-12d3-a456-426614174001', '123e4567-e89b-12d3-a456-426614174001', 'Super Adventure', '2024-11-19T12:30:00'),
-    ('234e4567-e89b-12d3-a456-426614174002', '345e4567-e89b-12d3-a456-426614174002', '123e4567-e89b-12d3-a456-426614174002', 'Space Invaders', '2024-11-19T13:45:00'),
-    ('234e4567-e89b-12d3-a456-426614174003', '345e4567-e89b-12d3-a456-426614174003', '123e4567-e89b-12d3-a456-426614174003', 'Mystery Quest', '2024-11-19T14:15:00');
-
-
-INSERT INTO user_achievement_activity (
-    id, achievement_timestamp, achievement_id, game_id, user_id, achievement_name
-)
-VALUES
-    ('456e4567-e89b-12d3-a456-426614174001', '2024-11-19 15:00:00', '567e4567-e89b-12d3-a456-426614174001', '345e4567-e89b-12d3-a456-426614174001', '123e4567-e89b-12d3-a456-426614174001', 'First Victory'),
-    ('456e4567-e89b-12d3-a456-426614174002', '2024-11-19 15:30:00', '567e4567-e89b-12d3-a456-426614174002', '345e4567-e89b-12d3-a456-426614174002', '123e4567-e89b-12d3-a456-426614174002', 'Master Explorer'),
-    ('456e4567-e89b-12d3-a456-426614174003', '2024-11-19 16:00:00', '567e4567-e89b-12d3-a456-426614174003', '345e4567-e89b-12d3-a456-426614174003', '123e4567-e89b-12d3-a456-426614174003', 'Puzzle Solver');

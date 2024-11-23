@@ -17,14 +17,11 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
-    private final FriendRepository friendRepository;
 
-    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, FriendRepository friendRepository) {
+    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository) {
         this.userRepository = userRepository;
         this.friendshipActivityRepository = friendshipActivityRepository;
-        this.friendRepository = friendRepository;
     }
-
     @Override
     public void singUpUser(User user) {
         JpaUserEntity jpaUserEntity = new JpaUserEntity();
