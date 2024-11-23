@@ -20,20 +20,11 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
-
-
-    runtimeOnly 'com.mysql:mysql-connector-j'
-    compileOnly 'org.projectlombok:lombok:1.18.28'
-
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
-
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
+
 
     implementation 'org.apache.logging.log4j:log4j-core:2.17.1'
     testImplementation 'com.tngtech.archunit:archunit-junit5:0.23.1'
@@ -41,26 +32,21 @@ dependencies {
 
 
     runtimeOnly 'com.mysql:mysql-connector-j'
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-
-
-    runtimeOnly 'com.mysql:mysql-connector-j'
-    compileOnly 'org.projectlombok:lombok:1.18.28'
-
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
 
-    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
-    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // Jackson Databind (for JSON message conversion)
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+
+    // Jackson Module for Java 8 Date and Time API
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
+
+    // Optional: Lombok (if you use Lombok in your project)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Optional: Spring Boot Starter Test (for testing RabbitMQ functionality)
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework.security:spring-security-test'
-
-    implementation 'org.apache.logging.log4j:log4j-core:2.17.1'
-    testImplementation 'com.tngtech.archunit:archunit-junit5:0.23.1'
-    annotationProcessor 'org.projectlombok:lombok:1.18.28'
+    testImplementation 'org.springframework.amqp:spring-rabbit-test'
 
 }

@@ -1,4 +1,6 @@
 package be.kdg.integ5.user.adaptor.in.web;
+import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
+import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;
 import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
@@ -23,18 +25,22 @@ public class UserController {
     private final UserMapper userMapper;
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
+    private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
+    private final UserAchievedUseCase userAchievedUseCase;
 
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
                           UserViewProfileQuery userViewProfileQuery,
-                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase) {
+                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase, UserAchievedUseCase userAchievedUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
         this.userViewProfileQuery = userViewProfileQuery;
         this.userMapper = userMapper;
         this.userAddFriendUseCase = userAddFriendUseCase;
         this.userRemoveFriendUseCase = userRemoveFriendUseCase;
+        this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
+        this.userAchievedUseCase = userAchievedUseCase;
     }
 
     @PostMapping("/signup")
@@ -62,15 +68,36 @@ public class UserController {
 
     @PostMapping("/add-friend")
     public ResponseEntity<String> addFriend(@RequestBody UserAddFriendCommand command) {
-        userAddFriendUseCase.addFriend(command.inviterUsername(), command.friendUsername());
+        userAddFriendUseCase.addFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend added successfully");
     }
 
     @PostMapping("/remove-friend")
     public ResponseEntity<String> removeFriend(@RequestBody UserRemoveFriendCommand command) {
-        userRemoveFriendUseCase.removeFriend(command.inviterUsername(), command.friendUsername());
+        log.info("Removing friend with id {}", command.friendId());
+        log.info("Removing friend with id {}", command.userId());
+        userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }
+
+
+
+    @PostMapping("/add-game")
+    public ResponseEntity<String> addGame(@RequestBody UserBoughtGameEvent event) {
+        userBoughtNewGameUseCase.boughtThisGame(event);
+        return ResponseEntity.ok("Game added successfully");
+    }
+
+
+
+    @PostMapping("/achieved")
+    public ResponseEntity<String> userAchievedSomeythingEventFromRabbitMQ(@RequestBody UserAchievedSomethingEvent event) {
+        userAchievedUseCase.userAchieved(event.userId().toString(), event.achievementId().toString(), event.achievementName(), event.points(), event.timestamp());
+        return ResponseEntity.ok("Achievement added successfully");
+    }
+
+
+
 
 
 }

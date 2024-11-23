@@ -1,32 +1,39 @@
 package be.kdg.integ5.store.adaptor.in.web;
 import be.kdg.integ5.store.commands.AddGameCommand;
 import be.kdg.integ5.store.commands.SellGameCommand;
-import be.kdg.integ5.store.ports.in.AddGameToStoreUseCase;
-import be.kdg.integ5.store.ports.in.SellGameUseCase;
+import be.kdg.integ5.store.domain.Game;
+import be.kdg.integ5.store.ports.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 import java.util.UUID;
 @Slf4j
 @RestController
 @RequestMapping("/store")
 public class StoreController {
 
-    private final AddGameToStoreUseCase addGameToStoreUseCase;
-    private final SellGameUseCase sellGameUseCase;
+    private final StoreAddGameUseCase storeAddGameUseCase;
+    private final StoreSellGameToUserUseCase storeSellGameToUserUseCase;
+    private final StoreAllGamesInforQuery storeAllGamesInforQuery;
+    private final StoreSingleGameInfoQuery storeSingleGameInforQuery;
+    private final StoreRemoveGameUseCase storeRemoveGameUseCase;
 
-    public StoreController(be.kdg.integ5.store.ports.in.AddGameToStoreUseCase addGameToStoreUseCase,
-                           SellGameUseCase sellGameUseCase) {
-        this.addGameToStoreUseCase = addGameToStoreUseCase;
-        this.sellGameUseCase = sellGameUseCase;
+    public StoreController(StoreAddGameUseCase storeAddGameUseCase, StoreSellGameToUserUseCase storeSellGameToUserUseCase, StoreAllGamesInforQuery storeAllGamesInforQuery, StoreSingleGameInfoQuery storeSingleGameInforQuery, StoreRemoveGameUseCase storeRemoveGameUseCase) {
+        this.storeAddGameUseCase = storeAddGameUseCase;
+        this.storeSellGameToUserUseCase = storeSellGameToUserUseCase;
+        this.storeAllGamesInforQuery = storeAllGamesInforQuery;
+        this.storeSingleGameInforQuery = storeSingleGameInforQuery;
+        this.storeRemoveGameUseCase = storeRemoveGameUseCase;
     }
 
     @PostMapping("/uploadGameMetadata")
     public ResponseEntity<UUID> uploadGameMetadata(@RequestBody AddGameCommand command) {
         log.info("Received game metadata: {}", command);
-        addGameToStoreUseCase.saveGameMetaData(command);
+        storeAddGameUseCase.saveGameMetaData(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
@@ -42,8 +49,44 @@ public class StoreController {
         }
 
 
+    @PostMapping("/sell")
     public ResponseEntity<UUID> sell(@RequestBody SellGameCommand command) {
-        sellGameUseCase.sellThisGame(command);
-
+        storeSellGameToUserUseCase.sellThisGame(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
-    }}
+    }
+
+
+    @GetMapping("/all-games")
+    public ResponseEntity<String> getAllGamesInfo() {
+        List<Game> games = storeAllGamesInforQuery.getGamesInfo();
+        games.forEach(game -> log.info("Game: {}", game));
+        return ResponseEntity.ok("All games");
+    }
+
+
+    @GetMapping("/single-games/{gameName}")
+    public ResponseEntity<String> getSingleGameInfo(@PathVariable String gameName) {
+        Game game = storeSingleGameInforQuery.showGameDetail(gameName);
+        log.info("Game: {}", game);
+        return ResponseEntity.ok("Game: " + game);
+    }
+
+
+
+    @DeleteMapping("/single-game/{gameId}")
+    public ResponseEntity<String> singleGameRemovedByAdmin(@PathVariable UUID gameId) {
+        log.info("Game removed: {}", gameId);
+        storeRemoveGameUseCase.removeGame(gameId);
+        return ResponseEntity.ok("Game removed");
+    }
+
+
+
+
+
+
+
+
+
+
+}

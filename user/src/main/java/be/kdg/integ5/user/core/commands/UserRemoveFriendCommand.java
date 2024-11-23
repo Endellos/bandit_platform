@@ -1,5 +1,7 @@
 package be.kdg.integ5.user.core.commands;
 
-public record UserRemoveFriendCommand( String inviterUsername,
-                                       String friendUsername) {
+import java.util.UUID;
+
+public record UserRemoveFriendCommand(UUID userId,
+                                      UUID friendId) {
 }

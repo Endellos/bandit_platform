@@ -1,13 +1,13 @@
 package be.kdg.integ5.user.core;
-import be.kdg.integ5.user.domain.Friend;
 import be.kdg.integ5.user.domain.FriendShipActivity;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.UserAddFriendUseCase;
 import be.kdg.integ5.user.port.out.FriendshipActivityCreatePort;
 import be.kdg.integ5.user.port.out.UserLoadPort;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
+import java.util.UUID;
 @Service
 @Slf4j
 public class DefaultUserAddFriendUseCase implements UserAddFriendUseCase {
@@ -21,14 +21,14 @@ public class DefaultUserAddFriendUseCase implements UserAddFriendUseCase {
         this.friendshipActivityCreatePort = friendshipActivityCreatePort;
     }
 
+    @Transactional
     @Override
-    public void addFriend(String inviter, String invitee) {
-        final User user = userLoadPort.loadByUserName(inviter);
-        final User friend = userLoadPort.loadByUserName(invitee);
-        final Friend friend1 = new Friend(
-                friend.getUserId(), friend.getUsername(), friend.getGender(), friend.getEmail(),
-                friend.getFirstName(), friend.getLastName(), friend.getRating(), friend.getBirthDate(), friend.getCountry());
-        final FriendShipActivity fa = user.addFriend(friend1);
-        friendshipActivityCreatePort.createFriendshipActivity(fa);
+    public void addFriend(UUID userId, UUID friendId) {
+        User user = userLoadPort.loadUser(userId);
+        if (user != null) {
+            FriendShipActivity newFriend = user.makeFriend(friendId);
+            user.makeFriend(friendId);
+            friendshipActivityCreatePort.createFriendshipActivity(newFriend);
+        }
     }
 }

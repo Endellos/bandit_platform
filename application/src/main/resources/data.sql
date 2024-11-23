@@ -11,19 +11,14 @@ VALUES
      'UK', 'alexsmith@example.com', 'Alex', 'NON_BINARY', 'Smith', 'alexsmith');
 
 
-INSERT INTO jpa_user_shopping_activity (
-    id, game_id, user_id, game_name, purchase_time_stamp
-)
+
+-- Insert into the `game` table
+INSERT INTO game (age_limit, price, rating, release_date, id, description, genre, name)
 VALUES
-    ('234e4567-e89b-12d3-a456-426614174001', '345e4567-e89b-12d3-a456-426614174001', '123e4567-e89b-12d3-a456-426614174001', 'Super Adventure', '2024-11-19T12:30:00'),
-    ('234e4567-e89b-12d3-a456-426614174002', '345e4567-e89b-12d3-a456-426614174002', '123e4567-e89b-12d3-a456-426614174002', 'Space Invaders', '2024-11-19T13:45:00'),
-    ('234e4567-e89b-12d3-a456-426614174003', '345e4567-e89b-12d3-a456-426614174003', '123e4567-e89b-12d3-a456-426614174003', 'Mystery Quest', '2024-11-19T14:15:00');
+    (12, 29.99, 4.5, '2022-10-15', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'A thrilling game of strategy and wit.', 'STRATEGY', 'Catan'),
+    (8, 19.99, 4.8, '2021-05-20', '2b3c4d5e-6789-01ab-cdef-2345678901bc', 'Fun for the whole family, solve mysteries and clues.', 'PUZZLE', 'Clue');
 
 
-INSERT INTO user_achievement_activity (
-    id, achievement_timestamp, achievement_id, game_id, user_id, achievement_name
-)
+INSERT INTO achievements (id, game_id, name, description, criteria, reward_points)
 VALUES
-    ('456e4567-e89b-12d3-a456-426614174001', '2024-11-19 15:00:00', '567e4567-e89b-12d3-a456-426614174001', '345e4567-e89b-12d3-a456-426614174001', '123e4567-e89b-12d3-a456-426614174001', 'First Victory'),
-    ('456e4567-e89b-12d3-a456-426614174002', '2024-11-19 15:30:00', '567e4567-e89b-12d3-a456-426614174002', '345e4567-e89b-12d3-a456-426614174002', '123e4567-e89b-12d3-a456-426614174002', 'Master Explorer'),
-    ('456e4567-e89b-12d3-a456-426614174003', '2024-11-19 16:00:00', '567e4567-e89b-12d3-a456-426614174003', '345e4567-e89b-12d3-a456-426614174003', '123e4567-e89b-12d3-a456-426614174003', 'Puzzle Solver');
+    ('123e4567-e89b-12d3-a456-426614174000', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'First Victory', 'Win your first game of Catan', '{"win": 1, "points": 50, "gamesPlayed": 5}', 10);

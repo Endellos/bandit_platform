@@ -4,12 +4,14 @@ import be.kdg.integ5.store.domain.Store;
 
 import be.kdg.integ5.store.ports.out.GameCreatePort;
 import be.kdg.integ5.store.ports.out.GameLoadPort;
+import be.kdg.integ5.store.ports.out.GameRemovePort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
-public class StoreDBAdaptor implements GameCreatePort, GameLoadPort {
+public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemovePort {
 
     private final GameRepository gameRepository;
 
@@ -44,8 +46,15 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort {
     }
 
     @Override
+    public List<Game> loadGames() {
+        List<JpaGameEntity> jpaGameEntities = gameRepository.findAll();
+        return jpaGameEntities.stream().map(jpaGameEntity -> new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit())).toList();
+    }
+
+    @Override
     public Game loadGameByName(String gameName) {
-        JpaGameEntity jpaGameEntity = gameRepository.findByName(gameName);
+        JpaGameEntity jpaGameEntity = gameRepository.findByNameIgnoreCase(gameName);
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
                 jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
     }
@@ -55,5 +64,10 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort {
         JpaGameEntity jpaGameEntity = gameRepository.findById(gameId).orElseThrow();
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
                 jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
+    }
+
+    @Override
+    public void removeGame(UUID gameId) {
+        gameRepository.deleteById(gameId);
     }
 }

@@ -6,7 +6,7 @@ import be.kdg.integ5.store.commands.AddGameCommand;
 
 import java.util.UUID;
 
-public interface AddGameToStoreUseCase {
+public interface StoreAddGameUseCase {
     void saveGameMetaData(AddGameCommand command);
     void saveGameJarFile(UUID gameId, String absolutePath);
 }

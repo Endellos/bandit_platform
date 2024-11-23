@@ -4,9 +4,6 @@ import java.util.UUID;
 public record FriendShipActivity(
         UUID inviterId,
         UUID inviteeId,
-        String inviterUserName,
-        String inviteeUserName,
-        LocalDateTime timestamp,
-        LinkingAction linkingAction){
+        LocalDateTime timestamp){
 
 }

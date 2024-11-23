@@ -1,5 +1,4 @@
 package be.kdg.integ5.user.adaptor.db;
-import be.kdg.integ5.user.domain.LinkingAction;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -20,21 +19,12 @@ public class JpaFriendshipActivityEntity {
     private UUID id;
 
     @Column(name = "inviter_id")
-    private UUID inviterId;
+    private UUID userId;
 
     @Column(name = "invitee_id")
-    private UUID inviteeId;
-
-    @Column(name = "inviter_name")
-    private String inviterName;
-
-    @Column(name = "invitee_name")
-    private String inviteeName;
+    private UUID friendId;
 
     @Column(name = "timestamp")
     private LocalDateTime timestamp;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "linking_action")
-    private LinkingAction linkingAction;
 }
