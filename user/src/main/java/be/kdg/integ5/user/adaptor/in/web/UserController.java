@@ -62,13 +62,15 @@ public class UserController {
 
     @PostMapping("/add-friend")
     public ResponseEntity<String> addFriend(@RequestBody UserAddFriendCommand command) {
-        userAddFriendUseCase.addFriend(command.inviterUsername(), command.friendUsername());
+        userAddFriendUseCase.addFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend added successfully");
     }
 
     @PostMapping("/remove-friend")
     public ResponseEntity<String> removeFriend(@RequestBody UserRemoveFriendCommand command) {
-        userRemoveFriendUseCase.removeFriend(command.inviterUsername(), command.friendUsername());
+        log.info("Removing friend with id {}", command.friendId());
+        log.info("Removing friend with id {}", command.userId());
+        userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }
 

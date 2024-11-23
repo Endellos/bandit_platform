@@ -1,5 +1,7 @@
 package be.kdg.integ5.user.port.in;
 
+import java.util.UUID;
+
 public interface UserRemoveFriendUseCase {
-    void removeFriend(String disconnecter, String disconnectee);
+    void removeFriend(UUID userId, UUID friendId);
 }

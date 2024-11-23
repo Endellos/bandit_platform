@@ -1,8 +1,10 @@
 package be.kdg.integ5.user.core.commands;
 
+import java.util.UUID;
+
 public record UserAddFriendCommand(
-        String inviterUsername,
-        String friendUsername
+        UUID userId,
+        UUID friendId
 
 ) {
 }
