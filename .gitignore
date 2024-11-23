@@ -98,3 +98,5 @@ coverage/
 *.cache
 .cache/
 tmp/
+
+buildSrc/build/
