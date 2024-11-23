@@ -84,3 +84,12 @@ Authorization: Bearer {{access_token}}
   "gameId": "2b3c4d5e-6789-01ab-cdef-2345678901bc",
   "userId": "123e4567-e89b-12d3-a456-426614174003"
 }
+
+
+###
+
+GET http://localhost:8090/api/store/all-games
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###

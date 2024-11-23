@@ -6,6 +6,7 @@ import be.kdg.integ5.store.ports.out.GameCreatePort;
 import be.kdg.integ5.store.ports.out.GameLoadPort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -41,6 +42,13 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort {
         jpaGameEntity.setAgeLimit(game.getAgeLimit());
         gameRepository.save(jpaGameEntity);
 
+    }
+
+    @Override
+    public List<Game> loadGames() {
+        List<JpaGameEntity> jpaGameEntities = gameRepository.findAll();
+        return jpaGameEntities.stream().map(jpaGameEntity -> new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit())).toList();
     }
 
     @Override
