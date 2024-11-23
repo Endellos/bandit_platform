@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements AchievementEvaluationForUserFinishedGameUseCase {
 
     private final UserGameActivityLoadPort usergameActivityLoadPort;
+    private final Achiev
 
     public DefaultAchievementEvaluationForUserFinishedGameUseCase(UserGameActivityLoadPort usergameActivityLoadPort) {
         this.usergameActivityLoadPort = usergameActivityLoadPort;
