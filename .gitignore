@@ -35,7 +35,8 @@ build/
 *.rar
 
 # Gradle #
-gradle-app.setting
+.gradle-cache/
+.gradle-user-home/
 !gradle-wrapper.jar
 !gradle-wrapper.properties
 *.bin
