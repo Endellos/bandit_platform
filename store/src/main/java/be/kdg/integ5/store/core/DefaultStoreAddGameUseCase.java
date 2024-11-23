@@ -2,6 +2,7 @@ package be.kdg.integ5.store.core;
 import be.kdg.integ5.store.commands.AddGameCommand;
 import be.kdg.integ5.store.domain.Game;
 import be.kdg.integ5.store.domain.Genre;
+import be.kdg.integ5.store.ports.in.StoreAddGameUseCase;
 import be.kdg.integ5.store.ports.out.GameCreatePort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -10,11 +11,11 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-public class DefaultAddGameToStoreUseCase implements be.kdg.integ5.store.ports.in.AddGameToStoreUseCase {
+public class DefaultStoreAddGameUseCase implements StoreAddGameUseCase {
 
     private final be.kdg.integ5.store.ports.out.GameCreatePort gameCreatePort;
 
-    public DefaultAddGameToStoreUseCase(GameCreatePort gameCreatePort) {
+    public DefaultStoreAddGameUseCase(GameCreatePort gameCreatePort) {
         this.gameCreatePort = gameCreatePort;
     }
 

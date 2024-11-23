@@ -1,8 +1,8 @@
 package be.kdg.integ5.store.adaptor.in.web;
 import be.kdg.integ5.store.commands.AddGameCommand;
 import be.kdg.integ5.store.commands.SellGameCommand;
-import be.kdg.integ5.store.ports.in.AddGameToStoreUseCase;
-import be.kdg.integ5.store.ports.in.SellGameUseCase;
+import be.kdg.integ5.store.ports.in.StoreAddGameUseCase;
+import be.kdg.integ5.store.ports.in.StoreSellGameUseCase;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,19 +14,19 @@ import java.util.UUID;
 @RequestMapping("/store")
 public class StoreController {
 
-    private final AddGameToStoreUseCase addGameToStoreUseCase;
-    private final SellGameUseCase sellGameUseCase;
+    private final StoreAddGameUseCase storeAddGameUseCase;
+    private final StoreSellGameUseCase storeSellGameUseCase;
 
-    public StoreController(be.kdg.integ5.store.ports.in.AddGameToStoreUseCase addGameToStoreUseCase,
-                           SellGameUseCase sellGameUseCase) {
-        this.addGameToStoreUseCase = addGameToStoreUseCase;
-        this.sellGameUseCase = sellGameUseCase;
+    public StoreController(StoreAddGameUseCase storeAddGameUseCase,
+                           StoreSellGameUseCase storeSellGameUseCase) {
+        this.storeAddGameUseCase = storeAddGameUseCase;
+        this.storeSellGameUseCase = storeSellGameUseCase;
     }
 
     @PostMapping("/uploadGameMetadata")
     public ResponseEntity<UUID> uploadGameMetadata(@RequestBody AddGameCommand command) {
         log.info("Received game metadata: {}", command);
-        addGameToStoreUseCase.saveGameMetaData(command);
+        storeAddGameUseCase.saveGameMetaData(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
@@ -42,8 +42,16 @@ public class StoreController {
         }
 
 
+    @PostMapping("/sell")
     public ResponseEntity<UUID> sell(@RequestBody SellGameCommand command) {
-        sellGameUseCase.sellThisGame(command);
-
+        storeSellGameUseCase.sellThisGame(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
-    }}
+    }
+
+
+
+
+
+
+
+}

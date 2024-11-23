@@ -38,7 +38,7 @@ public class RabbitMQTopology {
     Binding bindUserExchangeToUserBoughtNewGameQueue() {
         Binding binding = BindingBuilder.bind(userBoughtNewGameQueue())
                 .to(userExchange())
-                .with("user.bought_game");
+                .with("user.bought.game");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
