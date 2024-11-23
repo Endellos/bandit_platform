@@ -1,4 +1,5 @@
 package be.kdg.integ5.user.adaptor.in.web;
+import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;
 import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
@@ -23,18 +24,20 @@ public class UserController {
     private final UserMapper userMapper;
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
+    private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
 
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
                           UserViewProfileQuery userViewProfileQuery,
-                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase) {
+                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
         this.userViewProfileQuery = userViewProfileQuery;
         this.userMapper = userMapper;
         this.userAddFriendUseCase = userAddFriendUseCase;
         this.userRemoveFriendUseCase = userRemoveFriendUseCase;
+        this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
     }
 
     @PostMapping("/signup")
@@ -73,6 +76,17 @@ public class UserController {
         userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }
+
+
+
+    @PostMapping("/add-game")
+    public ResponseEntity<String> addGame(@RequestBody UserBoughtGameEvent event) {
+        userBoughtNewGameUseCase.boughtThisGame(event);
+        return ResponseEntity.ok("Game added successfully");
+    }
+
+
+
 
 
 }

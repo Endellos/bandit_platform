@@ -1,3 +1,20 @@
+POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=player&password=password&grant_type=password&scope=openid
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+###
+
+
+
+
+
+
+
 POST http://localhost:8090/api/store/uploadGameMetadata
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -25,4 +42,20 @@ Content-Type: application/java-archive
 < store/build/libs/javafx-swt.jar
 ------Boundary--
 ###
+
+
+POST http://localhost:8090/api/user/add-game
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "userId": "123e4567-e89b-12d3-a456-426614174001",
+  "gameId": "123e4567-e89b-12d3-a456-426614174002",
+  "gameName": "Example Game",
+  "description": "An example game description",
+  "genre": "Action",
+  "price": 49.99,
+  "date": "2024-11-22T18:30:00",
+  "ageLimit": 18
+}
 

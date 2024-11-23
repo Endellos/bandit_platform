@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -13,14 +14,17 @@ import java.util.stream.Collectors;
 @Slf4j
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
-        FriendshipActivityCreatePort, FriendshipActivityDeletePort, FriendshipActivityLoadPort, FriendShipActivityRemovePort {
+        FriendshipActivityCreatePort, FriendshipActivityDeletePort, FriendshipActivityLoadPort, FriendShipActivityRemovePort,
+ShoppingActivityCreatePort {
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
+    private final ShoppingActivityRepository shoppingActivityRepository;
 
-    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository) {
+    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, ShoppingActivityRepository shoppingActivityRepository) {
         this.userRepository = userRepository;
         this.friendshipActivityRepository = friendshipActivityRepository;
+        this.shoppingActivityRepository = shoppingActivityRepository;
     }
     @Override
     public void singUpUser(User user) {
@@ -162,5 +166,19 @@ public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePo
     @Override
     public void removeFriendshipActivity(UUID userId, UUID friendId) {
         friendshipActivityRepository.deleteByUserIdAndFriendId(userId, friendId);
+    }
+
+    @Override
+    public void createShoppingActivity(String userId, UUID gameId, String gameName, String description, String genre, double price, String date, int ageLimit) {
+        JpaShoppingActivity jpaShoppingActivity = new JpaShoppingActivity();
+        jpaShoppingActivity.setUserId(UUID.fromString(userId));
+        jpaShoppingActivity.setGameName(gameName);
+        jpaShoppingActivity.setDescription(description);
+        jpaShoppingActivity.setGenre(genre);
+        jpaShoppingActivity.setPrice(price);
+        jpaShoppingActivity.setDate(LocalDateTime.parse(date));
+        jpaShoppingActivity.setAgeLimit(ageLimit);
+        jpaShoppingActivity.setGameId(gameId);
+        shoppingActivityRepository.save(jpaShoppingActivity);
     }
 }
