@@ -1,6 +1,6 @@
 stages:
   - build
-  - dockerize
+#  - dockerize
 #  - push
 
 variables:
@@ -18,16 +18,16 @@ build:
       - build/libs/*.jar
 
 
-dockerize:
-  stage: dockerize
-  image: docker:latest
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375/
-    DOCKER_DRIVER: overlay2
-  script:
-    - docker build -t $IMAGE_TAG .
+#dockerize:
+#  stage: dockerize
+#  image: docker:latest
+#  services:
+#    - docker:dind
+#  variables:
+#    DOCKER_HOST: tcp://docker:2375/
+#    DOCKER_DRIVER: overlay2
+#  script:
+#    - docker build -t $IMAGE_TAG .
 
 
 #push:
