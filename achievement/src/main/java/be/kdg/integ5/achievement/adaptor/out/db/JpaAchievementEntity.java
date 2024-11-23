@@ -16,8 +16,10 @@ import java.util.UUID;
 public class JpaAchievementEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @JdbcTypeCode(Types.VARCHAR)
-    private UUID achievementId;
+    @Column(name = "id")
+    private UUID id;
 
     @Column(name = "game_id")
     @JdbcTypeCode(Types.VARCHAR)

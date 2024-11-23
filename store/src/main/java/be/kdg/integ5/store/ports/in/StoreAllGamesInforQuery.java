@@ -4,6 +4,6 @@ import be.kdg.integ5.store.domain.Game;
 
 import java.util.List;
 
-public interface StoreGamesInforQuery {
+public interface StoreAllGamesInforQuery {
     List<Game> getGamesInfo();
 }

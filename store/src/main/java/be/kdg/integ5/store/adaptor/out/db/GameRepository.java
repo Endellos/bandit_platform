@@ -5,6 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 public interface GameRepository extends JpaRepository<JpaGameEntity, UUID> {
 
-    JpaGameEntity findByName(String gameId);
+    JpaGameEntity findByNameIgnoreCase(String gameId);
 
 }
