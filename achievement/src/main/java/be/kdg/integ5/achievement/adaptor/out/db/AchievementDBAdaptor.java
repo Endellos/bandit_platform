@@ -1,5 +1,6 @@
 package be.kdg.integ5.achievement.adaptor.out.db;
 import be.kdg.integ5.achievement.domain.Achievement;
+import be.kdg.integ5.achievement.domain.UserGameActivity;
 import be.kdg.integ5.achievement.port.in.out.AchievementLoadPort;
 import be.kdg.integ5.achievement.port.in.out.UserGameActivityLoadPort;
 import org.springframework.stereotype.Repository;
@@ -29,7 +30,8 @@ public class AchievementDBAdaptor implements UserGameActivityLoadPort, Achieveme
             Achievement achievement = new Achievement();
             achievement.setAchievementId(ae.getId());
             achievement.setGameId(ae.getGameId());
-            achievement.setCriteria(ae.getCriteria());
+            achievement.setWinsRequired(ae.getWinsRequired());
+            achievement.setRoundsRequired(ae.getRoundsRequired());
             achievement.setDescription(ae.getDescription());
             achievement.setName(ae.getName());
             achievement.setIconUrl(ae.getIconUrl());
@@ -41,8 +43,23 @@ public class AchievementDBAdaptor implements UserGameActivityLoadPort, Achieveme
 
 
     @Override
-    public void loadUserGameActivity(UUID userId, UUID gameId) {
+    public List<UserGameActivity> loadUserGameActivity(UUID userId, UUID gameId) {
+        List<JpaUserGameActivityEntity> jpaUserGameActivityEntities = userAchievementActivityRepository.findByUserIdAndGameId(userId, gameId);
+        List<UserGameActivity> userGameActivities = new ArrayList<>();
+        for (JpaUserGameActivityEntity ugae : jpaUserGameActivityEntities) {
+            final UserGameActivity userGameActivity = new UserGameActivity(
+                    ugae.getId(),
+                    ugae.getUserId(),
+                    ugae.getGameId(),
+                    ugae.getActivityDate(),
+                    ugae.getGameResult(),
+                    ugae.getNumberOfMoves(),
+                    ugae.getDuration()
+            );
+            userGameActivities.add(userGameActivity);
+        }
 
 
+        return userGameActivities;
     }
 }

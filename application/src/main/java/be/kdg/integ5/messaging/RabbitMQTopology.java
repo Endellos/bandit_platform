@@ -1,4 +1,5 @@
 package be.kdg.integ5.messaging;
+import be.kdg.integ5.achievement.domain.Achievement;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.amqp.core.*;
@@ -39,6 +40,31 @@ public class RabbitMQTopology {
         Binding binding = BindingBuilder.bind(userBoughtNewGameQueue())
                 .to(userExchange())
                 .with("user.bought.game");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+    // ACHIEVEMENT EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+    @Bean
+    TopicExchange achievementExchange() {
+        TopicExchange exchange = new TopicExchange("achievement_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue userAchievedSomethingQueue() {
+        Queue queue = new Queue("user_achieved_something_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindAchievementExchangeToUserAchievedSomethingQueue() {
+        Binding binding = BindingBuilder.bind(userAchievedSomethingQueue())
+                .to(achievementExchange())
+                .with("user.achieved.something");
         amqpAdmin.declareBinding(binding);
         return binding;
     }

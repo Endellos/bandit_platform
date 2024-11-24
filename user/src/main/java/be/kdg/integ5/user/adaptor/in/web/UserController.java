@@ -91,7 +91,7 @@ public class UserController {
 
 
     @PostMapping("/achieved")
-    public ResponseEntity<String> userAchievedSomeythingEventFromRabbitMQ(@RequestBody UserAchievedSomethingEvent event) {
+    public ResponseEntity<String> userAchievedSomeThingEventFromRabbitMQ(@RequestBody UserAchievedSomethingEvent event) {
         userAchievedUseCase.userAchieved(event.userId().toString(), event.achievementId().toString(), event.achievementName(), event.points(), event.timestamp());
         return ResponseEntity.ok("Achievement added successfully");
     }

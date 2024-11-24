@@ -1,6 +1,4 @@
 package be.kdg.integ5.achievement.domain;
-
-import be.kdg.integ5.achievement.domain.GameResult;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
