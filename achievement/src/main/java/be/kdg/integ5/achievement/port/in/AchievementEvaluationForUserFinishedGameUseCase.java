@@ -1,9 +1,8 @@
 package be.kdg.integ5.achievement.port.in;
 import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
 public interface AchievementEvaluationForUserFinishedGameUseCase {
-    void evaluateGameSession(GameTerminatedEvent event);
+    void evaluateUserAchievements(GameTerminatedEvent event);
 }
-
 
 // the game is over
 // gam bc sends the game over for user event to this achievement bc

@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.UUID;
 
-public interface UserAchievementActivityRepository extends JpaRepository<JpaUserGameActivityEntity, Long> {
+public interface UserAchievementActivityRepository extends JpaRepository<JpaUserFinishedGameActivityEntity, Long> {
 
-    List<JpaUserGameActivityEntity> findByUserIdAndGameId(UUID userId, UUID gameId);
+    List<JpaUserFinishedGameActivityEntity> findByUserIdAndGameId(UUID userId, UUID gameId);
 }
