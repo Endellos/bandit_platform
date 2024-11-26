@@ -6,4 +6,5 @@ public record AchievementActivity (
         UUID userId,
         UUID achievementId,
         String achievementName,
+        String gameName,
         String timestamp){}
