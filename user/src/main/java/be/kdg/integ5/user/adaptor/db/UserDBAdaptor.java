@@ -8,8 +8,6 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Repository
@@ -186,12 +184,12 @@ ShoppingActivityCreatePort, AchievementCreatePort {
 
     @Override
     public void createAchievement(String userId, String achievementId, String achievementName, int points, String timestamp) {
-        JpaAchievementActivity jpaAchievementActivity = new JpaAchievementActivity();
-        jpaAchievementActivity.setUserId(UUID.fromString(userId));
-        jpaAchievementActivity.setAchievementId(UUID.fromString(achievementId));
-        jpaAchievementActivity.setAchievementName(achievementName);
-        jpaAchievementActivity.setPoints(points);
-        jpaAchievementActivity.setTimestamp(LocalDateTime.parse(timestamp));
-        achievementActivityRepository.save(jpaAchievementActivity);
+        JpaAchievementActivityEntity jpaAchievementActivityEntity = new JpaAchievementActivityEntity();
+        jpaAchievementActivityEntity.setUserId(UUID.fromString(userId));
+        jpaAchievementActivityEntity.setAchievementId(UUID.fromString(achievementId));
+        jpaAchievementActivityEntity.setAchievementName(achievementName);
+        jpaAchievementActivityEntity.setPoints(points);
+        jpaAchievementActivityEntity.setTimestamp(LocalDateTime.parse(timestamp));
+        achievementActivityRepository.save(jpaAchievementActivityEntity);
     }
 }

@@ -99,5 +99,4 @@ coverage/
 .cache/
 tmp/
 
-
 buildSrc/build/

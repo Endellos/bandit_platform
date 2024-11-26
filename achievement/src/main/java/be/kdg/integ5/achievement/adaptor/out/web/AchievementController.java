@@ -1,13 +1,22 @@
 package be.kdg.integ5.achievement.adaptor.out.web;
-
+import be.kdg.integ5.achievement.port.in.AchievementEvaluationForUserFinishedGameUseCase;
+import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+@Slf4j
 @RestController
 @RequestMapping("/achievement")
 public class AchievementController {
+
+    private final AchievementEvaluationForUserFinishedGameUseCase achievementEvaluationForUserFinishedGameUseCase;
+
+    public AchievementController(AchievementEvaluationForUserFinishedGameUseCase achievementEvaluationForUserFinishedGameUseCase) {
+        this.achievementEvaluationForUserFinishedGameUseCase = achievementEvaluationForUserFinishedGameUseCase;
+    }
 
 
     //http://localhost:8093/api/achievement
@@ -20,7 +29,6 @@ public class AchievementController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
-
     //player
     public ResponseEntity<HttpStatus> assignAchievementToPlayer() {
         return new ResponseEntity<>(HttpStatus.OK);
@@ -32,4 +40,9 @@ public class AchievementController {
     }
 
 
+    @PostMapping("/termination")
+    public void getUserAchievements(@RequestBody GameTerminatedEvent event) {
+        achievementEvaluationForUserFinishedGameUseCase.evaluateUserAchievements(event);
+        log.info("User achievements evaluated for gameId: {} and userId: {}", event.gameId(), event.userId());
+    }
 }

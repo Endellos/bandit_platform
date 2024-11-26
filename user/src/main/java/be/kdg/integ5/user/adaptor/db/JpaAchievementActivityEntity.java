@@ -1,18 +1,14 @@
 package be.kdg.integ5.user.adaptor.db;
-
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
-import org.springframework.expression.spel.ast.TypeCode;
-
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.UUID;
-
 @Table(name = "achievement_activity")
 @Entity
 @Data
-public class JpaAchievementActivity {
+public class JpaAchievementActivityEntity{
 
     @Id
     @JdbcTypeCode(Types.VARCHAR)
@@ -30,10 +26,15 @@ public class JpaAchievementActivity {
     @Column(name = "ach_name")
     private String achievementName;
 
+    @Column(name = "game_name")
+    private String gameName;
+
     @Column(name = "ach_points")
     private int points;
 
     @Column(name = "timestamp")
     private LocalDateTime timestamp;
 
+    @Column(name = "image_url")
+    private String imageUrl;
 }

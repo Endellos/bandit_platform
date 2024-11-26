@@ -1,4 +1,5 @@
 package be.kdg.integ5.user.adaptor.in.listener;
+import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.port.in.UserBoughtNewGameUseCase;
 import be.kdg.integ5.user.port.in.UserSignUpUseCase;
@@ -37,4 +38,29 @@ public class UserListener {
     public void handleUserBoughtGameEvent(UserBoughtGameEvent event) {
         userBoughtNewGameUseCase.boughtThisGame(event);
     }
+
+    @RabbitListener(queues = "user_achieved_something_q")
+    public void handleUserAchievedSomethingEvent(UserAchievedSomethingEvent event) {
+        log.info("Received UserAchievedSomethingEvent: {}", event);
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
