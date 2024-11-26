@@ -183,10 +183,10 @@ ShoppingActivityCreatePort, AchievementCreatePort {
     }
 
     @Override
-    public void createAchievement(String userId, String achievementId, String achievementName, int points, String timestamp) {
+    public void createAchievement(UUID userId, UUID achievementId, String achievementName, int points, String timestamp) {
         JpaAchievementActivityEntity jpaAchievementActivityEntity = new JpaAchievementActivityEntity();
-        jpaAchievementActivityEntity.setUserId(UUID.fromString(userId));
-        jpaAchievementActivityEntity.setAchievementId(UUID.fromString(achievementId));
+        jpaAchievementActivityEntity.setUserId(userId);
+        jpaAchievementActivityEntity.setAchievementId(achievementId);
         jpaAchievementActivityEntity.setAchievementName(achievementName);
         jpaAchievementActivityEntity.setPoints(points);
         jpaAchievementActivityEntity.setTimestamp(LocalDateTime.parse(timestamp));

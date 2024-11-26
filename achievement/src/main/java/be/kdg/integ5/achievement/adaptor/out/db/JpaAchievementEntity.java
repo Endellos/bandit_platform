@@ -12,7 +12,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "achievements")
+@Table(name = "jpa_achievements")
 public class JpaAchievementEntity {
 
     @Id

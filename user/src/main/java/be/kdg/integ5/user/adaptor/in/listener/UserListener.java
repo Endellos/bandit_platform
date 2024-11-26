@@ -1,6 +1,7 @@
 package be.kdg.integ5.user.adaptor.in.listener;
 import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
+import be.kdg.integ5.user.port.in.UserAchievedUseCase;
 import be.kdg.integ5.user.port.in.UserBoughtNewGameUseCase;
 import be.kdg.integ5.user.port.in.UserSignUpUseCase;
 import lombok.extern.slf4j.Slf4j;
@@ -14,10 +15,13 @@ public class UserListener {
 
     private final UserSignUpUseCase userSignUpUseCase;
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
+    private final UserAchievedUseCase userAchievedUseCase;
 
-    public UserListener(UserSignUpUseCase userSignUpUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase) {
+    public UserListener(UserSignUpUseCase userSignUpUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase,
+                        UserAchievedUseCase userAchievedUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
+        this.userAchievedUseCase = userAchievedUseCase;
     }
 //
 //    @RabbitListener(queues = "signup")
@@ -42,6 +46,7 @@ public class UserListener {
     @RabbitListener(queues = "user_achieved_something_q")
     public void handleUserAchievedSomethingEvent(UserAchievedSomethingEvent event) {
         log.info("Received UserAchievedSomethingEvent: {}", event);
+        userAchievedUseCase.userAchieved(event);
     }
 }
 

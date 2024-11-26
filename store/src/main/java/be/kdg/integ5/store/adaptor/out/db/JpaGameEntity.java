@@ -15,7 +15,7 @@ import java.util.UUID;
 @ToString
 @Setter
 @Getter
-@Table(name = "game")
+@Table(name = "jpa_game")
 public class JpaGameEntity {
 
     @Id

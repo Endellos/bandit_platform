@@ -5,7 +5,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.UUID;
-@Table(name = "achievement_activity")
+@Table(name = "jpa_user_achievement_activity")
 @Entity
 @Data
 public class JpaAchievementActivityEntity{

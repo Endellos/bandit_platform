@@ -13,7 +13,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "shopping_activity")
+@Table(name = "jpa_user_shopping_activity")
 public class JpaShoppingActivity {
 
     @Id

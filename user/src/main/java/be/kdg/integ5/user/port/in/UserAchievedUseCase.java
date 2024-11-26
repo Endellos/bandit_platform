@@ -1,5 +1,7 @@
 package be.kdg.integ5.user.port.in;
 
+import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
+
 public interface UserAchievedUseCase {
-    void userAchieved(String userId, String achievementId, String achievementName, int points, String timestamp);
+    void userAchieved(UserAchievedSomethingEvent userAchievedSomethingEvent);
 }
