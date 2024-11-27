@@ -31,16 +31,12 @@ public class JpaAchievementEntity {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "wins_required")
-    private int winsRequired;
-
-    @Column(name = "rounds_required")
-    private int roundsRequired;
+    @Column(name = "criteria")
+    private String criteria;
 
     @Column(name = "reward_points")
     private int rewardPoints;
 
     @Column(name = "icon_url")
     private String iconUrl;
-
 }

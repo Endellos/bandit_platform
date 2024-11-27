@@ -5,7 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 @Slf4j
 @RestController
 @RequestMapping("/achievement")
@@ -16,7 +15,6 @@ public class AchievementController {
     public AchievementController(AchievementEvaluationForUserFinishedGameUseCase achievementEvaluationForUserFinishedGameUseCase) {
         this.achievementEvaluationForUserFinishedGameUseCase = achievementEvaluationForUserFinishedGameUseCase;
     }
-
 
     //http://localhost:8093/api/achievement
     public String hello() {
@@ -40,8 +38,8 @@ public class AchievementController {
 
 
     @PostMapping("/termination")
-    public void getUserAchievements(@RequestBody GameTerminatedEvent event) {
+    public void getUserAchievements(@RequestBody GameTerminatedEvent event) throws Exception {
+        log.info("Received game terminated event: " + event);
         achievementEvaluationForUserFinishedGameUseCase.evaluateUserAchievements(event);
-        log.info("User achievements evaluated for gameId: {} and userId: {}", event.gameId(), event.userId());
     }
 }

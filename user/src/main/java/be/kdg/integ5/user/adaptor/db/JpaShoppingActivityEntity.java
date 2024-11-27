@@ -14,7 +14,7 @@ import java.util.UUID;
 @Builder
 @Entity
 @Table(name = "jpa_user_shopping_activity")
-public class JpaShoppingActivity {
+public class JpaShoppingActivityEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

@@ -2,5 +2,9 @@ package be.kdg.integ5.user.adaptor.db;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ShoppingActivityRepository extends JpaRepository<JpaShoppingActivity, Long> {
+import java.util.List;
+import java.util.UUID;
+
+public interface ShoppingActivityRepository extends JpaRepository<JpaShoppingActivityEntity, Long> {
+    List<JpaShoppingActivityEntity> findAllByUserId(UUID userId);
 }

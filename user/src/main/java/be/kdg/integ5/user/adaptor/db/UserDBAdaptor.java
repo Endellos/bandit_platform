@@ -12,15 +12,16 @@ import java.util.*;
 @Slf4j
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
-        FriendshipActivityCreatePort, FriendshipActivityDeletePort, FriendshipActivityLoadPort, FriendShipActivityRemovePort,
-ShoppingActivityCreatePort, AchievementCreatePort {
+        FriendshipActivityCreatePort, FriendshipActivityLoadPort, FriendShipActivityRemovePort,
+ShoppingActivityCreatePort, AchievementActivityCreatePort {
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
     private final ShoppingActivityRepository shoppingActivityRepository;
     private final AchievementActivityRepository achievementActivityRepository;
 
-    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository, ShoppingActivityRepository shoppingActivityRepository, AchievementActivityRepository achievementActivityRepository) {
+    public UserDBAdaptor(JpaUserRepository userRepository, FriendshipActivityRepository friendshipActivityRepository,
+                         ShoppingActivityRepository shoppingActivityRepository, AchievementActivityRepository achievementActivityRepository) {
         this.userRepository = userRepository;
         this.friendshipActivityRepository = friendshipActivityRepository;
         this.shoppingActivityRepository = shoppingActivityRepository;
@@ -43,18 +44,39 @@ ShoppingActivityCreatePort, AchievementCreatePort {
         userRepository.save(jpaUserEntity);
     }
 
-
-
-
-
-
-
-
-
     @Override
     public User loadUser(UUID userId) {
 
-        List<JpaFriendshipActivityEntity> latestActivities = friendshipActivityRepository.findAllByUserId(userId);
+        List<JpaFriendshipActivityEntity> friendShipActivities = friendshipActivityRepository.findAllByUserId(userId);
+        List<FriendShipActivity> friendShipActivity = friendShipActivities.stream()
+                .map(jpaFriendshipActivityEntity -> new FriendShipActivity(
+                        jpaFriendshipActivityEntity.getUserId(),
+                        jpaFriendshipActivityEntity.getFriendId(),
+                        jpaFriendshipActivityEntity.getTimestamp()))
+                .toList();
+
+
+        List<JpaAchievementActivityEntity> achievementActivity = achievementActivityRepository.findAllByUserId(userId);
+        List<AchievementActivity> achievementActivities = achievementActivity.stream()
+                .map(jpaAchievementActivityEntity -> new AchievementActivity(
+                        jpaAchievementActivityEntity.getUserId(),
+                        jpaAchievementActivityEntity.getAchievementId(),
+                        jpaAchievementActivityEntity.getAchievementName(),
+                        jpaAchievementActivityEntity.getGameName(),
+                        jpaAchievementActivityEntity.getTimestamp()))
+                .toList();
+
+        List<JpaShoppingActivityEntity> shoppingActivity = shoppingActivityRepository.findAllByUserId(userId);
+        List<ShoppingActivity> shoppingActivities = shoppingActivity.stream()
+                .map(jpaShoppingActivityEntity -> new ShoppingActivity(
+                        jpaShoppingActivityEntity.getUserId(),
+                        jpaShoppingActivityEntity.getGameName(),
+                        jpaShoppingActivityEntity.getDescription(),
+                        jpaShoppingActivityEntity.getGenre(),
+                        jpaShoppingActivityEntity.getPrice(),
+                        jpaShoppingActivityEntity.getDate(),
+                        jpaShoppingActivityEntity.getAgeLimit()))
+                .toList();
 
         User user = userRepository.findById(userId)
                 .map(jpaUserEntity -> {
@@ -74,7 +96,7 @@ ShoppingActivityCreatePort, AchievementCreatePort {
                 })
                 .orElseThrow(() -> new NoSuchElementException("User with ID " + userId + " not found"));
 
-        user.getFriendIds().addAll(latestActivities.stream()
+        user.getFriendIds().addAll(friendShipActivities.stream()
                 .map(JpaFriendshipActivityEntity::getFriendId)
                 .toList());
 
@@ -82,21 +104,6 @@ ShoppingActivityCreatePort, AchievementCreatePort {
 
 
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @Override
     public User loadByUserName(String userName) {
@@ -121,7 +128,6 @@ ShoppingActivityCreatePort, AchievementCreatePort {
             throw new NoSuchElementException("User with username " + userName + " not found");
         }
     }
-
 
     @Override
     public void updateDemographicData(UUID userId, String country, LocalDate birth, Gender gender) {
@@ -153,7 +159,6 @@ ShoppingActivityCreatePort, AchievementCreatePort {
         return null;
     }
 
-
     @Override
     public void createFriendshipActivity(FriendShipActivity friendShipActivity) {
         JpaFriendshipActivityEntity jpaFriendshipActivityEntity = new JpaFriendshipActivityEntity();
@@ -170,16 +175,16 @@ ShoppingActivityCreatePort, AchievementCreatePort {
 
     @Override
     public void createShoppingActivity(String userId, UUID gameId, String gameName, String description, String genre, double price, String date, int ageLimit) {
-        JpaShoppingActivity jpaShoppingActivity = new JpaShoppingActivity();
-        jpaShoppingActivity.setUserId(UUID.fromString(userId));
-        jpaShoppingActivity.setGameName(gameName);
-        jpaShoppingActivity.setDescription(description);
-        jpaShoppingActivity.setGenre(genre);
-        jpaShoppingActivity.setPrice(price);
-        jpaShoppingActivity.setDate(LocalDateTime.parse(date));
-        jpaShoppingActivity.setAgeLimit(ageLimit);
-        jpaShoppingActivity.setGameId(gameId);
-        shoppingActivityRepository.save(jpaShoppingActivity);
+        JpaShoppingActivityEntity jpaShoppingActivityEntity = new JpaShoppingActivityEntity();
+        jpaShoppingActivityEntity.setUserId(UUID.fromString(userId));
+        jpaShoppingActivityEntity.setGameName(gameName);
+        jpaShoppingActivityEntity.setDescription(description);
+        jpaShoppingActivityEntity.setGenre(genre);
+        jpaShoppingActivityEntity.setPrice(price);
+        jpaShoppingActivityEntity.setDate(LocalDateTime.parse(date));
+        jpaShoppingActivityEntity.setAgeLimit(ageLimit);
+        jpaShoppingActivityEntity.setGameId(gameId);
+        shoppingActivityRepository.save(jpaShoppingActivityEntity);
     }
 
     @Override
