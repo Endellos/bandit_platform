@@ -1,5 +1,4 @@
 package be.kdg.integ5.achievement.domain;
-
 import be.kdg.integ5.achievement.core.util.JsonUtil;
 import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
 import lombok.AllArgsConstructor;
@@ -7,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-
 import java.util.*;
 import java.util.function.BiPredicate;
 
@@ -26,13 +24,10 @@ public class Achievement {
     private String iconUrl;
 
     public Boolean calculateIfPlayerIsWorthyOfThisAchievementOrNot(GameTerminatedEvent event) throws Exception {
-        log.info("1");
+
         String userPerformanceJson = event.userPerformance();
         Map<String, Object> userPerformance = JsonUtil.extractKeyValuePairs(userPerformanceJson);
-        log.info("2");
         List<Map<String, Object>> criteriaList = JsonUtil.extractCriteria(this.criteria);
-
-        log.info("3");
 
         Map<String, BiPredicate<Object, Object>> operators = new HashMap<>();
         operators.put("==", (a, b) -> compareWithTypeConversion(a, b) == 0);
@@ -42,22 +37,16 @@ public class Achievement {
         operators.put(">", (a, b) -> compareWithTypeConversion(a, b) > 0);
         operators.put("<", (a, b) -> compareWithTypeConversion(a, b) < 0);
 
-        log.info("4");
-
         for (Map<String, Object> criterion : criteriaList) {
             String key = (String) criterion.get("key");
             String operator = (String) criterion.get("operator");
             Object expectedValue = criterion.get("value");
             Object actualValue = userPerformance.get(key);
 
-            log.info("5");
-
             if (actualValue == null) {
                 log.info("User performance does not contain key: " + key);
                 return false;
             }
-
-            log.info("6");
 
             BiPredicate<Object, Object> operatorFunction = operators.get(operator);
             if (operatorFunction == null) {
@@ -65,18 +54,12 @@ public class Achievement {
                 return false;
             }
 
-            log.info("7");
-
             boolean result = operatorFunction.test(actualValue, expectedValue);
             if (!result) {
                 log.info("Criterion not met: " + key + " " + operator + " " + expectedValue + " (actual: " + actualValue + ")");
                 return false;
             }
-
-            log.info("8");
         }
-
-        log.info("9");
         return true;
     }
 
@@ -110,11 +93,9 @@ public class Achievement {
         if (obj instanceof String) {
             String str = (String) obj;
 
-
             if (str.equalsIgnoreCase("true") || str.equalsIgnoreCase("false")) {
                 return Boolean.parseBoolean(str);
             }
-
 
             try {
                 return Double.parseDouble(str);
@@ -122,7 +103,6 @@ public class Achievement {
 
             }
         }
-
         return obj;
     }
 }
