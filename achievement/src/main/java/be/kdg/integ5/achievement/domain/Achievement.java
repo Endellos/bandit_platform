@@ -19,7 +19,7 @@ public class Achievement {
     private UUID gameId;
     private String name;
     private String description;
-    private String criteria; // JSON string containing the criteria
+    private String criteria;
     private int winsRequired;
     private String iconUrl;
 

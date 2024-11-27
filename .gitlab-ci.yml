@@ -1,0 +1,19 @@
+stages:
+  - build
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+
+image: gradle:8.5.0-jdk17
+services:
+  - docker:dind
+
+build:
+  stage: build
+  script:
+    - gradle clean bootJar
+  artifacts:
+    paths:
+      - build/libs/*.jar
