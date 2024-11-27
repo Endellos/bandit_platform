@@ -35,12 +35,12 @@ public class Achievement {
         log.info("3");
 
         Map<String, BiPredicate<Object, Object>> operators = new HashMap<>();
-        operators.put("==", Objects::equals);
-        operators.put("!=", (a, b) -> !Objects.equals(a, b));
-        operators.put(">=", (a, b) -> compare(a, b) >= 0);
-        operators.put("<=", (a, b) -> compare(a, b) <= 0);
-        operators.put(">", (a, b) -> compare(a, b) > 0);
-        operators.put("<", (a, b) -> compare(a, b) < 0);
+        operators.put("==", (a, b) -> compareWithTypeConversion(a, b) == 0);
+        operators.put("!=", (a, b) -> compareWithTypeConversion(a, b) != 0);
+        operators.put(">=", (a, b) -> compareWithTypeConversion(a, b) >= 0);
+        operators.put("<=", (a, b) -> compareWithTypeConversion(a, b) <= 0);
+        operators.put(">", (a, b) -> compareWithTypeConversion(a, b) > 0);
+        operators.put("<", (a, b) -> compareWithTypeConversion(a, b) < 0);
 
         log.info("4");
 
@@ -59,11 +59,9 @@ public class Achievement {
 
             log.info("6");
 
-
             BiPredicate<Object, Object> operatorFunction = operators.get(operator);
             if (operatorFunction == null) {
                 log.info("Unsupported operator: " + operator);
-
                 return false;
             }
 
@@ -78,20 +76,53 @@ public class Achievement {
             log.info("8");
         }
 
-
         log.info("9");
         return true;
     }
 
-    private static int compare(Object a, Object b) {
-        if (a instanceof Number && b instanceof Number) {
-            Double aDouble = ((Number) a).doubleValue();
-            Double bDouble = ((Number) b).doubleValue();
+
+    private int compareWithTypeConversion(Object a, Object b) {
+        Object valueA = convertToComparableType(a);
+        Object valueB = convertToComparableType(b);
+
+        if (valueA instanceof Number && valueB instanceof Number) {
+            Double aDouble = ((Number) valueA).doubleValue();
+            Double bDouble = ((Number) valueB).doubleValue();
             return Double.compare(aDouble, bDouble);
-        } else if (a instanceof Comparable && b instanceof Comparable) {
-            return ((Comparable) a).compareTo(b);
+        } else if (valueA instanceof Boolean && valueB instanceof Boolean) {
+            Boolean aBool = (Boolean) valueA;
+            Boolean bBool = (Boolean) valueB;
+            return aBool.compareTo(bBool);
+        } else if (valueA instanceof String && valueB instanceof String) {
+            String strA = (String) valueA;
+            String strB = (String) valueB;
+            return strA.compareTo(strB);
         } else {
-            throw new IllegalArgumentException("Cannot compare non-comparable objects: " + a + ", " + b);
+
+            String strA = valueA.toString();
+            String strB = valueB.toString();
+            return strA.compareTo(strB);
         }
+    }
+
+
+    private Object convertToComparableType(Object obj) {
+        if (obj instanceof String) {
+            String str = (String) obj;
+
+
+            if (str.equalsIgnoreCase("true") || str.equalsIgnoreCase("false")) {
+                return Boolean.parseBoolean(str);
+            }
+
+
+            try {
+                return Double.parseDouble(str);
+            } catch (NumberFormatException e) {
+
+            }
+        }
+
+        return obj;
     }
 }

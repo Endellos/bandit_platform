@@ -14,6 +14,6 @@ Authorization: Bearer {{access_token}}
 {
   "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
   "userId": "123e4567-e89b-12d3-a456-426614174003",
-  "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 1, \"duration\": 200}"
+  "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 10, \"duration\": 300}"
 }
 
