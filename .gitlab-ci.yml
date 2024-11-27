@@ -16,4 +16,8 @@ build:
     - gradle clean bootJar
   artifacts:
     paths:
-      - build/libs/*.jar
+      - achievement/build/libs/*.jar
+      - store/build/libs/*.jar
+      - user/build/libs/*.jar
+      - application/build/libs/*.jar
+
