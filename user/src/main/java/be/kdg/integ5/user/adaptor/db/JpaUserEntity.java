@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Data
 @Entity
-@Table(name = "users")
+@Table(name = "jpa_users")
 @NoArgsConstructor
 public class JpaUserEntity {
 

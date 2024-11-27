@@ -5,7 +5,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import java.sql.Types;
 import java.util.UUID;
 @Entity
-@Table
+@Table(name = "jpa_user_obtained_achievements_projection")
 @Data
 public class JpaUserObtainedAchievementsProjectionEntity {
 

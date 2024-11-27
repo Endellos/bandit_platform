@@ -36,8 +36,9 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
             Achievement achievement = new Achievement();
             achievement.setAchievementId(ae.getId());
             achievement.setGameId(ae.getGameId());
-            achievement.setWinsRequired(ae.getWinsRequired());
-            achievement.setRoundsRequired(ae.getRoundsRequired());
+//            achievement.setWinsRequired(ae.getWinsRequired());
+//            achievement.setRoundsRequired(ae.getRoundsRequired());
+            achievement.setCriteria(ae.getCriteria());
             achievement.setDescription(ae.getDescription());
             achievement.setName(ae.getName());
             achievement.setIconUrl(ae.getIconUrl());
