@@ -45,6 +45,7 @@ public class UserListener {
 
     @RabbitListener(queues = "user_achieved_something_q")
     public void handleUserAchievedSomethingEvent(UserAchievedSomethingEvent event) {
+        log.info("Received UserAchievedSomethingEvent: {}", event);
         userAchievedUseCase.userAchieved(event);
     }
 }
