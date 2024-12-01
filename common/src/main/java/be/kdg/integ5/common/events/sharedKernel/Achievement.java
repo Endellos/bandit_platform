@@ -1,6 +1,4 @@
-package be.kdg.integ5.achievement.domain;
-import be.kdg.integ5.achievement.core.util.JsonUtil;
-import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
+package be.kdg.integ5.common.events.sharedKernel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -8,7 +6,6 @@ import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import java.util.*;
 import java.util.function.BiPredicate;
-
 @Slf4j
 @Getter
 @Setter
@@ -17,6 +14,7 @@ import java.util.function.BiPredicate;
 public class Achievement {
     private UUID achievementId;
     private UUID gameId;
+    private String gameName;
     private String name;
     private String description;
     private String criteria;

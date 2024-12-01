@@ -8,7 +8,7 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=p
 %}
 
 ###
-### Sign up
+### this endpoint will sign up a new user using basic information . this will be an event published by the KC
 POST http://localhost:8090/api/user/signup
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -22,8 +22,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-### update the information of the user
-
+### we use a form to update the user demographic information after the user logged in and then we will update the database
 PUT http://localhost:8090/api/user/update-demographics
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -36,8 +35,8 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-
-GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174003
+### this endpoint is used to print a user and his information using the user id
+GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174001
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -60,4 +59,3 @@ Authorization: Bearer {{access_token}}
   "userId": "123e4567-e89b-12d3-a456-426614174001",
   "friendId": "123e4567-e89b-12d3-a456-426614174003"
 }
-

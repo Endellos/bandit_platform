@@ -14,5 +14,19 @@ Authorization: Bearer {{access_token}}
 {
   "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
   "userId": "123e4567-e89b-12d3-a456-426614174003",
+  "sessionId": "123e4567-e89b-12d3-a456-426614174009",
   "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 10, \"duration\": 300}"
+}
+
+
+###
+POST http://localhost:8090/api/achievement/termination
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
+  "userId": "123e4567-e89b-12d3-a456-426614174003",
+  "sessionId": "123e4567-e89b-12d3-a456-426614174009",
+  "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 25, \"duration\": 100}"
 }
