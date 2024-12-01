@@ -1,11 +1,9 @@
 package be.kdg.integ5.user.adaptor.dto;
-
 import be.kdg.integ5.user.domain.Gender;
 import lombok.Data;
-
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
-
 @Data
 public class UserDto {
     private UUID userId;
@@ -20,4 +18,6 @@ public class UserDto {
     private double rating;
     private LocalDate birthDate;
     private String country;
+
+    private List<FriendDto> friends;
 }

@@ -1,7 +1,9 @@
 package be.kdg.integ5.user.core;
+import be.kdg.integ5.user.domain.Friend;
 import be.kdg.integ5.user.domain.FriendShipActivity;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.UserAddFriendUseCase;
+import be.kdg.integ5.user.port.out.FriendLoadPort;
 import be.kdg.integ5.user.port.out.FriendshipActivityCreatePort;
 import be.kdg.integ5.user.port.out.UserLoadPort;
 import jakarta.transaction.Transactional;
@@ -14,20 +16,22 @@ public class DefaultUserAddFriendUseCase implements UserAddFriendUseCase {
 
     private final UserLoadPort userLoadPort;
     private final FriendshipActivityCreatePort friendshipActivityCreatePort;
+    private final FriendLoadPort friendLoadPort;
 
     public DefaultUserAddFriendUseCase(UserLoadPort userLoadPort,
-                                       FriendshipActivityCreatePort friendshipActivityCreatePort) {
+                                       FriendshipActivityCreatePort friendshipActivityCreatePort, FriendLoadPort friendLoadPort) {
         this.userLoadPort = userLoadPort;
         this.friendshipActivityCreatePort = friendshipActivityCreatePort;
+        this.friendLoadPort = friendLoadPort;
     }
 
     @Transactional
     @Override
     public void addFriend(UUID userId, UUID friendId) {
+        Friend friend = friendLoadPort.loadFriend(friendId);
         User user = userLoadPort.loadUser(userId);
         if (user != null) {
-            FriendShipActivity newFriend = user.makeFriend(friendId);
-            user.makeFriend(friendId);
+            FriendShipActivity newFriend = user.makeFriend(friend);
             friendshipActivityCreatePort.createFriendshipActivity(newFriend);
         }
     }
