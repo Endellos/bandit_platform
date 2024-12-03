@@ -8,39 +8,28 @@ dependencies {
     implementation project(':store')
     implementation project(':user')
     implementation project(':achievement')
+
     runtimeOnly 'com.mysql:mysql-connector-j'
+
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-security'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework.security:spring-security-test'
-
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
 
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
-
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
 
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
 
-    implementation 'org.keycloak:keycloak-core:25.0.4' // Replace with your Keycloak version
-    implementation 'org.keycloak:keycloak-core:25.0.4'
-    implementation 'com.rabbitmq:amqp-client:5.18.0'
-
-    implementation 'org.keycloak:keycloak-core:25.0.4' // Replace with your Keycloak version
-    implementation 'com.rabbitmq:amqp-client:5.18.0'   // RabbitMQ client
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
-    implementation 'org.keycloak:keycloak-server-spi:21.1.1' // Replace with your Keycloak version
-
-    implementation 'org.keycloak:keycloak-services:25.0.6'
     implementation 'org.keycloak:keycloak-core:25.0.5'
+    implementation 'org.keycloak:keycloak-services:26.0.6'
+    implementation 'org.keycloak:keycloak-server-spi:21.1.1'
 
-
-
+    implementation 'com.rabbitmq:amqp-client:5.18.0'
 }
