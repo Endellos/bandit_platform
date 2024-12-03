@@ -1,5 +1,5 @@
 package be.kdg.integ5.achievement.core;
-import be.kdg.integ5.achievement.domain.Achievement;
+import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
 import be.kdg.integ5.achievement.port.in.AchievementEvaluationForUserFinishedGameUseCase;
 import be.kdg.integ5.achievement.port.out.AchievementImmedietelyObtainedByUserPublishPort;
@@ -38,12 +38,16 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
 
         for (Achievement a : achievements){
             if (a.calculateIfPlayerIsWorthyOfThisAchievementOrNot(event)) {
+                log.info("User has achieved: " + a.getGameName());
+                log.info("User has achieved: " + a.calculateIfPlayerIsWorthyOfThisAchievementOrNot(event));
                 UUID achievementId = a.getAchievementId();
                 UUID gameId = a.getGameId();
                 String achievementName = a.getName();
                 LocalDateTime timestamp = LocalDateTime.now();
+                String gameName = a.getGameName();
+                String url = a.getIconUrl();
 
-                UserAchievedSomethingEvent userAchievedSomethingEvent = new UserAchievedSomethingEvent(event.userId(), achievementId, gameId, achievementName, 10, timestamp.toString());
+                UserAchievedSomethingEvent userAchievedSomethingEvent = new UserAchievedSomethingEvent(event.userId(), achievementId, gameId, gameName, achievementName, 10, timestamp.toString(), url);
 
                 AchievementObtainedProjection achievementObtainedProjection = achievementsObtainedProjectionLoadPort.loadAchievementsObtainedProjection(event.userId(), event.gameId(), achievementId);
 

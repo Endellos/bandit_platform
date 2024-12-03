@@ -18,7 +18,7 @@ VALUES
 
 INSERT INTO jpa_game (age_limit, price, rating, release_date, id, description, genre, name)
 VALUES
-    (12, 29.99, 4.5, '2022-10-15', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'A thrilling game of strategy and wit.', 'STRATEGY', 'BattlShip'),
+    (12, 29.99, 4.5, '2022-10-15', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'A thrilling game of strategy and wit', 'STRATEGY', 'BattleShip'),
     (8, 19.99, 4.8, '2021-05-20', '2b3c4d5e-6789-01ab-cdef-2345678901bc', 'Fun for the whole family, solve mysteries and clues.', 'PUZZLE', 'Clue');
 
 
@@ -27,7 +27,7 @@ INSERT INTO jpa_achievements (id, game_id, game_name, name, description, criteri
 VALUES
     ('a1b2c3d4-e5f6-7890-ab12-c3d4e5f67890',
      '1a2b3c4d-5678-90ab-cdef-1234567890ab',
-        'BattlShip',
+        'BattleShip',
      'First Victory',
      'Win your first game of Battleship.',
      '{
@@ -60,3 +60,87 @@ VALUES
      100,
      'https://example.com/icons/master_tactician.png' -- Icon URL
     );
+
+
+INSERT INTO jpa_achievements (
+    reward_points, game_id, id, criteria, description, game_name, icon_url, name
+) VALUES (
+             50,
+             '1a2b3c4d-5678-90ab-cdef-1234567890ab',
+             'd4e5f6c7-890a-bcde-f123-4567890abcde',
+             '{
+                 "criteria": [
+                     { "key": "win", "operator": "==", "value": true },
+                     { "key": "misses", "operator": "<=", "value": 5 },
+                     { "key": "hits", "operator": ">=", "value": 15 },
+                     { "key": "duration", "operator": "<=", "value": 200 }
+                 ]
+             }',
+             'Demonstrate advanced strategic skills with minimal errors.',
+             'BattleShip',
+             'https://example.com/icons/strategic_mastery.png',
+             'Strategic Mastery'
+         );
+
+
+
+INSERT INTO jpa_achievement_minimal (points, id, description, game_name, name)
+VALUES
+    (10,
+     'a1b2c3d4-e5f6-7890-ab12-c3d4e5f67890',
+     'Win your first game of Battleship.',
+     'BattleShip',
+     'First Victory');
+
+INSERT INTO jpa_achievement_minimal (points, id, description, game_name, name)
+VALUES
+    (100,
+     'c3d4e5f6-7890-ab12-cdef-34567890abcd',
+     'Achieve a flawless victory with outstanding performance.',
+     'BattleShip',
+     'Second Victory');
+
+INSERT INTO jpa_achievement_minimal (points, id, description, game_name, name)
+VALUES
+    (50,
+     'd4e5f6c7-890a-bcde-f123-4567890abcde',
+     'Demonstrate advanced strategic skills with minimal errors.',
+     'BattleShip',
+     'Strategic Mastery');
+
+
+
+
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+            12,29.99,'2024-12-03 19:09:39.180909',x'1a2b3c4d567890abcdef1234567890ab',x'b4fdb45788264e06b64e47e4a7a4f68f',
+             x'123e4567e89b12d3a456426614174001','A thrilling game of strategy and wit.','BattleShip','STRATEGY'
+         );
+
+
+INSERT INTO jpa_user_achievement_activity (
+    ach_points, timestamp, ach_id, activity_id, player_id, ach_name, game_name, image_url, is_locked
+) VALUES (
+             10,
+             '2024-12-03 19:15:15.438804',
+             'a1b2c3d4-e5f6-7890-ab12-c3d4e5f67890',
+             'a247d2d0-2ca6-4a18-bb3b-d2194dca2808',
+             '123e4567-e89b-12d3-a456-426614174001',
+             'First Victory',
+             'BattleShip',
+             'https://www.google.com',
+          true);
+
+INSERT INTO jpa_user_achievement_activity (
+    ach_points, timestamp, ach_id, activity_id, player_id, ach_name, game_name, image_url, is_locked
+) VALUES (
+             10,
+             '2024-12-03 19:15:18.614940',
+             'c3d4e5f6-7890-ab12-cdef-34567890abcd',
+             'd6cea285-7dfb-4b31-a0c5-527183a16ac7',
+             '123e4567-e89b-12d3-a456-426614174001',
+             'Second Victory',
+             'BattleShip',
+             'https://www.google.com', true
+         );
