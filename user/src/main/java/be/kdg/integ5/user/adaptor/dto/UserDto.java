@@ -1,5 +1,7 @@
 package be.kdg.integ5.user.adaptor.dto;
+import be.kdg.integ5.user.domain.UserAchievementActivity;
 import be.kdg.integ5.user.domain.Gender;
+import be.kdg.integ5.user.domain.UserShoppingActivity;
 import lombok.Data;
 import java.time.LocalDate;
 import java.util.List;
@@ -20,4 +22,6 @@ public class UserDto {
     private String country;
 
     private List<FriendDto> friends;
+    private List<UserShoppingActivity> games;
+    private List<UserAchievementActivity> achievements;
 }
