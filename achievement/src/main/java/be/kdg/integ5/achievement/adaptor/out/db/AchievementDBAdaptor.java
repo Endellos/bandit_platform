@@ -46,6 +46,23 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
         return achievements;
     }
 
+    @Override
+    public List<Achievement> loadAllAchievementsForThisGame(String gameName) {
+        List<JpaAchievementEntity> jpaAchievementEntities = achievementRepository.findAllByGameName(gameName);
+        List<Achievement> achievements = new ArrayList<>();
+        for (JpaAchievementEntity ae : jpaAchievementEntities) {
+            Achievement achievement = new Achievement();
+            achievement.setAchievementId(ae.getId());
+            achievement.setGameId(ae.getGameId());
+            achievement.setGameName(ae.getGameName());
+            achievement.setCriteria(ae.getCriteria());
+            achievement.setDescription(ae.getDescription());
+            achievement.setName(ae.getName());
+            achievement.setIconUrl(ae.getIconUrl());
+            achievements.add(achievement);
+        }
+        return achievements;
+    }
 
 
     @Override

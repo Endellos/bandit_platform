@@ -1,4 +1,6 @@
 package be.kdg.integ5.store.adaptor.in.web;
+import be.kdg.integ5.store.adaptor.out.db.dtos.GameDto;
+import be.kdg.integ5.store.adaptor.out.db.dtos.GameMapper;
 import be.kdg.integ5.store.commands.AddGameCommand;
 import be.kdg.integ5.store.commands.SellGameCommand;
 import be.kdg.integ5.store.domain.Game;
@@ -8,9 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 @Slf4j
 @RestController
 @RequestMapping("/store")
@@ -22,7 +24,11 @@ public class StoreController {
     private final StoreSingleGameInfoQuery storeSingleGameInforQuery;
     private final StoreRemoveGameUseCase storeRemoveGameUseCase;
 
-    public StoreController(StoreAddGameUseCase storeAddGameUseCase, StoreSellGameToUserUseCase storeSellGameToUserUseCase, StoreAllGamesInforQuery storeAllGamesInforQuery, StoreSingleGameInfoQuery storeSingleGameInforQuery, StoreRemoveGameUseCase storeRemoveGameUseCase) {
+    public StoreController(StoreAddGameUseCase storeAddGameUseCase,
+                           StoreSellGameToUserUseCase storeSellGameToUserUseCase,
+                           StoreAllGamesInforQuery storeAllGamesInforQuery,
+                           StoreSingleGameInfoQuery storeSingleGameInforQuery,
+                           StoreRemoveGameUseCase storeRemoveGameUseCase) {
         this.storeAddGameUseCase = storeAddGameUseCase;
         this.storeSellGameToUserUseCase = storeSellGameToUserUseCase;
         this.storeAllGamesInforQuery = storeAllGamesInforQuery;
@@ -30,12 +36,16 @@ public class StoreController {
         this.storeRemoveGameUseCase = storeRemoveGameUseCase;
     }
 
+
+
     @PostMapping("/uploadGameMetadata")
     public ResponseEntity<UUID> uploadGameMetadata(@RequestBody AddGameCommand command) {
         log.info("Received game metadata: {}", command);
         storeAddGameUseCase.saveGameMetaData(command);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
+
+
 
     @PostMapping(value = "/uploadGameJarFile", consumes = {"multipart/form-data"})
     public ResponseEntity<String> uploadGameJarFile(
@@ -49,6 +59,7 @@ public class StoreController {
         }
 
 
+
     @PostMapping("/sell")
     public ResponseEntity<UUID> sell(@RequestBody SellGameCommand command) {
         storeSellGameToUserUseCase.sellThisGame(command);
@@ -56,20 +67,27 @@ public class StoreController {
     }
 
 
+
     @GetMapping("/all-games")
-    public ResponseEntity<String> getAllGamesInfo() {
-        List<Game> games = storeAllGamesInforQuery.getGamesInfo();
-        games.forEach(game -> log.info("Game: {}", game));
-        return ResponseEntity.ok("All games");
+    public ResponseEntity<List<GameDto>> getAllGamesInfo() {
+        final List<Game> games = storeAllGamesInforQuery.getGamesInfo();
+        final List<GameDto> gameDtos = games.stream()
+                .map(GameMapper::toDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(gameDtos);
     }
+
+
 
 
     @GetMapping("/single-games/{gameName}")
-    public ResponseEntity<String> getSingleGameInfo(@PathVariable String gameName) {
-        Game game = storeSingleGameInforQuery.showGameDetail(gameName);
-        log.info("Game: {}", game);
-        return ResponseEntity.ok("Game: " + game);
+    public ResponseEntity<GameDto> getSingleGameInfo(@PathVariable String gameName) {
+        final Game game = storeSingleGameInforQuery.getGameInfo(gameName);
+        final GameDto gameDto = GameMapper.toDto(game);
+        log.info("Game info: {}", gameDto);
+        return ResponseEntity.ok(gameDto);
     }
+
 
 
 
@@ -79,14 +97,4 @@ public class StoreController {
         storeRemoveGameUseCase.removeGame(gameId);
         return ResponseEntity.ok("Game removed");
     }
-
-
-
-
-
-
-
-
-
-
 }

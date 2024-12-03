@@ -25,15 +25,16 @@ public class User {
     private String country;
 
     private List<Friend> friends = new ArrayList<>();
+    private List<UserShoppingActivity> games = new ArrayList<>();
+    private List<UserAchievementActivity> achievements = new ArrayList<>();
 
-    public FriendShipActivity makeFriend(Friend friend) {
+    public UserFriendShipActivity makeFriend(Friend friend) {
         if (!friends.contains(friend)) {
             friends.add(friend);
-            return new FriendShipActivity(userId, friend.getFriendId(), LocalDateTime.now());
+            return new UserFriendShipActivity(userId, friend.getFriendId(), LocalDateTime.now());
         }
         return null;
     }
-
 
     public void unfriend(UUID friendId) {
         if (!friends.contains(friendId)) {

@@ -48,7 +48,8 @@ Authorization: Bearer {{access_token}}
   "achievementId": "456e7890-e12b-34d3-a456-426614174001",
   "achievementName": "First Win",
   "points": 10,
-  "timestamp": "2024-11-23T12:34:56"
+  "timestamp": "2024-11-23T12:34:56",
+  "gameName": "Chess"
 }
 
 ###
@@ -58,8 +59,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "gameId": "2b3c4d5e-6789-01ab-cdef-2345678901bc",
-  "userId": "123e4567-e89b-12d3-a456-426614174003"
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
+  "userId": "123e4567-e89b-12d3-a456-426614174001"
 }
 
 ###

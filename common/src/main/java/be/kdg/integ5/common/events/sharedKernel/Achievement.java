@@ -1,8 +1,5 @@
 package be.kdg.integ5.common.events.sharedKernel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import java.util.*;
 import java.util.function.BiPredicate;
@@ -11,6 +8,7 @@ import java.util.function.BiPredicate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class Achievement {
     private UUID achievementId;
     private UUID gameId;
@@ -61,7 +59,6 @@ public class Achievement {
         return true;
     }
 
-
     private int compareWithTypeConversion(Object a, Object b) {
         Object valueA = convertToComparableType(a);
         Object valueB = convertToComparableType(b);
@@ -85,7 +82,6 @@ public class Achievement {
             return strA.compareTo(strB);
         }
     }
-
 
     private Object convertToComparableType(Object obj) {
         if (obj instanceof String) {
