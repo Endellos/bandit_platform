@@ -11,7 +11,6 @@ import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.UUID;
 
 @Slf4j
@@ -28,11 +27,13 @@ public class UserController {
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
     private final UserAchievedUseCase userAchievedUseCase;
 
-
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
                           UserViewProfileQuery userViewProfileQuery,
-                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase, UserAchievedUseCase userAchievedUseCase) {
+                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase,
+                          UserRemoveFriendUseCase userRemoveFriendUseCase,
+                          UserBoughtNewGameUseCase userBoughtNewGameUseCase,
+                          UserAchievedUseCase userAchievedUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
         this.userViewProfileQuery = userViewProfileQuery;
@@ -43,10 +44,12 @@ public class UserController {
         this.userAchievedUseCase = userAchievedUseCase;
     }
 
+
     @PostMapping("/signup")
     public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
         userSignUpUseCase.signUp(userSignUpCommand);
     }
+
 
     @PutMapping("/update-demographics")
     public void updateUserDemographics(@RequestBody UserUpdateDemographicCommand userUpdateDemographicCommand) {
@@ -57,13 +60,15 @@ public class UserController {
                 userUpdateDemographicCommand.gender());
     }
 
+
+
     @GetMapping("/{userId}")
     public ResponseEntity<UserDto> viewUser(@PathVariable UUID userId) {
         UserDto dto = userMapper.toDto(userViewProfileQuery.viewProfileAndFriends(userId));
-        log.info("User with id {} viewed", userId);
         log.info("User with id {} viewed", dto);
         return ResponseEntity.ok(dto);
     }
+
 
 
     @PostMapping("/add-friend")
@@ -72,10 +77,10 @@ public class UserController {
         return ResponseEntity.ok("Friend added successfully");
     }
 
+
+
     @PostMapping("/remove-friend")
     public ResponseEntity<String> removeFriend(@RequestBody UserRemoveFriendCommand command) {
-        log.info("Removing friend with id {}", command.friendId());
-        log.info("Removing friend with id {}", command.userId());
         userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }

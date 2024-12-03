@@ -6,8 +6,10 @@ public record UserAchievedSomethingEvent(
         UUID userId,
         UUID achievementId,
         UUID gameId,
+        String gameName,
         String achievementName,
         int points,
-        String timestamp
+        String timestamp,
+        String imageUrl
 ) {
 }
