@@ -1,5 +1,5 @@
 package be.kdg.integ5.user.core;
-import be.kdg.integ5.user.domain.FriendShipActivity;
+import be.kdg.integ5.user.domain.UserFriendShipActivity;
 import be.kdg.integ5.user.port.in.UserRemoveFriendUseCase;
 import be.kdg.integ5.user.port.out.FriendShipActivityRemovePort;
 import be.kdg.integ5.user.port.out.FriendshipActivityLoadPort;
@@ -22,8 +22,8 @@ public class DefaultUserRemoveFriendUseCase implements UserRemoveFriendUseCase {
     @Transactional
     @Override
     public void removeFriend(UUID userId, UUID friendId) {
-        final List<FriendShipActivity> fa = friendshipActivityLoadPort.loadFriendshipActivityById(userId);
-        for (FriendShipActivity f : fa) {
+        final List<UserFriendShipActivity> fa = friendshipActivityLoadPort.loadFriendshipActivityById(userId);
+        for (UserFriendShipActivity f : fa) {
             if (f.inviteeId().equals(friendId)) {
                 friendShipActivityRemovePort.removeFriendshipActivity(userId, friendId);
             }

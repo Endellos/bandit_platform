@@ -1,7 +1,7 @@
 package be.kdg.integ5.user.port.out;
 
-import be.kdg.integ5.user.domain.FriendShipActivity;
+import be.kdg.integ5.user.domain.UserFriendShipActivity;
 
 public interface FriendshipActivityCreatePort {
-    void createFriendshipActivity(FriendShipActivity friendShipActivity);
+    void createFriendshipActivity(UserFriendShipActivity userFriendShipActivity);
 }

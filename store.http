@@ -71,7 +71,7 @@ Authorization: Bearer {{access_token}}
 
 ###
 
-GET http://localhost:8090/api/store/single-games/BattlShip
+GET http://localhost:8090/api/store/single-games/BattleShip
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

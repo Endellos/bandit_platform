@@ -4,9 +4,8 @@ import lombok.Setter;
 import lombok.ToString;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+
 @Getter
 @Setter
 @ToString
@@ -27,6 +26,7 @@ public class User {
     private List<Friend> friends = new ArrayList<>();
     private List<UserShoppingActivity> games = new ArrayList<>();
     private List<UserAchievementActivity> achievements = new ArrayList<>();
+//    private final Map<UserShoppingActivity, Set<UserAchievementActivity>> gameAchievements = new HashMap<>();
 
     public UserFriendShipActivity makeFriend(Friend friend) {
         if (!friends.contains(friend)) {

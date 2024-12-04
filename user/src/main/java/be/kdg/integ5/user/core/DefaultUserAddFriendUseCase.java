@@ -1,6 +1,6 @@
 package be.kdg.integ5.user.core;
 import be.kdg.integ5.user.domain.Friend;
-import be.kdg.integ5.user.domain.FriendShipActivity;
+import be.kdg.integ5.user.domain.UserFriendShipActivity;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.UserAddFriendUseCase;
 import be.kdg.integ5.user.port.out.FriendLoadPort;
@@ -31,7 +31,7 @@ public class DefaultUserAddFriendUseCase implements UserAddFriendUseCase {
         Friend friend = friendLoadPort.loadFriend(friendId);
         User user = userLoadPort.loadUser(userId);
         if (user != null) {
-            FriendShipActivity newFriend = user.makeFriend(friend);
+            UserFriendShipActivity newFriend = user.makeFriend(friend);
             friendshipActivityCreatePort.createFriendshipActivity(newFriend);
         }
     }

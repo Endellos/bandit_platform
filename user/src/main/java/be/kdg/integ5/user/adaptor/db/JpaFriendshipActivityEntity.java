@@ -19,10 +19,10 @@ public class JpaFriendshipActivityEntity {
     private UUID id;
 
     @Column(name = "inviter_id")
-    private UUID userId;
+    private UUID inviterId;
 
     @Column(name = "invitee_id")
-    private UUID friendId;
+    private UUID inviteeId;
 
     @Column(name = "timestamp")
     private LocalDateTime timestamp;

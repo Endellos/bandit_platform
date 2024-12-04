@@ -206,7 +206,6 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
             friend.setCountry(jpaUserEntity.getCountry());
             friends.add(friend);
         }
-        log.info("Friends: {}", friends);
         return friends;
     }
 

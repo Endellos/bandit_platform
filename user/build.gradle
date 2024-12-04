@@ -20,12 +20,19 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'com.tngtech.archunit:archunit-junit5:0.23.1'
-
-    implementation 'org.apache.logging.log4j:log4j-core:2.17.1'
     implementation 'org.keycloak:keycloak-core:25.0.5'
     implementation 'org.keycloak:keycloak-server-spi:25.0.5'
     implementation 'org.keycloak:keycloak-services:26.0.6'
     implementation 'com.rabbitmq:amqp-client:5.18.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'ch.qos.logback:logback-classic:1.4.12'
+
+
+    implementation 'ch.qos.logback:logback-classic:1.4.11'
+
+    implementation 'org.slf4j:jul-to-slf4j:2.0.7'
+    implementation 'org.slf4j:log4j-over-slf4j:2.0.7'
+    implementation 'org.slf4j:jcl-over-slf4j:2.0.7'
+
 }
 

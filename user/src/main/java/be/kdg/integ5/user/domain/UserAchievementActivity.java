@@ -1,10 +1,18 @@
 package be.kdg.integ5.user.domain;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.UUID;
-public record UserAchievementActivity(
-        UUID userId,
-        UUID achievementId,
-        String achievementName,
-        String gameName,
-        LocalDateTime timestamp,
-        boolean isLocked){}
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+//@EqualsAndHashCode(of = "achievementId")
+public class UserAchievementActivity {
+    private UUID userId;
+    private UUID achievementId;
+    private String achievementName;
+    private String gameName;
+    private LocalDateTime timestamp;
+    private boolean isLocked;
+}

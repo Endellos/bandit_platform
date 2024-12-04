@@ -7,6 +7,7 @@ import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
 import be.kdg.integ5.user.core.commands.UserRemoveFriendCommand;
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
+import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -20,28 +21,28 @@ public class UserController {
 
     private final UserSignUpUseCase userSignUpUseCase;
     private final UserDemographicUseCase userUpdateDemographicUseCase;
-    private final UserViewProfileQuery userViewProfileQuery;
+
     private final UserMapper userMapper;
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
     private final UserAchievedUseCase userAchievedUseCase;
+    private final UserProfileUseCase userProfileUseCase;
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
-                          UserViewProfileQuery userViewProfileQuery,
                           UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase,
                           UserRemoveFriendUseCase userRemoveFriendUseCase,
                           UserBoughtNewGameUseCase userBoughtNewGameUseCase,
-                          UserAchievedUseCase userAchievedUseCase) {
+                          UserAchievedUseCase userAchievedUseCase, UserProfileUseCase userProfileUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
-        this.userViewProfileQuery = userViewProfileQuery;
         this.userMapper = userMapper;
         this.userAddFriendUseCase = userAddFriendUseCase;
         this.userRemoveFriendUseCase = userRemoveFriendUseCase;
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
         this.userAchievedUseCase = userAchievedUseCase;
+        this.userProfileUseCase = userProfileUseCase;
     }
 
 
@@ -64,8 +65,7 @@ public class UserController {
 
     @GetMapping("/{userId}")
     public ResponseEntity<UserDto> viewUser(@PathVariable UUID userId) {
-        UserDto dto = userMapper.toDto(userViewProfileQuery.viewProfileAndFriends(userId));
-        log.info("User with id {} viewed", dto);
+        UserDto dto = userMapper.toDto(userProfileUseCase.view(userId));
         return ResponseEntity.ok(dto);
     }
 

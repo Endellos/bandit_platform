@@ -10,7 +10,7 @@ import java.util.UUID;
 public class JpaUserObtainedAchievementsProjectionEntity {
 
     @Id
-    @GeneratedValue(strategy = jakarta.persistence.GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @JdbcTypeCode(Types.VARCHAR)
     private UUID recordId;
 

@@ -37,4 +37,7 @@ public class JpaAchievementActivityEntity{
 
     @Column(name = "image_url")
     private String imageUrl;
+
+    @Column(name = "is_locked")
+    private boolean isLocked;
 }
