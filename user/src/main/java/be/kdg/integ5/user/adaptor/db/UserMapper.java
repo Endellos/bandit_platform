@@ -1,7 +1,8 @@
 package be.kdg.integ5.user.adaptor.db;
-
 import be.kdg.integ5.user.adaptor.dto.UserDto;
 import be.kdg.integ5.user.domain.User;
+import be.kdg.integ5.user.domain.UserAchievementActivity;
+import be.kdg.integ5.user.domain.UserShoppingActivity;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -13,10 +14,24 @@ public class UserMapper {
     private ModelMapper modelMapper;
 
     public UserDto toDto(User user) {
-        return modelMapper.map(user, UserDto.class);
+        UserDto userDto = modelMapper.map(user, UserDto.class);
+
+        user.getGameAchievements().forEach((key, value) -> {
+            userDto.getGameAchievements().put(modelMapper.map(key, UserShoppingActivity.class),
+                    value.stream().map(activity -> modelMapper.map(activity, UserAchievementActivity.class)).toList());
+        });
+
+        return userDto;
     }
 
     public User toEntity(UserDto userDto) {
-        return modelMapper.map(userDto, User.class);
+        User user = modelMapper.map(userDto, User.class);
+
+        userDto.getGameAchievements().forEach((key, value) -> {
+            user.getGameAchievements().put(modelMapper.map(key, UserShoppingActivity.class),
+                    value.stream().map(activity -> modelMapper.map(activity, UserAchievementActivity.class)).toList());
+        });
+
+        return user;
     }
 }

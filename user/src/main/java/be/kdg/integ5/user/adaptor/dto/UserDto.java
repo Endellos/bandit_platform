@@ -4,9 +4,7 @@ import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.UserShoppingActivity;
 import lombok.Data;
 import java.time.LocalDate;
-import java.util.List;
-
-import java.util.UUID;
+import java.util.*;
 @Data
 public class UserDto {
     private UUID userId;
@@ -25,4 +23,5 @@ public class UserDto {
     private List<FriendDto> friends;
     private List<UserShoppingActivity> games;
     private List<UserAchievementActivity> achievements;
+    private Map<UserShoppingActivity, List<UserAchievementActivity>> gameAchievements = new HashMap<>();
 }

@@ -114,8 +114,28 @@ VALUES
 INSERT INTO jpa_user_shopping_activity (
     age_limit, price, date, game_id, id, user_id, description, game_name, genre
 ) VALUES (
-            12,29.99,'2024-12-03 19:09:39.180909',x'1a2b3c4d567890abcdef1234567890ab',x'b4fdb45788264e06b64e47e4a7a4f68f',
-             x'123e4567e89b12d3a456426614174001','A thrilling game of strategy and wit.','BattleShip','STRATEGY'
+             12,
+             29.99,
+             '2024-12-03 19:09:39.180909',
+             x'1a2b3c4d567890abcdef1234567890ab',
+             x'b4fdb45788264e06b64e47e4a7a4f68f',
+             x'123e4567e89b12d3a456426614174001',
+             'A thrilling game of strategy and wit.',
+             'BattleShip',
+             'STRATEGY'
+         );
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+             12,
+             29.99,
+             '2024-12-03 19:09:39.180909',
+             x'1a2b3c4d567890abcdef1234567890ab',
+             x'b4fdb45788264e06b64e47e4a7a4f68b',
+             x'123e4567e89b12d3a456426614174003',
+             'A thrilling game of strategy and wit.',
+             'BattleShip',
+             'STRATEGY'
          );
 
 
@@ -143,4 +163,125 @@ INSERT INTO jpa_user_achievement_activity (
              'Second Victory',
              'BattleShip',
              'https://www.google.com', true
+         );
+
+
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 01:35:24.742820',
+           X'15615ACD5BAD4F648E23E8A5C5453A99',
+           X'123E4567E89B12D3A456426614174003',
+           X'123E4567E89B12D3A456426614174001'
+       );
+
+
+
+
+-- Make every user friends with all other users
+
+-- Friendship between User1 and User2
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 00:00:00',
+           x'FFEEDDCCBBAA00998877665544332211',
+           x'123E4567E89B12D3A456426614174002',
+           x'123E4567E89B12D3A456426614174001'
+       );
+
+-- Friendship between User2 and User1
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 00:00:00',
+           x'FFEEDDCCBBAA00998877665544332222',
+           x'123E4567E89B12D3A456426614174001',
+           x'123E4567E89B12D3A456426614174002'
+       );
+
+-- Friendship between User2 and User3
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 00:00:00',
+           x'FFEEDDCCBBAA00998877665544332233',
+           x'123E4567E89B12D3A456426614174003',
+           x'123E4567E89B12D3A456426614174002'
+       );
+
+-- Friendship between User3 and User2
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 00:00:00',
+           x'FFEEDDCCBBAA00998877665544332244',
+           x'123E4567E89B12D3A456426614174002',
+           x'123E4567E89B12D3A456426614174003'
+       );
+
+-- Friendship between User3 and User1 (to ensure mutual friendship)
+INSERT INTO jpa_user_friendship_activity (timestamp, id, invitee_id, inviter_id)
+VALUES (
+           '2024-12-04 00:00:00',
+           x'FFEEDDCCBBAA00998877665544332255',
+           x'123E4567E89B12D3A456426614174001',
+           x'123E4567E89B12D3A456426614174003'
+       );
+
+-- Make all users own all available games
+
+-- User1 purchases Game2 (Clue)
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+             8,
+             19.99,
+             '2024-12-04 00:00:00',
+             x'2B3C4D5E678901ABCDEF2345678901BC',
+             x'AABBCCDDEEFF00112233445566778811',
+             x'123E4567E89B12D3A456426614174001',
+             'Fun for the whole family, solve mysteries and clues.',
+             'Clue',
+             'PUZZLE'
+         );
+
+-- User2 purchases Game1 (BattleShip)
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+             12,
+             29.99,
+             '2024-12-04 00:00:00',
+             x'1A2B3C4D567890ABCDEF1234567890AB',
+             x'AABBCCDDEEFF00112233445566778822',
+             x'123E4567E89B12D3A456426614174002',
+             'A thrilling game of strategy and wit',
+             'BattleShip',
+             'STRATEGY'
+         );
+
+-- User2 purchases Game2 (Clue)
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+             8,
+             19.99,
+             '2024-12-04 00:00:00',
+             x'2B3C4D5E678901ABCDEF2345678901BC',
+             x'AABBCCDDEEFF00112233445566778833',
+             x'123E4567E89B12D3A456426614174002',
+             'Fun for the whole family, solve mysteries and clues.',
+             'Clue',
+             'PUZZLE'
+         );
+
+-- User3 purchases Game2 (Clue)
+INSERT INTO jpa_user_shopping_activity (
+    age_limit, price, date, game_id, id, user_id, description, game_name, genre
+) VALUES (
+             8,
+             19.99,
+             '2024-12-04 00:00:00',
+             x'2B3C4D5E678901ABCDEF2345678901BC',
+             x'AABBCCDDEEFF00112233445566778844',
+             x'123E4567E89B12D3A456426614174003',
+             'Fun for the whole family, solve mysteries and clues.',
+             'Clue',
+             'PUZZLE'
          );
