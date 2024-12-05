@@ -1,7 +1,9 @@
 stages:
+  - compile
   - build
 
 variables:
+  GCP_PROJECT_ID: "games-project-i5"
   DOCKER_DRIVER: overlay2
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
@@ -10,10 +12,25 @@ image: docker:latest
 services:
   - docker:dind
 
+include:
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+cache:
+  key: "$CI_COMMIT_REF_NAME"
+  policy: push
+  paths:
+    - build
+    - .gradle
+
+compile:
+  image: gradle:8.4.0-jdk21
+  stage: compile
+  script:
+    - gradle compileJava
+
 build:
-  image: gradle:7.6.2-jdk18  # Use Gradle with JDK 18
+  image: gradle:8.4.0-jdk21
   stage: build
   script:
     - gradle clean bootBuildImage
-  only:
-    - tags
