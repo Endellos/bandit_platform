@@ -22,3 +22,7 @@ tasks.named('jar') {
     archiveBaseName.set('common')
     archiveClassifier.set('plain')
 }
+
+tasks.named('bootBuildImage').configure {
+    enabled = false
+}
