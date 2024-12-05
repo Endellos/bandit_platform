@@ -48,6 +48,7 @@ public class UserController {
 
     @PostMapping("/signup")
     public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
+        log.info("Received user sign up request: {}", userSignUpCommand);
         userSignUpUseCase.signUp(userSignUpCommand);
     }
 
