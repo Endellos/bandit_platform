@@ -1,25 +1,21 @@
-package be.kdg.integ5.achievement.domain;
-import be.kdg.integ5.achievement.core.util.JsonUtil;
-import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+package be.kdg.integ5.common.events.sharedKernel;
+import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import java.util.*;
 import java.util.function.BiPredicate;
-
 @Slf4j
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class Achievement {
     private UUID achievementId;
     private UUID gameId;
+    private String gameName;
     private String name;
     private String description;
-    private String criteria; // JSON string containing the criteria
+    private String criteria;
     private int winsRequired;
     private String iconUrl;
 
@@ -63,7 +59,6 @@ public class Achievement {
         return true;
     }
 
-
     private int compareWithTypeConversion(Object a, Object b) {
         Object valueA = convertToComparableType(a);
         Object valueB = convertToComparableType(b);
@@ -87,7 +82,6 @@ public class Achievement {
             return strA.compareTo(strB);
         }
     }
-
 
     private Object convertToComparableType(Object obj) {
         if (obj instanceof String) {

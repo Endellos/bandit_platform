@@ -6,5 +6,4 @@ import java.util.UUID;
 
 public interface UserLoadPort {
     User loadUser(UUID userId);
-    User loadByUserName(String userName);
 }

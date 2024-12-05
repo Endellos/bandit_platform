@@ -1,7 +1,7 @@
 package be.kdg.integ5.achievement.adaptor.out.db;
-import be.kdg.integ5.achievement.domain.Achievement;
+import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
-import be.kdg.integ5.achievement.domain.UserGameActivity;
+import be.kdg.integ5.achievement.domain.UserTerminatedGameActivity;
 import be.kdg.integ5.achievement.port.out.AchievementLoadPort;
 import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionCreatePort;
 import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionLoadPort;
@@ -36,8 +36,25 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
             Achievement achievement = new Achievement();
             achievement.setAchievementId(ae.getId());
             achievement.setGameId(ae.getGameId());
-//            achievement.setWinsRequired(ae.getWinsRequired());
-//            achievement.setRoundsRequired(ae.getRoundsRequired());
+            achievement.setGameName(ae.getGameName());
+            achievement.setCriteria(ae.getCriteria());
+            achievement.setDescription(ae.getDescription());
+            achievement.setName(ae.getName());
+            achievement.setIconUrl(ae.getIconUrl());
+            achievements.add(achievement);
+        }
+        return achievements;
+    }
+
+    @Override
+    public List<Achievement> loadAllAchievementsForThisGame(String gameName) {
+        List<JpaAchievementEntity> jpaAchievementEntities = achievementRepository.findAllByGameName(gameName);
+        List<Achievement> achievements = new ArrayList<>();
+        for (JpaAchievementEntity ae : jpaAchievementEntities) {
+            Achievement achievement = new Achievement();
+            achievement.setAchievementId(ae.getId());
+            achievement.setGameId(ae.getGameId());
+            achievement.setGameName(ae.getGameName());
             achievement.setCriteria(ae.getCriteria());
             achievement.setDescription(ae.getDescription());
             achievement.setName(ae.getName());
@@ -48,13 +65,12 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
     }
 
 
-
     @Override
-    public List<UserGameActivity> loadUserGameActivity(UUID userId, UUID gameId) {
+    public List<UserTerminatedGameActivity> loadUserGameActivity(UUID userId, UUID gameId) {
         List<JpaUserFinishedGameActivityEntity> jpaUserGameActivityEntities = userAchievementActivityRepository.findByUserIdAndGameId(userId, gameId);
-        List<UserGameActivity> userGameActivities = new ArrayList<>();
+        List<UserTerminatedGameActivity> userGameActivities = new ArrayList<>();
         for (JpaUserFinishedGameActivityEntity ugae : jpaUserGameActivityEntities) {
-            final UserGameActivity userGameActivity = new UserGameActivity(
+            final UserTerminatedGameActivity userTerminatedGameActivity = new UserTerminatedGameActivity(
                     ugae.getId(),
                     ugae.getUserId(),
                     ugae.getGameId(),
@@ -63,7 +79,7 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
                     ugae.getNumberOfMoves(),
                     ugae.getDuration()
             );
-            userGameActivities.add(userGameActivity);
+            userGameActivities.add(userTerminatedGameActivity);
         }
 
 

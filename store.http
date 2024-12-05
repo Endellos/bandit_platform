@@ -10,7 +10,6 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=p
 ###
 
 
-
 POST http://localhost:8090/api/store/uploadGameMetadata
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -39,24 +38,6 @@ Content-Type: application/java-archive
 ------Boundary--
 ###
 
-
-POST http://localhost:8090/api/user/add-game
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "userId": "123e4567-e89b-12d3-a456-426614174001",
-  "gameId": "123e4567-e89b-12d3-a456-426614174002",
-  "gameName": "Example Game",
-  "description": "An example game description",
-  "genre": "Action",
-  "price": 49.99,
-  "date": "2024-11-22T18:30:00",
-  "ageLimit": 18
-}
-
-###
-
 ### POST Request to /achieved
 POST http://localhost:8090/api/user/achieved
 Content-Type: application/json
@@ -67,7 +48,8 @@ Authorization: Bearer {{access_token}}
   "achievementId": "456e7890-e12b-34d3-a456-426614174001",
   "achievementName": "First Win",
   "points": 10,
-  "timestamp": "2024-11-23T12:34:56"
+  "timestamp": "2024-11-23T12:34:56",
+  "gameName": "Chess"
 }
 
 ###
@@ -77,10 +59,9 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "gameId": "2b3c4d5e-6789-01ab-cdef-2345678901bc",
-  "userId": "123e4567-e89b-12d3-a456-426614174003"
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
+  "userId": "123e4567-e89b-12d3-a456-426614174001"
 }
-
 
 ###
 
@@ -90,7 +71,7 @@ Authorization: Bearer {{access_token}}
 
 ###
 
-GET http://localhost:8090/api/store/single-games/Catan
+GET http://localhost:8090/api/store/single-games/BattleShip
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -99,3 +80,4 @@ Authorization: Bearer {{access_token}}
 DELETE http://localhost:8090/api/store/single-game/2b3c4d5e-6789-01ab-cdef-2345678901bc
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+

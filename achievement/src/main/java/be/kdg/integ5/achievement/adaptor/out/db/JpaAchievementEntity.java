@@ -25,6 +25,9 @@ public class JpaAchievementEntity {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID gameId;
 
+    @Column(name = "game_name")
+    private String gameName;
+
     @Column(name = "name")
     private String name;
 

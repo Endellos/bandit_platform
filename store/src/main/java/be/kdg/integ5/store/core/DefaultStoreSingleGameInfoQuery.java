@@ -3,8 +3,9 @@ package be.kdg.integ5.store.core;
 import be.kdg.integ5.store.domain.Game;
 import be.kdg.integ5.store.ports.in.StoreSingleGameInfoQuery;
 import be.kdg.integ5.store.ports.out.GameLoadPort;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
+@Slf4j
 @Service
 public class DefaultStoreSingleGameInfoQuery implements StoreSingleGameInfoQuery {
 
@@ -15,11 +16,7 @@ public class DefaultStoreSingleGameInfoQuery implements StoreSingleGameInfoQuery
     }
 
     @Override
-    public Game showGameDetail(String gameName) {
-        Game game = gameLoadPort.loadGameByName(gameName);
-        if (game == null) {
-            throw new IllegalArgumentException("Game not found");
-        }
-        return game;
+    public Game getGameInfo(String gameName) {
+        return gameLoadPort.loadGameByName(gameName);
     }
 }

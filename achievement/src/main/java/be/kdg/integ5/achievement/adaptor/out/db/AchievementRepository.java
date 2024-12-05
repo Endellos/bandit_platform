@@ -6,4 +6,5 @@ import java.util.UUID;
 
 public interface AchievementRepository extends JpaRepository<JpaAchievementEntity, UUID> {
     List<JpaAchievementEntity> findByGameId(UUID gameId);
+    List<JpaAchievementEntity> findAllByGameName(String gameName);
 }

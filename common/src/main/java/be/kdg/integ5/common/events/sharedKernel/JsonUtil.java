@@ -1,4 +1,4 @@
-package be.kdg.integ5.achievement.core.util;
+package be.kdg.integ5.common.events.sharedKernel;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

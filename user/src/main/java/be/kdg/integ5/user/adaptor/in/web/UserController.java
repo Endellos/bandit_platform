@@ -7,11 +7,11 @@ import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
 import be.kdg.integ5.user.core.commands.UserRemoveFriendCommand;
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
+import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.UUID;
 
 @Slf4j
@@ -21,32 +21,37 @@ public class UserController {
 
     private final UserSignUpUseCase userSignUpUseCase;
     private final UserDemographicUseCase userUpdateDemographicUseCase;
-    private final UserViewProfileQuery userViewProfileQuery;
+
     private final UserMapper userMapper;
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
     private final UserAchievedUseCase userAchievedUseCase;
-
+    private final UserProfileUseCase userProfileUseCase;
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
-                          UserViewProfileQuery userViewProfileQuery,
-                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase, UserRemoveFriendUseCase userRemoveFriendUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase, UserAchievedUseCase userAchievedUseCase) {
+                          UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase,
+                          UserRemoveFriendUseCase userRemoveFriendUseCase,
+                          UserBoughtNewGameUseCase userBoughtNewGameUseCase,
+                          UserAchievedUseCase userAchievedUseCase, UserProfileUseCase userProfileUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
-        this.userViewProfileQuery = userViewProfileQuery;
         this.userMapper = userMapper;
         this.userAddFriendUseCase = userAddFriendUseCase;
         this.userRemoveFriendUseCase = userRemoveFriendUseCase;
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
         this.userAchievedUseCase = userAchievedUseCase;
+        this.userProfileUseCase = userProfileUseCase;
     }
+
 
     @PostMapping("/signup")
     public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
+        log.info("Received user sign up request: {}", userSignUpCommand);
         userSignUpUseCase.signUp(userSignUpCommand);
     }
+
 
     @PutMapping("/update-demographics")
     public void updateUserDemographics(@RequestBody UserUpdateDemographicCommand userUpdateDemographicCommand) {
@@ -57,13 +62,14 @@ public class UserController {
                 userUpdateDemographicCommand.gender());
     }
 
+
+
     @GetMapping("/{userId}")
     public ResponseEntity<UserDto> viewUser(@PathVariable UUID userId) {
-        UserDto dto = userMapper.toDto(userViewProfileQuery.viewProfileAndFriends(userId));
-        log.info("User with id {} viewed", userId);
-        log.info("User with id {} viewed", dto);
+        UserDto dto = userMapper.toDto(userProfileUseCase.view(userId));
         return ResponseEntity.ok(dto);
     }
+
 
 
     @PostMapping("/add-friend")
@@ -72,10 +78,10 @@ public class UserController {
         return ResponseEntity.ok("Friend added successfully");
     }
 
+
+
     @PostMapping("/remove-friend")
     public ResponseEntity<String> removeFriend(@RequestBody UserRemoveFriendCommand command) {
-        log.info("Removing friend with id {}", command.friendId());
-        log.info("Removing friend with id {}", command.userId());
         userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }

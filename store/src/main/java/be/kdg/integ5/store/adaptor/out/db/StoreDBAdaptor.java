@@ -45,6 +45,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
 
     }
 
+
     @Override
     public List<Game> loadGames() {
         List<JpaGameEntity> jpaGameEntities = gameRepository.findAll();
@@ -52,12 +53,14 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
                 jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit())).toList();
     }
 
+
     @Override
     public Game loadGameByName(String gameName) {
-        JpaGameEntity jpaGameEntity = gameRepository.findByNameIgnoreCase(gameName);
+        JpaGameEntity jpaGameEntity = gameRepository.findByName(gameName);
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
                 jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
     }
+
 
     @Override
     public Game loadGameById(UUID gameId) {
@@ -65,6 +68,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
                 jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
     }
+
 
     @Override
     public void removeGame(UUID gameId) {
