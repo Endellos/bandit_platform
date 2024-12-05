@@ -6,5 +6,4 @@ import java.util.UUID;
 public interface FriendshipActivityRepository extends JpaRepository<JpaFriendshipActivityEntity, UUID> {
     List<JpaFriendshipActivityEntity> findAllByInviterId(UUID inviterId);
     void deleteByInviterIdAndInviteeId(UUID userId, UUID friendId);
-    JpaFriendshipActivityEntity findByInviterIdAndInviteeId(UUID userId, UUID friendId);
 }

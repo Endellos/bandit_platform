@@ -9,6 +9,5 @@ import java.util.UUID;
 
 @Repository
 public interface JpaUserRepository extends JpaRepository<JpaUserEntity, UUID> {
-    @Query("SELECT u FROM JpaUserEntity u WHERE u.username = ?1")
     Optional<JpaUserEntity> findByUsername(String username);
 }

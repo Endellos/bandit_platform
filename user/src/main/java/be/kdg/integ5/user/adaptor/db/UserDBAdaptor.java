@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
-
 @Slf4j
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
@@ -85,7 +84,6 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
         jpaUserEntity.setGender(gender);
         userRepository.save(jpaUserEntity);
     }
-
 
 
 
