@@ -10,15 +10,8 @@ image: docker:latest
 services:
   - docker:dind
 
-cache:
-  key: "$CI_COMMIT_REF_NAME"
-  policy: push
-  paths:
-    - build
-    - .gradle
-
 build:
-  image: gradle:8.4.0-jdk21
+  image: gradle:7.6.2-jdk18  # Use Gradle with JDK 18
   stage: build
   script:
     - gradle clean bootBuildImage
