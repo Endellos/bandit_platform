@@ -81,4 +81,3 @@ DELETE http://localhost:8090/api/store/single-game/2b3c4d5e-6789-01ab-cdef-23456
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-###
