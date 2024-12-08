@@ -16,31 +16,13 @@ import java.util.Map;
 @Component
 public class UserListener {
 
-    private final UserSignUpUseCase userSignUpUseCase;
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
     private final UserAchievedUseCase userAchievedUseCase;
 
-    public UserListener(UserSignUpUseCase userSignUpUseCase, UserBoughtNewGameUseCase userBoughtNewGameUseCase,
+    public UserListener( UserBoughtNewGameUseCase userBoughtNewGameUseCase,
                         UserAchievedUseCase userAchievedUseCase) {
-        this.userSignUpUseCase = userSignUpUseCase;
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
         this.userAchievedUseCase = userAchievedUseCase;
-    }
-
-
-    @RabbitListener(queues = "signup")
-    public void handleKeycloakUserCreationEvent(Map<String, Object> message) {
-        String userId = (String) message.get("userId");
-        String username = (String) message.get("username");
-        String email = (String) message.get("email");
-        String firstName = (String) message.get("firstName");
-        String lastName = (String) message.get("lastName");
-
-        log.info("Received Keycloak User Registration Event: userId: {}, username: {}, email: {}, firstName: {}, lastName: {}",
-                userId, username, email, firstName, lastName);
-
-        UserSignUpCommand userSignUpCommand = new UserSignUpCommand(userId, username, email, firstName, lastName);
-        userSignUpUseCase.signUp(userSignUpCommand);
     }
 
 

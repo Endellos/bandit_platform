@@ -36,7 +36,7 @@ Authorization: Bearer {{access_token}}
 ###
 ### this endpoint is used to print a user and his information using the user id
 
-GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174002
+GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174001
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

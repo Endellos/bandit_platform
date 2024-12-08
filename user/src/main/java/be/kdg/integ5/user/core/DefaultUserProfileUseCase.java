@@ -1,6 +1,6 @@
 package be.kdg.integ5.user.core;
 
-import be.kdg.integ5.user.domain.AchievementMinimal;
+import be.kdg.integ5.user.domain.UserAchievementProjection;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.domain.UserAchievementActivity;
 import be.kdg.integ5.user.domain.UserShoppingActivity;
@@ -66,8 +66,8 @@ public class DefaultUserProfileUseCase implements UserProfileUseCase {
 
 
     private void addLockedAchievements(User user, String gameName, List<UserAchievementActivity> gameAchievements) {
-        List<AchievementMinimal> rawAchievements = achievementMinimalLoadPort.loadAchievementMinimal(gameName);
-        for (AchievementMinimal rawAchievement : rawAchievements) {
+        List<UserAchievementProjection> rawAchievements = achievementMinimalLoadPort.loadAchievementMinimal(gameName);
+        for (UserAchievementProjection rawAchievement : rawAchievements) {
             boolean alreadyUnlocked = gameAchievements.stream()
                     .anyMatch(uaa -> uaa.getAchievementName().equals(rawAchievement.getName()));
 

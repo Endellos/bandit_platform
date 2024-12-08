@@ -11,3 +11,5 @@ public class Friend {
     private String country;
     private List<UserShoppingActivity> games = new ArrayList<>();
 }
+// friend class is a minimized version of the user class
+// since a user has a list of friends I decided to not use user objects as friends so that we dont have to retrieve every friend's friends and so on(lesse db interaction)

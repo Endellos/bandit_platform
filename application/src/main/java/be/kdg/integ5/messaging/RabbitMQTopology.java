@@ -60,23 +60,6 @@ public class RabbitMQTopology {
     }
 
 
-    @Bean
-    Queue userSignUpQueue() {
-        Queue queue = new Queue("signup", false);
-        amqpAdmin.declareQueue(queue);
-        return queue;
-    }
-
-    @Bean
-    Binding bindUserExchangeToUserSignUpQueue() {
-        Binding binding = BindingBuilder.bind(userSignUpQueue())
-                .to(userExchange())
-                .with("user.signup");
-        amqpAdmin.declareBinding(binding);
-        return binding;
-    }
-
-
 
     // ACHIEVEMENT EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 

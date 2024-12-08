@@ -206,19 +206,19 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
 
     @Override
-    public List<AchievementMinimal> loadAchievementMinimal(String gameName) {
+    public List<UserAchievementProjection> loadAchievementMinimal(String gameName) {
         List<JpaAchievementMinimal> jpaAchievementMinimals = new ArrayList<>();
         jpaAchievementMinimals = achievementMinimalRepository.findAllByGameName(gameName);
-        List<AchievementMinimal> achievementMinimals = new ArrayList<>();
+        List<UserAchievementProjection> userAchievementProjections = new ArrayList<>();
         for (JpaAchievementMinimal jpaAchievementMinimal : jpaAchievementMinimals) {
-            AchievementMinimal achievementMinimal = new AchievementMinimal();
-            achievementMinimal.setId(jpaAchievementMinimal.getId());
-            achievementMinimal.setName(jpaAchievementMinimal.getName());
-            achievementMinimal.setGameName(jpaAchievementMinimal.getGameName());
-            achievementMinimal.setPoints(jpaAchievementMinimal.getPoints());
-            achievementMinimals.add(achievementMinimal);
+            UserAchievementProjection userAchievementProjection = new UserAchievementProjection();
+            userAchievementProjection.setId(jpaAchievementMinimal.getId());
+            userAchievementProjection.setName(jpaAchievementMinimal.getName());
+            userAchievementProjection.setGameName(jpaAchievementMinimal.getGameName());
+            userAchievementProjection.setPoints(jpaAchievementMinimal.getPoints());
+            userAchievementProjections.add(userAchievementProjection);
         }
-        return achievementMinimals;
+        return userAchievementProjections;
     }
 
     private List<UserAchievementActivity> loadUserAchievements(UUID userId) {

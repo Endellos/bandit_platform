@@ -23,11 +23,9 @@ public class DefaultUserDemographicUseCase implements UserDemographicUseCase {
     }
 
     @Override
-    public void updateDemographicData(UUID userId, String country, LocalDate birthDate, Gender gender) {
+    public void updateUserDemographicData(UUID userId, String country, LocalDate birthDate, Gender gender) {
         User user = userLoadPort.loadUser(userId);
-        user.setCountry(country);
-        user.setBirthDate(birthDate);
-        user.setGender(gender);
+        user.updateDemographicData(country,birthDate,gender);
         userUpdatePort.updateDemographicData(userId, country, birthDate, gender);
     }
 }

@@ -1,7 +1,7 @@
 package be.kdg.integ5.user.core;
 import be.kdg.integ5.user.domain.Friend;
-import be.kdg.integ5.user.domain.UserFriendShipActivity;
 import be.kdg.integ5.user.domain.User;
+import be.kdg.integ5.user.domain.UserFriendShipActivity;
 import be.kdg.integ5.user.port.in.UserAddFriendUseCase;
 import be.kdg.integ5.user.port.out.FriendLoadPort;
 import be.kdg.integ5.user.port.out.FriendshipActivityCreatePort;
@@ -28,11 +28,24 @@ public class DefaultUserAddFriendUseCase implements UserAddFriendUseCase {
     @Transactional
     @Override
     public void addFriend(UUID userId, UUID friendId) {
-        Friend friend = friendLoadPort.loadFriend(friendId);
+
         User user = userLoadPort.loadUser(userId);
-        if (user != null) {
-            UserFriendShipActivity newFriend = user.makeFriend(friend);
-            friendshipActivityCreatePort.createFriendshipActivity(newFriend);
+        if (user == null) {
+            log.error("User with ID {} not found", userId);
+            throw new IllegalArgumentException("User not found");
         }
+
+        if (user.getFriends().stream().anyMatch(friend -> friend.getFriendId().equals(friendId))) {
+            return;
+        }
+
+        Friend friend = friendLoadPort.loadFriend(friendId);
+        if (friend == null) {
+            log.error("Friend with ID {} not found", friendId);
+            throw new IllegalArgumentException("Friend not found");
+        }
+
+        UserFriendShipActivity newFriendshipActivity = user.makeFriend(friend);
+        friendshipActivityCreatePort.createFriendshipActivity(newFriendshipActivity);
     }
 }
