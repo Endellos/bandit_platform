@@ -1,5 +1,4 @@
 package be.kdg.integ5.messaging;
-import be.kdg.integ5.achievement.domain.Achievement;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.amqp.core.*;
@@ -14,8 +13,7 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMQTopology {
 
     @Autowired
-    private AmqpAdmin amqpAdmin; // Spring's RabbitMQ admin to declare resources.
-
+    private AmqpAdmin amqpAdmin;
 
     // USER EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
@@ -26,14 +24,12 @@ public class RabbitMQTopology {
         return exchange;
     }
 
-
     @Bean
     Queue userBoughtNewGameQueue() {
         Queue queue = new Queue("user_bought_game_q", false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }
-
 
     @Bean
     Binding bindUserExchangeToUserBoughtNewGameQueue() {
@@ -43,6 +39,25 @@ public class RabbitMQTopology {
         amqpAdmin.declareBinding(binding);
         return binding;
     }
+
+
+    @Bean
+    Queue userSignUpQueue() {
+        Queue queue = new Queue("signup", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindUserExchangeToUserSignUpQueue() {
+        Binding binding = BindingBuilder.bind(userSignUpQueue())
+                .to(userExchange())
+                .with("user.signup");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
 
     // ACHIEVEMENT EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
@@ -61,6 +76,24 @@ public class RabbitMQTopology {
     }
 
     @Bean
+    Queue userFinishedAGameSessionQueue() {
+        Queue queue = new Queue("user_finished_game_session_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+
+    @Bean
+    Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
+        Binding binding = BindingBuilder.bind(userAchievedSomethingQueue())
+                .to(achievementExchange())
+                .with("user.finished.game.session.q");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
+    @Bean
     Binding bindAchievementExchangeToUserAchievedSomethingQueue() {
         Binding binding = BindingBuilder.bind(userAchievedSomethingQueue())
                 .to(achievementExchange())
@@ -69,8 +102,35 @@ public class RabbitMQTopology {
         return binding;
     }
 
+    // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+    @Bean
+    TopicExchange lobbyExchange() {
+        TopicExchange exchange = new TopicExchange("lobby_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+
+    @Bean
+    Queue lobbyQueue() {
+        Queue queue = new Queue("match_making_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+
+    @Bean
+    Binding bindLobbyExchangeToMatchMakingQueue() {
+        Binding binding = BindingBuilder.bind(lobbyQueue())
+                .to(lobbyExchange())
+                .with("game.*.matchmaking");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
 
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
+
     @Bean
     RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {
         final var rabbitTemplate = new RabbitTemplate(connectionFactory);
