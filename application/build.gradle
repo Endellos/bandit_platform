@@ -8,6 +8,7 @@ dependencies {
     implementation project(':store')
     implementation project(':user')
     implementation project(':achievement')
+    implementation project(':lobby')
 
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
