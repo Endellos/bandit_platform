@@ -5,7 +5,9 @@ import java.util.UUID;
 public class Game {
     private UUID id;
 
-    private String gameName;
+    private String routingKey;
+
+    private String url;
 
     public UUID getId() {
         return id;
@@ -15,11 +17,19 @@ public class Game {
         this.id = id;
     }
 
-    public String getGameName() {
-        return gameName;
+    public String getRoutingKey() {
+        return routingKey;
     }
 
-    public void setGameName(String gameName) {
-        this.gameName = gameName;
+    public void setRoutingKey(String routingKey) {
+        this.routingKey = routingKey;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
     }
 }

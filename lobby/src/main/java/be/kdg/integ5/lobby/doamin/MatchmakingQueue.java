@@ -1,11 +1,14 @@
 package be.kdg.integ5.lobby.doamin;
 
+import org.slf4j.Logger;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 public class MatchmakingQueue {
 
+    Logger logger=org.slf4j.LoggerFactory.getLogger(MatchmakingQueue.class);
     // Step 1: Create a private static variable for the Singleton instance
     private static MatchmakingQueue instance;
 
@@ -37,6 +40,8 @@ public class MatchmakingQueue {
 
             // Remove both players from the queue after matching
             queue.remove(gameId);
+            logger.info("Match found between " + firstPlayer + " and " + playerId);
+
             return new MatchingResult(gameId, firstPlayer, playerId);
 
         }

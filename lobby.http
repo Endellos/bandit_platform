@@ -1,0 +1,39 @@
+POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=bandit-games&client_secret=&username=player1&password=password&grant_type=password&scope=openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### Player1 Joins the lobby
+POST http://localhost:8093/api/join-lobby-queue
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+    {
+        "gameId": "550e8400-e29b-41d4-a716-446655440000",
+        "playerId": "a4817746-a087-40b6-af8a-6504fec1b748"
+    }
+
+
+### Player2 Joins the lobby
+POST http://localhost:8093/api/join-lobby-queue
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "gameId": "550e8400-e29b-41d4-a716-446655440000",
+  "playerId": "20187e37-ee39-41e2-9dff-339130100048"
+}
+
+### Player3 Joins the lobby
+POST http://localhost:8093/api/join-lobby-queue
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "gameId": "550e8400-e29b-41d4-a716-446655440000",
+  "playerId": "b4817746-a087-40b6-af8a-6504fec1b748"
+}
