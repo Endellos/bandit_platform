@@ -7,21 +7,21 @@ import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
 import be.kdg.integ5.user.core.commands.UserRemoveFriendCommand;
 import be.kdg.integ5.user.core.commands.UserSignUpCommand;
 import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
-import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
+
 @Slf4j
 @RestController
 @RequestMapping("/user")
 public class UserController {
 
+
     private final UserSignUpUseCase userSignUpUseCase;
     private final UserDemographicUseCase userUpdateDemographicUseCase;
-
     private final UserMapper userMapper;
     private final UserAddFriendUseCase userAddFriendUseCase;
     private final UserRemoveFriendUseCase userRemoveFriendUseCase;
@@ -55,7 +55,7 @@ public class UserController {
 
     @PutMapping("/update-demographics")
     public void updateUserDemographics(@RequestBody UserUpdateDemographicCommand userUpdateDemographicCommand) {
-        userUpdateDemographicUseCase.updateDemographicData(
+        userUpdateDemographicUseCase.updateUserDemographicData(
                 UUID.fromString(userUpdateDemographicCommand.userId()),
                 userUpdateDemographicCommand.country(),
                 userUpdateDemographicCommand.birthDate(),
@@ -82,7 +82,7 @@ public class UserController {
 
     @PostMapping("/remove-friend")
     public ResponseEntity<String> removeFriend(@RequestBody UserRemoveFriendCommand command) {
-        userRemoveFriendUseCase.removeFriend(command.userId(), command.friendId());
+        userRemoveFriendUseCase.unfriend(command.userId(), command.friendId());
         return ResponseEntity.ok("Friend removed successfully");
     }
 
@@ -101,9 +101,4 @@ public class UserController {
         userAchievedUseCase.userAchieved(event);
         return ResponseEntity.ok("Achievement added successfully");
     }
-
-
-
-
-
 }

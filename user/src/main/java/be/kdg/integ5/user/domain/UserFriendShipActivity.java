@@ -5,5 +5,4 @@ public record UserFriendShipActivity(
         UUID inviterId,
         UUID inviteeId,
         LocalDateTime timestamp){
-
 }
