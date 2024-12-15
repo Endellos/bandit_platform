@@ -1,6 +1,7 @@
 package be.kdg.integ5.lobby.adaptor.in;
 
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
+import be.kdg.integ5.lobby.commands.MakeRoomCommand;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;
 import be.kdg.integ5.lobby.ports.in.JoinMatchmakingQueueUseCase;
 import org.slf4j.Logger;
@@ -36,4 +37,12 @@ public class JoinMatchmakingQueueController {
 
 
     }
+
+    @PostMapping("/make-room")
+    public ResponseEntity<Void> makeRoom(@RequestBody MakeRoomCommand command) {
+
+
+        return ResponseEntity.ok().build();
+    }
+
 }

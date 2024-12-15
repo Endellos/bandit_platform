@@ -5,6 +5,8 @@ import java.util.UUID;
 public class Game {
     private UUID id;
 
+    private String gameName;
+
     private String routingKey;
 
     private String url;
@@ -31,5 +33,13 @@ public class Game {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    public String getGameName() {
+        return gameName;
+    }
+
+    public void setGameName(String gameName) {
+        this.gameName = gameName;
     }
 }

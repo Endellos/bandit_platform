@@ -2,5 +2,5 @@ package be.kdg.integ5.lobby.doamin;
 
 public enum RoomStatus {
 
-    WAITING, CLOSED
+    WAITING, CLOSED, CANCELLED
 }

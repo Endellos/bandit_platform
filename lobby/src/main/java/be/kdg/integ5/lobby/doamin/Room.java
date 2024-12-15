@@ -2,6 +2,7 @@ package be.kdg.integ5.lobby.doamin;
 
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * Used for playing with friends
@@ -9,8 +10,10 @@ import java.time.LocalDateTime;
  */
 public class Room {
 
-    private Player player1;
-    private Player player2;
+    private UUID roomId;
+
+    private Player inviter;
+    private Player invitee;
     private Game game;
 
 
@@ -18,9 +21,10 @@ public class Room {
 
     private RoomStatus status;
 
-    public Room(Player player1, Player player2, Game game) {
-        this.player1 = player1;
-        this.player2 = player2;
+    public Room(Player inviter, Player player2, Game game) {
+        this.roomId = UUID.randomUUID();
+        this.inviter = inviter;
+        this.invitee = player2;
         this.game = game;
         this.status = RoomStatus.WAITING;
         this.expiryTime = LocalDateTime.now().plusMinutes(5);
@@ -30,20 +34,20 @@ public class Room {
         return LocalDateTime.now().isAfter(expiryTime);
     }
 
-    public Player getPlayer1() {
-        return player1;
+    public Player getInviter() {
+        return inviter;
     }
 
-    public void setPlayer1(Player player1) {
-        this.player1 = player1;
+    public void setInviter(Player inviter) {
+        this.inviter = inviter;
     }
 
-    public Player getPlayer2() {
-        return player2;
+    public Player getInvitee() {
+        return invitee;
     }
 
-    public void setPlayer2(Player player2) {
-        this.player2 = player2;
+    public void setInvitee(Player invitee) {
+        this.invitee = invitee;
     }
 
     public Game getGame() {
@@ -68,5 +72,13 @@ public class Room {
 
     public void setStatus(RoomStatus status) {
         this.status = status;
+    }
+
+    public UUID getRoomId() {
+        return roomId;
+    }
+
+    public void setRoomId(UUID roomId) {
+        this.roomId = roomId;
     }
 }
