@@ -35,8 +35,8 @@ public class DefaultCreateRoomUseCase implements CreateRoomUseCase {
     public void createRoom(MakeRoomCommand makeRoomCommand) {
 //        get users and game
         Game game = gamePort.getGame(makeRoomCommand.gameId()).orElseThrow();
-        Player inviter = playerDataPort.getPlayer(makeRoomCommand.player1Id()).orElseThrow();
-        Player invitee = playerDataPort.getPlayer(makeRoomCommand.player2Id()).orElseThrow();
+        Player inviter = playerDataPort.getPlayer(makeRoomCommand.inviterId()).orElseThrow();
+        Player invitee = playerDataPort.getPlayer(makeRoomCommand.inviteeId()).orElseThrow();
 
 
 //        check if both users own the game

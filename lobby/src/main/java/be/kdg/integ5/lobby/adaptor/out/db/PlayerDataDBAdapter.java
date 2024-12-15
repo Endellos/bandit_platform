@@ -32,7 +32,7 @@ public class PlayerDataDBAdapter implements PlayerDataPort {
 
     @Override
     public Optional<Player> getPlayer(UUID playerId) {
-        var playerEntityOptional = jpaPlayerRepository.findById(playerId);
+        var playerEntityOptional = jpaPlayerRepository.findPlayerWithoutGames(playerId);
         return playerEntityOptional.map(playerEntity -> objectMapper.convertValue(playerEntity, Player.class));
     }
 

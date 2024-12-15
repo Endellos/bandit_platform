@@ -23,8 +23,7 @@ public class GameJpaEntity {
     private String url;
 
     private String gameName;
-    @ManyToMany(mappedBy = "ownedGames")
-    private Set<PlayerJpaEntity> players;
+
 
     public GameJpaEntity() {
 
@@ -46,13 +45,9 @@ public class GameJpaEntity {
         this.routingKey = routingKey;
     }
 
-    public Set<PlayerJpaEntity> getPlayers() {
-        return players;
-    }
 
-    public void setPlayers(Set<PlayerJpaEntity> players) {
-        this.players = players;
-    }
+
+
 
     public String getUrl() {
         return url;

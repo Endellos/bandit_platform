@@ -1,5 +1,6 @@
 package be.kdg.integ5.lobby.adaptor.out.db.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 
@@ -22,6 +23,7 @@ public class PlayerJpaEntity {
             joinColumns = @JoinColumn(name = "player_id"),
             inverseJoinColumns = @JoinColumn(name = "game_id")
     )
+    @JsonIgnore
     Set<GameJpaEntity> ownedGames;
 
     public UUID getId() {

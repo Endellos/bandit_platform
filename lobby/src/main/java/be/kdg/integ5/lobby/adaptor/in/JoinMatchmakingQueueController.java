@@ -3,6 +3,7 @@ package be.kdg.integ5.lobby.adaptor.in;
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
 import be.kdg.integ5.lobby.commands.MakeRoomCommand;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;
+import be.kdg.integ5.lobby.ports.in.CreateRoomUseCase;
 import be.kdg.integ5.lobby.ports.in.JoinMatchmakingQueueUseCase;
 import org.slf4j.Logger;
 import org.springframework.http.HttpStatus;
@@ -18,9 +19,12 @@ public class JoinMatchmakingQueueController {
 
     private final JoinMatchmakingQueueUseCase joinMatchmakingQueueUseCase;
 
+    private final CreateRoomUseCase createRoomUseCase;
+
     private  final Logger logger= org.slf4j.LoggerFactory.getLogger(JoinMatchmakingQueueController.class);
-    public JoinMatchmakingQueueController(JoinMatchmakingQueueUseCase joinMatchmakingQueueUseCase) {
+    public JoinMatchmakingQueueController(JoinMatchmakingQueueUseCase joinMatchmakingQueueUseCase, CreateRoomUseCase createRoomUseCase) {
         this.joinMatchmakingQueueUseCase = joinMatchmakingQueueUseCase;
+        this.createRoomUseCase = createRoomUseCase;
     }
 
     @PostMapping("/join-lobby-queue")
@@ -40,9 +44,16 @@ public class JoinMatchmakingQueueController {
 
     @PostMapping("/make-room")
     public ResponseEntity<Void> makeRoom(@RequestBody MakeRoomCommand command) {
+        try {
+            createRoomUseCase.createRoom(command);
+        } catch (PlayerDoesNotOwnGameException e) {
+            logger.error(e.getMessage());
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN) ;
+        }
 
 
         return ResponseEntity.ok().build();
+
     }
 
 }
