@@ -10,15 +10,15 @@ import java.util.UUID;
 
 
 @Component
-public class WSRoomNotificationController implements RoomNotificationPort {
+public class WSRoomNotificationAdaptor implements RoomNotificationPort {
 
-    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(WSRoomNotificationController.class);
+    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(WSRoomNotificationAdaptor.class);
 
 
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    public WSRoomNotificationController(SimpMessagingTemplate messagingTemplate) {
+    public WSRoomNotificationAdaptor(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }
 

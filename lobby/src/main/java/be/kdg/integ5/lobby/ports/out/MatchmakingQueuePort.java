@@ -7,6 +7,6 @@ import java.util.UUID;
 public interface MatchmakingQueuePort {
 
     MatchingResult addPlayerToQueue(UUID playerId, UUID gameId);
-    void removePlayerFromQueue(UUID playerId);
+    boolean removePlayerFromQueue(UUID playerId);
 
 }

@@ -3,27 +3,27 @@ package be.kdg.integ5.lobby.adaptor.in;
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
 import be.kdg.integ5.lobby.commands.MakeRoomCommand;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;
+import be.kdg.integ5.lobby.exceptions.PlayerNotInQueueException;
 import be.kdg.integ5.lobby.ports.in.CreateRoomUseCase;
-import be.kdg.integ5.lobby.ports.in.JoinMatchmakingQueueUseCase;
+import be.kdg.integ5.lobby.ports.in.MatchmakingQueueCommandUseCase;
 import org.slf4j.Logger;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping
 public class JoinMatchmakingQueueController {
 
-    private final JoinMatchmakingQueueUseCase joinMatchmakingQueueUseCase;
+    private final MatchmakingQueueCommandUseCase matchmakingQueueCommandUseCase;
 
     private final CreateRoomUseCase createRoomUseCase;
 
     private  final Logger logger= org.slf4j.LoggerFactory.getLogger(JoinMatchmakingQueueController.class);
-    public JoinMatchmakingQueueController(JoinMatchmakingQueueUseCase joinMatchmakingQueueUseCase, CreateRoomUseCase createRoomUseCase) {
-        this.joinMatchmakingQueueUseCase = joinMatchmakingQueueUseCase;
+    public JoinMatchmakingQueueController(MatchmakingQueueCommandUseCase matchmakingQueueCommandUseCase, CreateRoomUseCase createRoomUseCase) {
+        this.matchmakingQueueCommandUseCase = matchmakingQueueCommandUseCase;
         this.createRoomUseCase = createRoomUseCase;
     }
 
@@ -31,7 +31,7 @@ public class JoinMatchmakingQueueController {
     public ResponseEntity<Void> joinLobbyQueue(@RequestBody JoinMatchmakingQueueCommand command) {
 
         try {
-            joinMatchmakingQueueUseCase.joinMatchmakingQueue(command);
+            matchmakingQueueCommandUseCase.joinMatchmakingQueue(command);
             return ResponseEntity.ok().build();
         } catch (PlayerDoesNotOwnGameException e) {
             logger.error(e.getMessage());
@@ -40,6 +40,18 @@ public class JoinMatchmakingQueueController {
 
 
 
+    }
+
+    @PostMapping("/leave-lobby-queue")
+    public ResponseEntity<Void> leaveLobbyQueue(@RequestParam UUID playerId) {
+        try {
+            matchmakingQueueCommandUseCase.leaveMatchmakingQueue(playerId);
+        } catch (PlayerNotInQueueException e) {
+            logger.error(e.getMessage());
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST) ;
+        }
+
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/make-room")

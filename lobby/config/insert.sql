@@ -1,8 +1,8 @@
 BEGIN;
 
 -- Insert into Game table
-INSERT INTO game (id, routing_key) VALUES
-    ('550e8400-e29b-41d4-a716-446655440000', 'battleship');
+INSERT INTO game (id, routing_key, url) VALUES
+    ('550e8400-e29b-41d4-a716-446655440000', 'battleship', 'https://battleships.be');
 
 -- Insert into Player table
 INSERT INTO player (id, username) VALUES

@@ -22,8 +22,8 @@ public class InMemoryMatchmakingQueueAdapter implements MatchmakingQueuePort {
     }
 
     @Override
-    public void removePlayerFromQueue(UUID playerId) {
-        matchmakingQueue.removePlayerFromQueue(playerId);
+    public boolean removePlayerFromQueue(UUID playerId) {
+        return matchmakingQueue.removePlayerFromQueue(playerId);
     }
 
 

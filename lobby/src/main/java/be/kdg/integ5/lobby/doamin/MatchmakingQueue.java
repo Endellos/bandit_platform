@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public class MatchmakingQueue {
 
-    Logger logger=org.slf4j.LoggerFactory.getLogger(MatchmakingQueue.class);
+    Logger logger = org.slf4j.LoggerFactory.getLogger(MatchmakingQueue.class);
     // Step 1: Create a private static variable for the Singleton instance
     private static MatchmakingQueue instance;
 
@@ -53,8 +53,8 @@ public class MatchmakingQueue {
     }
 
     // Step 6: Method to remove a player from the queue
-    public void removePlayerFromQueue(UUID playerId) {
-        queue.entrySet().removeIf(entry -> entry.getValue().equals(playerId));
+    public boolean removePlayerFromQueue(UUID playerId) {
+        return queue.entrySet().removeIf(entry -> entry.getValue().equals(playerId));
     }
 
     // Step 7: Check if a player is waiting for a specific gameId
