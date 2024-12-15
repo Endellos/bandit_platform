@@ -31,30 +31,28 @@ public class RabbitMQTopology {
         return queue;
     }
 
-
     @Bean
-    Queue gameAchievementQueryQueue() {
-        Queue queue = new Queue("game_achievement_query_q", false);
-        amqpAdmin.declareQueue(queue);
-        return queue;
-    }
-
-
-    @Bean
-    Binding bindUserExchangeToGameAchievementQueryQueue() {
-        Binding binding = BindingBuilder.bind(gameAchievementQueryQueue())
+    Binding bindUserExchangeToUserBoughtNewGameQueue() {
+        Binding binding = BindingBuilder.bind(userBoughtNewGameQueue())
                 .to(userExchange())
-                .with("game.achievement.query");
+                .with("user.bought.game");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
 
 
     @Bean
-    Binding bindUserExchangeToUserBoughtNewGameQueue() {
-        Binding binding = BindingBuilder.bind(userBoughtNewGameQueue())
+    Queue userSignUpQueue() {
+        Queue queue = new Queue("signup", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindUserExchangeToUserSignUpQueue() {
+        Binding binding = BindingBuilder.bind(userSignUpQueue())
                 .to(userExchange())
-                .with("user.bought.game");
+                .with("user.signup");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
@@ -78,13 +76,6 @@ public class RabbitMQTopology {
     }
 
     @Bean
-    Queue gameAchievemenrDataQueue() {
-        Queue queue = new Queue("game_Achievment_incoming_data_q", false);
-        amqpAdmin.declareQueue(queue);
-        return queue;
-    }
-
-    @Bean
     Queue userFinishedAGameSessionQueue() {
         Queue queue = new Queue("user_finished_game_session_q", false);
         amqpAdmin.declareQueue(queue);
@@ -101,15 +92,6 @@ public class RabbitMQTopology {
         return binding;
     }
 
-    @Bean
-    Binding bindAchievementExchangeToGameAchievementIncomingDataQueue() {
-        Binding binding = BindingBuilder.bind(gameAchievemenrDataQueue())
-                .to(achievementExchange())
-                .with("game.achievement.incoming.data");
-        amqpAdmin.declareBinding(binding);
-        return binding;
-    }
-
 
     @Bean
     Binding bindAchievementExchangeToUserAchievedSomethingQueue() {
@@ -120,12 +102,11 @@ public class RabbitMQTopology {
         return binding;
     }
 
-
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
     @Bean
-    DirectExchange lobbyExchange() {
-        DirectExchange exchange = new DirectExchange("lobby_exchange");
+    TopicExchange lobbyExchange() {
+        TopicExchange exchange = new TopicExchange("lobby_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
@@ -143,11 +124,10 @@ public class RabbitMQTopology {
     Binding bindLobbyExchangeToMatchMakingQueue() {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
-                .with("potential_match_awaiting");
+                .with("game.*.matchmaking");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
-
 
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
 
