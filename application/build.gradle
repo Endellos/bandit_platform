@@ -8,6 +8,7 @@ dependencies {
     implementation project(':store')
     implementation project(':user')
     implementation project(':achievement')
+    implementation project(':lobby')
 
     runtimeOnly 'com.mysql:mysql-connector-j'
 

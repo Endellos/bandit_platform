@@ -1,6 +1,8 @@
 rootProject.name = 'template'
+
 include 'application'
 include 'common'
 include 'store'
 include 'user'
 include 'achievement'
+include 'lobby'
