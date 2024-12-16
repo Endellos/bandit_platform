@@ -1,5 +1,8 @@
 ALTER TABLE jpa_achievements MODIFY criteria LONGTEXT;
 ALTER TABLE jpa_user_friendship_activity MODIFY id CHAR(36);
+ALTER TABLE jpa_user_friendship_activity
+    MODIFY COLUMN invitee_id CHAR(36),
+    MODIFY COLUMN inviter_id CHAR(36);
 
 
 INSERT INTO jpa_users (

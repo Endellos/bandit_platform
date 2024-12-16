@@ -105,11 +105,12 @@ public class RabbitMQTopology {
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
     @Bean
-    TopicExchange lobbyExchange() {
-        TopicExchange exchange = new TopicExchange("lobby_exchange");
+    DirectExchange lobbyExchange() {
+        DirectExchange exchange = new DirectExchange("lobby_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
+
 
 
     @Bean
@@ -124,10 +125,11 @@ public class RabbitMQTopology {
     Binding bindLobbyExchangeToMatchMakingQueue() {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
-                .with("game.*.matchmaking");
+                .with("game.matchmaking");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
+
 
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
 
