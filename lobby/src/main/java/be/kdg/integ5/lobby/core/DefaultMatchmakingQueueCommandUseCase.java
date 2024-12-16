@@ -3,7 +3,7 @@ package be.kdg.integ5.lobby.core;
 import be.kdg.integ5.lobby.commands.CreateGameSessionCommand;
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
 import be.kdg.integ5.lobby.commands.dtos.PlayerDto;
-import be.kdg.integ5.lobby.doamin.MatchingResult;
+import be.kdg.integ5.lobby.domain.MatchingResult;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;
 import be.kdg.integ5.lobby.exceptions.PlayerNotInQueueException;
 import be.kdg.integ5.lobby.ports.in.MatchmakingQueueCommandUseCase;
@@ -50,6 +50,7 @@ public class DefaultMatchmakingQueueCommandUseCase implements MatchmakingQueueCo
         if (match != null) {
 
             var game = gamePort.getGame(match.gameId()).orElseThrow();
+//            notify players
             for (MatchmakingPort matchmakingPort : matchmakingPorts) {
                 matchmakingPort.handelMatchFound(game.getRoutingKey(), game.getUrl(), createGameSessionCommand(match));
             }

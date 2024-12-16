@@ -1,4 +1,4 @@
-package be.kdg.integ5.lobby.doamin;
+package be.kdg.integ5.lobby.domain;
 
 
 import java.time.LocalDateTime;

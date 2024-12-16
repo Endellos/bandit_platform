@@ -39,10 +39,10 @@ public class UserListener {
     }
 
 
-    @RabbitListener(queues = "game_Achievment_incoming_data_q")
-    public void handleGameAchievementData(Map<String, List<Achievement>> event) {
-        log.info("Received GameAchievementData: ");
-        log.info(event.toString());
-        // i need a usecase here that is going to
-    }
+//    @RabbitListener(queues = "game_Achievment_incoming_data_q")
+//    public void handleGameAchievementData(Map<String, List<Achievement>> event) {
+//        log.info("Received GameAchievementData: ");
+//        log.info(event.toString());
+//        // i need a usecase here that is going to
+//    }
 }

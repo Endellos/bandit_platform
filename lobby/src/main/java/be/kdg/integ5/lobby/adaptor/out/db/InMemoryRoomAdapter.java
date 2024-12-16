@@ -1,12 +1,13 @@
 package be.kdg.integ5.lobby.adaptor.out.db;
 
-import be.kdg.integ5.lobby.doamin.Room;
+import be.kdg.integ5.lobby.domain.Room;
 import be.kdg.integ5.lobby.ports.out.RoomPort;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 @Component
 public class InMemoryRoomAdapter implements RoomPort {
@@ -39,12 +40,12 @@ public class InMemoryRoomAdapter implements RoomPort {
     }
 
     @Override
-    public void removeRoom(Room room) {
-        rooms.remove(room);
+    public void removeRoom(UUID roomId) {
+        rooms.removeIf(room -> room.getRoomId().equals(roomId));
     }
 
     @Override
-    public Room findRoomById(String roomId) {
+    public Room findRoomById(UUID roomId) {
         return rooms.stream()
                 .filter(room -> room.getRoomId().equals(roomId))
                 .findFirst()

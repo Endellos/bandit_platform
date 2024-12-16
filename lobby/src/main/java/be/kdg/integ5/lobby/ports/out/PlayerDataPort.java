@@ -1,6 +1,6 @@
 package be.kdg.integ5.lobby.ports.out;
 
-import be.kdg.integ5.lobby.doamin.Player;
+import be.kdg.integ5.lobby.domain.Player;
 
 import java.util.Optional;
 import java.util.UUID;

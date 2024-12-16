@@ -1,7 +1,7 @@
 package be.kdg.integ5.lobby.adaptor.out.db;
 
-import be.kdg.integ5.lobby.doamin.MatchingResult;
-import be.kdg.integ5.lobby.doamin.MatchmakingQueue;
+import be.kdg.integ5.lobby.domain.MatchingResult;
+import be.kdg.integ5.lobby.domain.MatchmakingQueue;
 import be.kdg.integ5.lobby.ports.out.MatchmakingQueuePort;
 import org.springframework.stereotype.Component;
 
