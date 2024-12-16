@@ -1,6 +1,7 @@
 plugins {
     id 'module-config'
     id 'spring-conventions'
+    id 'java'
 }
 
 dependencies {
@@ -10,8 +11,7 @@ dependencies {
     implementation project(':achievement')
     implementation project(':lobby')
 
-    runtimeOnly 'com.mysql:mysql-connector-j'
-
+    implementation 'com.mysql:mysql-connector-j:8.2.0'
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -20,17 +20,16 @@ dependencies {
 
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
-
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
-
-    implementation 'org.keycloak:keycloak-core:25.0.5'
-    implementation 'org.keycloak:keycloak-services:26.0.6'
-    implementation 'org.keycloak:keycloak-server-spi:21.1.1'
-
     implementation 'com.rabbitmq:amqp-client:5.18.0'
 }
+
+
+
+
+

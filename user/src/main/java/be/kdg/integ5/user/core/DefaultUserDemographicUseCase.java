@@ -1,5 +1,4 @@
 package be.kdg.integ5.user.core;
-import be.kdg.integ5.user.domain.Gender;
 import be.kdg.integ5.user.domain.User;
 import be.kdg.integ5.user.port.in.UserDemographicUseCase;
 import be.kdg.integ5.user.port.out.UserUpdatePort;
@@ -8,7 +7,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.UUID;
-@Transactional
 @Service
 public class DefaultUserDemographicUseCase implements UserDemographicUseCase {
 
@@ -22,8 +20,9 @@ public class DefaultUserDemographicUseCase implements UserDemographicUseCase {
         this.userLoadPort = userLoadPort;
     }
 
+    @Transactional
     @Override
-    public void updateUserDemographicData(UUID userId, String country, LocalDate birthDate, Gender gender) {
+    public void updateUserDemographicData(UUID userId, String country, LocalDate birthDate, String gender) {
         User user = userLoadPort.loadUser(userId);
         user.updateDemographicData(country,birthDate,gender);
         userUpdatePort.updateDemographicData(userId, country, birthDate, gender);

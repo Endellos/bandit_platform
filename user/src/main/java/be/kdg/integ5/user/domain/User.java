@@ -11,7 +11,7 @@ import java.util.*;
 public class User {
     private UUID userId;
     private String username;
-    private Gender gender;
+    private String gender;
     private String email;
     private String firstName;
     private String lastName;
@@ -56,7 +56,7 @@ public class User {
         return user;
     }
 
-    public void updateDemographicData(String country, LocalDate birthDate, Gender gender) {
+    public void updateDemographicData(String country, LocalDate birthDate, String gender) {
         this.country = country;
         this.birthDate = birthDate;
         this.gender = gender;

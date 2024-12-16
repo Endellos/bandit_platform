@@ -1,5 +1,4 @@
 package be.kdg.integ5.user.adaptor.db;
-import be.kdg.integ5.user.domain.Gender;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,9 +21,8 @@ public class JpaUserEntity {
     @Column(name = "username", unique = true)
     private String username;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "gender")
-    private Gender gender;
+    private String gender;
 
     @Column(name = "email")
     private String email;

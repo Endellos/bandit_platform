@@ -1,6 +1,10 @@
 plugins {
     id 'module-config'
+    id 'java-library'
+    id 'base'
+    id 'java'
 }
+
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -24,3 +28,5 @@ tasks.named('jar') {
 tasks.named('bootBuildImage').configure {
     enabled = false
 }
+
+

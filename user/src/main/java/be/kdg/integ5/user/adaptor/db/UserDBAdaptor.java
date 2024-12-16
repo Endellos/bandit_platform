@@ -76,7 +76,7 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
 
     @Override
-    public void updateDemographicData(UUID userId, String country, LocalDate birth, Gender gender) {
+    public void updateDemographicData(UUID userId, String country, LocalDate birth, String gender) {
         JpaUserEntity jpaUserEntity = userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("User with ID " + userId + " not found"));
         jpaUserEntity.setCountry(country);

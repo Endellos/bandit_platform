@@ -1,38 +1,27 @@
 plugins {
     id 'module-config'
+    id 'java-library'
+    id 'base'
+    id 'java'
 }
 
 dependencies {
     implementation project(':common')
-
-    runtimeOnly 'com.mysql:mysql-connector-j'
+    implementation 'com.mysql:mysql-connector-j:8.2.0'
     implementation 'org.modelmapper:modelmapper:3.1.1'
-
     compileOnly 'org.projectlombok:lombok:1.18.28'
     annotationProcessor 'org.projectlombok:lombok:1.18.28'
-
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-security'
-
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'com.tngtech.archunit:archunit-junit5:0.23.1'
-    implementation 'org.keycloak:keycloak-core:25.0.5'
-    implementation 'org.keycloak:keycloak-server-spi:25.0.5'
-    implementation 'org.keycloak:keycloak-services:26.0.6'
     implementation 'com.rabbitmq:amqp-client:5.18.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
-    implementation 'ch.qos.logback:logback-classic:1.4.12'
-
-
-    implementation 'ch.qos.logback:logback-classic:1.4.11'
-
     implementation 'org.slf4j:jul-to-slf4j:2.0.7'
-    implementation 'org.slf4j:log4j-over-slf4j:2.0.7'
     implementation 'org.slf4j:jcl-over-slf4j:2.0.7'
 
 }
-
