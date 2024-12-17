@@ -35,19 +35,17 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
     public void evaluateUserAchievements(GameTerminatedEvent event) throws Exception {
 
         List<Achievement> achievements = achievementLoadPort.loadAchievementForGame(event.gameId());
+        // this loads all the achievements for the game in raw format and not related to a user
 
-        for (Achievement a : achievements){
-            if (a.calculateIfPlayerIsWorthyOfThisAchievementOrNot(event)) {
-                log.info("User has achieved: " + a.getGameName());
-                log.info("User has achieved: " + a.calculateIfPlayerIsWorthyOfThisAchievementOrNot(event));
-                UUID achievementId = a.getAchievementId();
-                UUID gameId = a.getGameId();
-                String achievementName = a.getName();
+        for (Achievement achievement : achievements){
+            if (achievement.calculateIfPlayerIsWorthyOfThisAchievementOrNot(event)) {
+                UUID achievementId = achievement.getAchievementId();
+                UUID gameId = achievement.getGameId();
+                String achievementName = achievement.getName();
                 LocalDateTime timestamp = LocalDateTime.now();
-                String gameName = a.getGameName();
-                String url = a.getIconUrl();
+                String gameName = achievement.getGameName();
 
-                UserAchievedSomethingEvent userAchievedSomethingEvent = new UserAchievedSomethingEvent(event.userId(), achievementId, gameId, gameName, achievementName, 10, timestamp.toString(), url);
+                UserAchievedSomethingEvent userAchievedSomethingEvent = new UserAchievedSomethingEvent(event.userId(), achievementId, gameId, gameName, achievementName, 10, timestamp.toString());
 
                 AchievementObtainedProjection achievementObtainedProjection = achievementsObtainedProjectionLoadPort.loadAchievementsObtainedProjection(event.userId(), event.gameId(), achievementId);
 

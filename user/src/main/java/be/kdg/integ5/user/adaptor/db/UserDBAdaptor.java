@@ -122,15 +122,15 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
 
     @Override
-    public void createAchievement(UUID userId, UUID achievementId, String achievementName, int points, String timestamp, String gameName, String ImageUrl) {
+    public void createAchievementForUser(UUID userId, UUID achievementId, String achievementName, int points, String timestamp, String gameName) {
         JpaAchievementActivityEntity jpaAchievementActivityEntity = new JpaAchievementActivityEntity();
+
         jpaAchievementActivityEntity.setUserId(userId);
         jpaAchievementActivityEntity.setAchievementId(achievementId);
         jpaAchievementActivityEntity.setAchievementName(achievementName);
         jpaAchievementActivityEntity.setPoints(points);
         jpaAchievementActivityEntity.setTimestamp(LocalDateTime.parse(timestamp));
         jpaAchievementActivityEntity.setGameName(gameName);
-        jpaAchievementActivityEntity.setImageUrl(ImageUrl);
         jpaAchievementActivityEntity.setGameName(gameName);
         achievementActivityRepository.save(jpaAchievementActivityEntity);
     }

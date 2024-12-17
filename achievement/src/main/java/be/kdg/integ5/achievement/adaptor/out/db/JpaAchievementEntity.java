@@ -40,6 +40,4 @@ public class JpaAchievementEntity {
     @Column(name = "reward_points")
     private int rewardPoints;
 
-    @Column(name = "icon_url")
-    private String iconUrl;
 }

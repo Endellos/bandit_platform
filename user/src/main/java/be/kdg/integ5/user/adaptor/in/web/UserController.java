@@ -94,11 +94,4 @@ public class UserController {
         return ResponseEntity.ok("Game added successfully");
     }
 
-
-
-    @PostMapping("/achieved")
-    public ResponseEntity<String> userAchievedSomeThingEventFromRabbitMQ(@RequestBody UserAchievedSomethingEvent event) {
-        userAchievedUseCase.userAchieved(event);
-        return ResponseEntity.ok("Achievement added successfully");
-    }
 }

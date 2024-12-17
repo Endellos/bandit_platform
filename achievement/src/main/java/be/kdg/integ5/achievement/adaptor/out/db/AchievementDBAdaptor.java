@@ -1,29 +1,22 @@
 package be.kdg.integ5.achievement.adaptor.out.db;
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
-import be.kdg.integ5.achievement.domain.UserTerminatedGameActivity;
 import be.kdg.integ5.achievement.port.out.AchievementLoadPort;
 import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionCreatePort;
 import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionLoadPort;
-import be.kdg.integ5.achievement.port.out.UserFinishedGameActivityLoadPort;
 import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 @Repository
-public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort,
-        AchievementsObtainedProjectionLoadPort,
-        UserFinishedGameActivityLoadPort, AchievementLoadPort {
+public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort, AchievementsObtainedProjectionLoadPort, AchievementLoadPort {
 
     private final AchievementRepository achievementRepository;
-    private final UserAchievementActivityRepository userAchievementActivityRepository;
     private final UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory;
 
-    public AchievementDBAdaptor(AchievementRepository achievementRepository,
-                                UserAchievementActivityRepository userAchievementActivityRepository, UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory) {
+    public AchievementDBAdaptor(AchievementRepository achievementRepository,UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory) {
         this.achievementRepository = achievementRepository;
-        this.userAchievementActivityRepository = userAchievementActivityRepository;
         this.userObtainedProjectedAchievementRepossitory = userObtainedProjectedAchievementRepossitory;
     }
 
@@ -40,7 +33,6 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
             achievement.setCriteria(ae.getCriteria());
             achievement.setDescription(ae.getDescription());
             achievement.setName(ae.getName());
-            achievement.setIconUrl(ae.getIconUrl());
             achievements.add(achievement);
         }
         return achievements;
@@ -58,33 +50,12 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
             achievement.setCriteria(ae.getCriteria());
             achievement.setDescription(ae.getDescription());
             achievement.setName(ae.getName());
-            achievement.setIconUrl(ae.getIconUrl());
             achievements.add(achievement);
         }
         return achievements;
     }
 
 
-    @Override
-    public List<UserTerminatedGameActivity> loadUserGameActivity(UUID userId, UUID gameId) {
-        List<JpaUserFinishedGameActivityEntity> jpaUserGameActivityEntities = userAchievementActivityRepository.findByUserIdAndGameId(userId, gameId);
-        List<UserTerminatedGameActivity> userGameActivities = new ArrayList<>();
-        for (JpaUserFinishedGameActivityEntity ugae : jpaUserGameActivityEntities) {
-            final UserTerminatedGameActivity userTerminatedGameActivity = new UserTerminatedGameActivity(
-                    ugae.getId(),
-                    ugae.getUserId(),
-                    ugae.getGameId(),
-                    ugae.getActivityDate(),
-                    ugae.getGameResult(),
-                    ugae.getNumberOfMoves(),
-                    ugae.getDuration()
-            );
-            userGameActivities.add(userTerminatedGameActivity);
-        }
-
-
-        return userGameActivities;
-    }
 
     @Override
     public AchievementObtainedProjection loadAchievementsObtainedProjection(UUID achievementId, UUID gameId, UUID userId) {

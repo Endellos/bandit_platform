@@ -17,7 +17,6 @@ public class Achievement {
     private String description;
     private String criteria;
     private int winsRequired;
-    private String iconUrl;
 
     public Boolean calculateIfPlayerIsWorthyOfThisAchievementOrNot(GameTerminatedEvent event) throws Exception {
 

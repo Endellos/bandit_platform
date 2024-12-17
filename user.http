@@ -1,13 +1,21 @@
+##################################################################################
+#                           Keycloak Authentication Token                        #
+##################################################################################
+
 POST http://localhost:8180/realms/BG/protocol/openid-connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
 client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=player&password=password&grant_type=password&scope=openid
-//saving the access token
+
+# Saving the access token to use later
 > {%
     client.global.set("access_token", response.body.access_token);
 %}
 
-### this endpoint will sign up a new user using basic information . this will be an event published by the KC
+##################################################################################
+#                         Sign Up a New User Using Basic Info                    #
+##################################################################################
+
 POST http://localhost:8090/api/user/signup
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -20,8 +28,10 @@ Authorization: Bearer {{access_token}}
   "lastName": "Doe"
 }
 
-###
-### we use a form to update the user demographic information after the user logged in and then we will update the database
+##################################################################################
+#           Update User Demographic Info After Login Using Form Data             #
+##################################################################################
+
 PUT http://localhost:8090/api/user/update-demographics
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -33,29 +43,40 @@ Authorization: Bearer {{access_token}}
   "gender": "MALE"
 }
 
-###
-### this endpoint is used to print a user and his information using the user id
+##################################################################################
+#                Fetch User Information Based on User ID                         #
+##################################################################################
 
 GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174001
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-###
+##################################################################################
+#                Add a Friend for the User                                       #
+##################################################################################
+
 POST http://localhost:8090/api/user/add-friend
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174001",
+  "userId": "123e4567-e89b-12d3-a456-426614174000",
   "friendId": "123e4567-e89b-12d3-a456-426614174003"
 }
 
-###
+##################################################################################
+#                Remove a Friend from the User                                   #
+##################################################################################
+
 POST http://localhost:8090/api/user/remove-friend
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174001",
+  "userId": "123e4567-e89b-12d3-a456-426614174000",
   "friendId": "123e4567-e89b-12d3-a456-426614174003"
 }
+
+##################################################################################
+#                           End of API Requests                                  #
+##################################################################################

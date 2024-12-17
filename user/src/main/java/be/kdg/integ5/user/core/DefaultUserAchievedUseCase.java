@@ -14,13 +14,12 @@ public class DefaultUserAchievedUseCase implements UserAchievedUseCase {
 
     @Override
     public void userAchieved(UserAchievedSomethingEvent userAchievedSomethingEvent) {
-        achievementActivityCreatePort.createAchievement(
+        achievementActivityCreatePort.createAchievementForUser(
                 userAchievedSomethingEvent.userId(),
                 userAchievedSomethingEvent.achievementId(),
                 userAchievedSomethingEvent.achievementName(),
                 userAchievedSomethingEvent.points(),
                 userAchievedSomethingEvent.timestamp(),
-                userAchievedSomethingEvent.gameName(),
-                "https://www.google.com");
+                userAchievedSomethingEvent.gameName());
     }
 }

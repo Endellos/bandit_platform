@@ -8,7 +8,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @Entity
-@Table(name = "jpa_achievement_minimal")
+@Table(name = "jpa_achievement_minimal_in_user")
 public class JpaAchievementMinimal {
 
     @Id

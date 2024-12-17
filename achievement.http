@@ -6,6 +6,7 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=p
 > {%
     client.global.set("access_token", response.body.access_token);
 %}
+
 ###
 POST http://localhost:8090/api/achievement/termination
 Content-Type: application/json
@@ -28,5 +29,21 @@ Authorization: Bearer {{access_token}}
   "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
   "userId": "123e4567-e89b-12d3-a456-426614174001",
   "sessionId": "123e4567-e89b-12d3-a456-426614174009",
+  "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 10, \"duration\": 100}"
+}
+###
+
+POST http://localhost:8090/api/achievement/termination
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
+  "userId": "123e4567-e89b-12d3-a456-426614174001",
+  "sessionId": "123e4567-e89b-12d3-a456-426614174009",
   "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 25, \"duration\": 100}"
 }
+###
+
+//{"criteria":[{"key":"win","operator":"==","value":true},{"key":"misses","operator":"<=","value":0},
+//{"key":"hits","operator":">=","value":10},{"key":"duration","operator":"<=","value":250}]}

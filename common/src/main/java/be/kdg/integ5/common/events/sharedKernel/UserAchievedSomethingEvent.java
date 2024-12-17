@@ -9,7 +9,5 @@ public record UserAchievedSomethingEvent(
         String gameName,
         String achievementName,
         int points,
-        String timestamp,
-        String imageUrl
-) {
+        String timestamp) {
 }
