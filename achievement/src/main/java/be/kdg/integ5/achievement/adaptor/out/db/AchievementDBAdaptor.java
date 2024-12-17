@@ -10,7 +10,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 @Repository
-public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort, AchievementsObtainedProjectionLoadPort, AchievementLoadPort {
+public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort,
+        AchievementsObtainedProjectionLoadPort, AchievementLoadPort {
 
     private final AchievementRepository achievementRepository;
     private final UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory;
@@ -24,23 +25,6 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
     @Override
     public List<Achievement> loadAchievementForGame(UUID gameId) {
         List<JpaAchievementEntity> jpaAchievementEntities = achievementRepository.findByGameId(gameId);
-        List<Achievement> achievements = new ArrayList<>();
-        for (JpaAchievementEntity ae : jpaAchievementEntities) {
-            Achievement achievement = new Achievement();
-            achievement.setAchievementId(ae.getId());
-            achievement.setGameId(ae.getGameId());
-            achievement.setGameName(ae.getGameName());
-            achievement.setCriteria(ae.getCriteria());
-            achievement.setDescription(ae.getDescription());
-            achievement.setName(ae.getName());
-            achievements.add(achievement);
-        }
-        return achievements;
-    }
-
-    @Override
-    public List<Achievement> loadAllAchievementsForThisGame(String gameName) {
-        List<JpaAchievementEntity> jpaAchievementEntities = achievementRepository.findAllByGameName(gameName);
         List<Achievement> achievements = new ArrayList<>();
         for (JpaAchievementEntity ae : jpaAchievementEntities) {
             Achievement achievement = new Achievement();
@@ -69,12 +53,6 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
         )).orElse(new AchievementObtainedProjection(null, null, null, null));
 
     }
-
-
-
-
-
-
 
 
 

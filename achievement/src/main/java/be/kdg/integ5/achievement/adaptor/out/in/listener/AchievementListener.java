@@ -1,4 +1,4 @@
-package be.kdg.integ5.achievement.adaptor.out.in.web.listener;
+package be.kdg.integ5.achievement.adaptor.out.in.listener;
 import be.kdg.integ5.achievement.port.in.AchievementEvaluationForUserFinishedGameUseCase;
 import be.kdg.integ5.common.events.sharedKernel.GameTerminatedEvent;
 import lombok.extern.slf4j.Slf4j;

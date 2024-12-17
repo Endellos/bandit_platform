@@ -44,6 +44,5 @@ Authorization: Bearer {{access_token}}
   "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 25, \"duration\": 100}"
 }
 ###
-
 //{"criteria":[{"key":"win","operator":"==","value":true},{"key":"misses","operator":"<=","value":0},
 //{"key":"hits","operator":">=","value":10},{"key":"duration","operator":"<=","value":250}]}

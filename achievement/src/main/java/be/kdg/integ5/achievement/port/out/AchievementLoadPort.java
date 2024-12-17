@@ -5,5 +5,4 @@ import java.util.UUID;
 
 public interface AchievementLoadPort {
     List<Achievement> loadAchievementForGame(UUID gameId);
-    List<Achievement> loadAllAchievementsForThisGame(String gameName);
 }
