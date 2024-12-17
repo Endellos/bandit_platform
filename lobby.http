@@ -39,7 +39,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### Player1 invites Player2 to play BattleShip
-POST http://localhost:8093/api/make-room
+POST http://localhost:8093/api/invite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -48,3 +48,31 @@ Authorization: Bearer {{access_token}}
   "inviteeId": "20187e37-ee39-41e2-9dff-339130100048",
   "gameId": "550e8400-e29b-41d4-a716-446655440000"
 }
+
+
+### Player1 accepts the invitation
+POST  http://localhost:8093/api/accept-invite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "roomId": "a1c96287-ab43-4598-8a24-927acb973447",
+  "playerId": "20187e37-ee39-41e2-9dff-339130100048"
+}
+
+### Player1 declines the invitation
+POST http://localhost:8093/api/decline-invite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "roomId": "757827eb-4b86-4e73-b928-657155f258a0",
+  "playerId": "20187e37-ee39-41e2-9dff-339130100048"
+}
+
+
+### Player1 leaves the lobby
+POST http://localhost:8093/api/leave-lobby-queue?playerId=a4817746-a087-40b6-af8a-6504fec1b748
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+

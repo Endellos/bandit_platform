@@ -8,9 +8,9 @@ public interface RoomNotificationPort {
 
     void notifyInvitee(GameInvitationEvent gameInvitationEvent, UUID inviteeId);
 
-    void notifyInviteeAccepted(String roomId, UUID playerId);
+    void notifyInviteeAccepted(UUID roomId, UUID inviterId);
 
-    void notifyInviteeDeclined(String roomId, UUID playerId);
+    void notifyInviteeDeclined(UUID roomId, UUID playerId);
 
 
 }
