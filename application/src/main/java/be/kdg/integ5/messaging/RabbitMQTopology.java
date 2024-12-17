@@ -105,8 +105,8 @@ public class RabbitMQTopology {
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
     @Bean
-    DirectExchange lobbyExchange() {
-        DirectExchange exchange = new DirectExchange("lobby_exchange");
+    TopicExchange lobbyExchange() {
+        TopicExchange exchange = new TopicExchange("lobby_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
