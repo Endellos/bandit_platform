@@ -2,7 +2,7 @@ package be.kdg.integ5.lobby.ports.out;
 
 
 
-import be.kdg.integ5.lobby.doamin.Game;
+import be.kdg.integ5.lobby.domain.Game;
 
 import java.util.Optional;
 import java.util.UUID;

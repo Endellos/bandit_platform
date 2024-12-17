@@ -1,12 +1,12 @@
 package be.kdg.integ5.lobby.ports.out;
 
-import be.kdg.integ5.lobby.doamin.MatchingResult;
+import be.kdg.integ5.lobby.domain.MatchingResult;
 
 import java.util.UUID;
 
 public interface MatchmakingQueuePort {
 
     MatchingResult addPlayerToQueue(UUID playerId, UUID gameId);
-    void removePlayerFromQueue(UUID playerId);
+    boolean removePlayerFromQueue(UUID playerId);
 
 }

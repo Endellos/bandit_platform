@@ -10,15 +10,15 @@ import java.util.UUID;
 
 
 @Component
-public class WSRoomNotificationController implements RoomNotificationPort {
+public class WSRoomNotificationAdaptor implements RoomNotificationPort {
 
-    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(WSRoomNotificationController.class);
+    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(WSRoomNotificationAdaptor.class);
 
 
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    public WSRoomNotificationController(SimpMessagingTemplate messagingTemplate) {
+    public WSRoomNotificationAdaptor(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }
 
@@ -31,12 +31,13 @@ public class WSRoomNotificationController implements RoomNotificationPort {
     }
 
     @Override
-    public void notifyInviteeAccepted(String roomId, UUID playerId) {
+    public void notifyInviteeAccepted(UUID roomId, UUID playerId) {
 
     }
 
     @Override
-    public void notifyInviteeDeclined(String roomId, UUID playerId) {
-
+    public void notifyInviteeDeclined(UUID roomId, UUID playerId) {
+        messagingTemplate.convertAndSend("/user/"+playerId+"/invitation-declined", "Invitation declined");
+        logger.info("Game invitation declined event sent to websocket");
     }
 }

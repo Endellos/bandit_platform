@@ -1,7 +1,5 @@
-package be.kdg.integ5.lobby.doamin;
+package be.kdg.integ5.lobby.domain;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 
 public class Player {

@@ -3,32 +3,38 @@ package be.kdg.integ5.lobby.core;
 import be.kdg.integ5.lobby.commands.CreateGameSessionCommand;
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
 import be.kdg.integ5.lobby.commands.dtos.PlayerDto;
-import be.kdg.integ5.lobby.doamin.MatchingResult;
-import be.kdg.integ5.lobby.doamin.Player;
+import be.kdg.integ5.lobby.domain.MatchingResult;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;
-import be.kdg.integ5.lobby.ports.in.JoinMatchmakingQueueUseCase;
+import be.kdg.integ5.lobby.exceptions.PlayerNotInQueueException;
+import be.kdg.integ5.lobby.ports.in.MatchmakingQueueCommandUseCase;
 import be.kdg.integ5.lobby.ports.out.GamePort;
 import be.kdg.integ5.lobby.ports.out.MatchmakingPort;
 import be.kdg.integ5.lobby.ports.out.MatchmakingQueuePort;
 import be.kdg.integ5.lobby.ports.out.PlayerDataPort;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.UUID;
+
 @Service
-public class DefaultJoinMatchmakingQueueUseCase implements JoinMatchmakingQueueUseCase {
+@Slf4j
+public class DefaultMatchmakingQueueCommandUseCase implements MatchmakingQueueCommandUseCase {
 
 
     private final MatchmakingQueuePort matchmakingQueuePort;
 
     private final PlayerDataPort playerDataPort;
 
-    private final MatchmakingPort matchmakingPort;
+    private final List<MatchmakingPort> matchmakingPorts;
 
     private final GamePort gamePort;
-    public DefaultJoinMatchmakingQueueUseCase(MatchmakingQueuePort lobbyQueueCommandPort, PlayerDataPort playerDataPort, MatchmakingPort matchmakingPort, GamePort gamePort) {
+    public DefaultMatchmakingQueueCommandUseCase(MatchmakingQueuePort lobbyQueueCommandPort, PlayerDataPort playerDataPort, List<MatchmakingPort> matchmakingPorts, GamePort gamePort) {
         this.matchmakingQueuePort = lobbyQueueCommandPort;
 
         this.playerDataPort = playerDataPort;
-        this.matchmakingPort = matchmakingPort;
+        this.matchmakingPorts = matchmakingPorts;
+
         this.gamePort = gamePort;
     }
 
@@ -43,9 +49,24 @@ public class DefaultJoinMatchmakingQueueUseCase implements JoinMatchmakingQueueU
         var match = matchmakingQueuePort.addPlayerToQueue(joinMatchmakingQueueCommand.playerId(), joinMatchmakingQueueCommand.gameId());
         if (match != null) {
 
-            var gameRoutingKey = gamePort.getGameRoutingKey(match.gameId());
-          matchmakingPort.handelMatchFound(gameRoutingKey,createGameSessionCommand(match));
+            var game = gamePort.getGame(match.gameId()).orElseThrow();
+//            notify players
+            for (MatchmakingPort matchmakingPort : matchmakingPorts) {
+                matchmakingPort.handelMatchFound(game.getRoutingKey(), game.getUrl(), createGameSessionCommand(match));
+            }
         }
+    }
+
+    @Override
+    public void leaveMatchmakingQueue(UUID userId) {
+
+
+        boolean isSuccessful = matchmakingQueuePort.removePlayerFromQueue(userId);
+        if (!isSuccessful) {
+            throw new PlayerNotInQueueException("Player is not in queue");
+        }
+        log.info("Player with id {} left the queue", userId);
+
     }
 
 

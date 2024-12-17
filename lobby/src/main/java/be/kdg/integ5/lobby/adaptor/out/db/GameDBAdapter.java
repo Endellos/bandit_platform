@@ -1,6 +1,6 @@
 package be.kdg.integ5.lobby.adaptor.out.db;
 
-import be.kdg.integ5.lobby.doamin.Game;
+import be.kdg.integ5.lobby.domain.Game;
 import be.kdg.integ5.lobby.ports.out.GamePort;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;

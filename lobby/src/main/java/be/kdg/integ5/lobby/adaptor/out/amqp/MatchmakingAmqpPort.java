@@ -25,7 +25,7 @@ public class MatchmakingAmqpPort implements MatchmakingPort {
     }
 
     @Override
-    public void handelMatchFound(String gameRoutingKey, CreateGameSessionCommand createGameSessionCommand) {
+    public void handelMatchFound(String gameRoutingKey, String gameUrl,CreateGameSessionCommand createGameSessionCommand) {
         String routingKey = constructRoutingKey(gameRoutingKey);
 
         // Create the EventHeader

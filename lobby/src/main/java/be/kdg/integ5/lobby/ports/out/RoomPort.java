@@ -1,8 +1,9 @@
 package be.kdg.integ5.lobby.ports.out;
 
-import be.kdg.integ5.lobby.doamin.Room;
+import be.kdg.integ5.lobby.domain.Room;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface RoomPort {
 
@@ -10,6 +11,7 @@ public interface RoomPort {
 
     void addRoom(Room room);
 
-    void removeRoom(Room room);
-     Room findRoomById(String roomId);
+    void removeRoom(UUID roomId);
+     Room findRoomById(UUID roomId);
+
 }
