@@ -5,11 +5,13 @@ import be.kdg.integ5.store.domain.Store;
 import be.kdg.integ5.store.ports.out.GameCreatePort;
 import be.kdg.integ5.store.ports.out.GameLoadPort;
 import be.kdg.integ5.store.ports.out.GameRemovePort;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemovePort {
 

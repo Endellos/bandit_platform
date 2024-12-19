@@ -15,6 +15,7 @@ public class GameMapper {
         gameDto.setReleaseDate(game.getReleaseDate());
         gameDto.setRating(game.getRating());
         gameDto.setAgeLimit(game.getAgeLimit());
+        gameDto.setUrl(game.getUrl());
         return gameDto;
     }
 
@@ -28,6 +29,7 @@ public class GameMapper {
         game.setReleaseDate(gameDto.getReleaseDate());
         game.setRating(gameDto.getRating());
         game.setAgeLimit(gameDto.getAgeLimit());
+        game.setUrl(gameDto.getUrl());
         return game;
     }
 }
