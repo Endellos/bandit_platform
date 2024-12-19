@@ -21,7 +21,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "Chess",
+  "name": "Battleship",
   "description": "Classic strategy board game",
   "genre": "SIMULATION",
   "price": 19.99,

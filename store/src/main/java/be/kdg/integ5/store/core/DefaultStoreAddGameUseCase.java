@@ -34,8 +34,8 @@ public class DefaultStoreAddGameUseCase implements StoreAddGameUseCase {
         Game game = new Game(UUID.randomUUID(), command.name(), command.description(), Genre.valueOf(command.genre()), command.price(), command.releaseDate(), command.rating(), command.ageLimit(), command.url());
         gameCreatePort.createGame(game);
         gameLoadPort.loadGameByName(command.name());
-        final GameWasAddedEvent gameWasAddedEvent = new GameWasAddedEvent(game.getName(), game.getDescription(),
-                game.getGenre().name(), game.getPrice(), game.getReleaseDate(), game.getRating(), game.getAgeLimit(), game.getUrl());
+        game = gameLoadPort.loadGameByName(command.name());
+        final GameWasAddedEvent gameWasAddedEvent = new GameWasAddedEvent(game.getId(), game.getName(), game.getDescription(), game.getGenre().name(), game.getPrice(), game.getReleaseDate(), game.getRating(), game.getAgeLimit(), game.getUrl());
         gameAddedPublishPort.publishGameAddedEvent(gameWasAddedEvent);
     }
 

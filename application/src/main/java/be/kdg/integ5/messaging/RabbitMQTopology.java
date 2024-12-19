@@ -43,7 +43,7 @@ public class RabbitMQTopology {
 
     @Bean
     Queue userSignUpQueue() {
-        Queue queue = new Queue("signup", false);
+        Queue queue = new Queue("user_signup_q", false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }
