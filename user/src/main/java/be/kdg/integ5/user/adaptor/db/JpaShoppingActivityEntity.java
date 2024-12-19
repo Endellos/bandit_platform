@@ -42,5 +42,4 @@ public class JpaShoppingActivityEntity {
 
     @Column(name = "age_limit")
     private int ageLimit;
-
 }

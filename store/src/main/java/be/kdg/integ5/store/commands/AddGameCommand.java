@@ -8,5 +8,6 @@ public record AddGameCommand(
         double price,
         LocalDate releaseDate,
         double rating,
-        int ageLimit
+        int ageLimit,
+        String url
 ) {}

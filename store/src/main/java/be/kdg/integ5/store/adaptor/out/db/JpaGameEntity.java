@@ -44,5 +44,8 @@ public class JpaGameEntity {
     @Column(name = "age_limit")
     private int ageLimit;
 
+    @Column(name = "url")
+    private String url;
+
 
 }

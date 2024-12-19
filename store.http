@@ -27,9 +27,11 @@ Authorization: Bearer {{access_token}}
   "price": 19.99,
   "releaseDate": "2024-01-01",
   "rating": 4.5,
-  "ageLimit": 8
+  "ageLimit": 8,
+  "url" : "https://www.chess.com"
 }
 
+### add url here
 
 ##################################################################################
 #                          Sell a Game                                           #
@@ -56,15 +58,25 @@ Authorization: Bearer {{access_token}}
 #                     Retrieve a Single Game by Name                             #
 ##################################################################################
 
-GET http://localhost:8090/api/store/single-games/BattleShip
+GET http://localhost:8090/api/store/single-games/name/BattleShip
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+##################################################################################
+#                     Retrieve a Single Game by ID                             #
+##################################################################################
+
+GET http://localhost:8090/api/store/single-games/id/1a2b3c4d-5678-90ab-cdef-1234567890ab
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
 
 ##################################################################################
 #                     Delete a Single Game by ID                                 #
 ##################################################################################
 
-DELETE http://localhost:8090/api/store/single-game/2b3c4d5e-6789-01ab-cdef-2345678901bc
+DELETE http://localhost:8090/api/store/single-game/1a2b3c4d-5678-90ab-cdef-1234567890ab
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

@@ -31,7 +31,8 @@ public class DefaultStoreAddGameUseCase implements StoreAddGameUseCase {
                 command.price(),
                 command.releaseDate(),
                 command.rating(),
-                command.ageLimit()
+                command.ageLimit(),
+                command.url()
         );
 
         gameCreatePort.createGame(game);

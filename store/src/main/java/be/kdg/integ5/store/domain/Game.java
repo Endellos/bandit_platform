@@ -19,4 +19,5 @@ public class Game {
     private LocalDate releaseDate;
     private double rating;
     private int ageLimit;
+    private String url;
 }

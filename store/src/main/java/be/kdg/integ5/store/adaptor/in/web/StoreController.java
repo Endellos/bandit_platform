@@ -80,9 +80,18 @@ public class StoreController {
 
 
 
-    @GetMapping("/single-games/{gameName}")
-    public ResponseEntity<GameDto> getSingleGameInfo(@PathVariable String gameName) {
+    @GetMapping("/single-games/name/{gameName}")
+    public ResponseEntity<GameDto> getSingleGameInfoByName(@PathVariable String gameName) {
         final Game game = storeSingleGameInforQuery.getGameInfo(gameName);
+        final GameDto gameDto = GameMapper.toDto(game);
+        log.info("Game info: {}", gameDto);
+        return ResponseEntity.ok(gameDto);
+    }
+
+
+    @GetMapping("/single-games/id/{gameId}")
+    public ResponseEntity<GameDto> getSingleGameInfoById(@PathVariable UUID gameId) {
+        final Game game = storeSingleGameInforQuery.getGameInfo(gameId);
         final GameDto gameDto = GameMapper.toDto(game);
         log.info("Game info: {}", gameDto);
         return ResponseEntity.ok(gameDto);
@@ -91,7 +100,8 @@ public class StoreController {
 
 
 
-    @DeleteMapping("/single-game/{gameId}")
+
+    @DeleteMapping("/single-game/name/{gameId}")
     public ResponseEntity<String> singleGameRemovedByAdmin(@PathVariable UUID gameId) {
         log.info("Game removed: {}", gameId);
         storeRemoveGameUseCase.removeGame(gameId);

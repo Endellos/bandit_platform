@@ -11,10 +11,10 @@
 #     ('123e4567-e89b-12d3-a456-426614174003', '2000-12-10', 15, 75, 60, 4.6, 'UK', 'alexsmith@example.com', 'Alex', 'NON_BINARY', 'Smith', 'alexsmith');
 #
 # -- Batched insert for jpa_game
-# INSERT INTO jpa_game (age_limit, price, rating, release_date, id, description, genre, name)
+# INSERT INTO jpa_game (age_limit, price, rating, release_date, id, description, genre, name, url)
 # VALUES
-#     (12, 29.99, 4.5, '2022-10-15', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'A thrilling game of strategy and wit', 'STRATEGY', 'BattleShip'),
-#     (8, 19.99, 4.8, '2021-05-20', '2b3c4d5e-6789-01ab-cdef-2345678901bc', 'Fun for the whole family, solve mysteries and clues.', 'PUZZLE', 'Clue');
+#     (12, 29.99, 4.5, '2022-10-15', '1a2b3c4d-5678-90ab-cdef-1234567890ab', 'A thrilling game of strategy and wit', 'STRATEGY', 'BattleShip', 'https://battleship.com'),
+#     (8, 19.99, 4.8, '2021-05-20', '2b3c4d5e-6789-01ab-cdef-2345678901bc', 'Fun for the whole family, solve mysteries and clues.', 'PUZZLE', 'Clue', 'https://clue.com');
 #
 # -- Batched insert for jpa_achievements
 # INSERT INTO jpa_achievements (id, game_id, game_name, name, description, criteria, reward_points)

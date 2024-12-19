@@ -41,6 +41,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
         jpaGameEntity.setReleaseDate(game.getReleaseDate());
         jpaGameEntity.setRating(game.getRating());
         jpaGameEntity.setAgeLimit(game.getAgeLimit());
+        jpaGameEntity.setUrl(game.getUrl());
         gameRepository.save(jpaGameEntity);
 
     }
@@ -50,7 +51,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
     public List<Game> loadGames() {
         List<JpaGameEntity> jpaGameEntities = gameRepository.findAll();
         return jpaGameEntities.stream().map(jpaGameEntity -> new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
-                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit())).toList();
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit(), jpaGameEntity.getUrl())).toList();
     }
 
 
@@ -58,7 +59,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
     public Game loadGameByName(String gameName) {
         JpaGameEntity jpaGameEntity = gameRepository.findByName(gameName);
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
-                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit(), jpaGameEntity.getUrl());
     }
 
 
@@ -66,7 +67,7 @@ public class StoreDBAdaptor implements GameCreatePort, GameLoadPort, GameRemoveP
     public Game loadGameById(UUID gameId) {
         JpaGameEntity jpaGameEntity = gameRepository.findById(gameId).orElseThrow();
         return new Game(jpaGameEntity.getId(), jpaGameEntity.getName(), jpaGameEntity.getDescription(), jpaGameEntity.getGenre(),
-                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit());
+                jpaGameEntity.getPrice(), jpaGameEntity.getReleaseDate(), jpaGameEntity.getRating(), jpaGameEntity.getAgeLimit(), jpaGameEntity.getUrl());
     }
 
 

@@ -13,4 +13,5 @@ public class GameDto {
     private LocalDate releaseDate;
     private double rating;
     private int ageLimit;
+    private String url;
 }

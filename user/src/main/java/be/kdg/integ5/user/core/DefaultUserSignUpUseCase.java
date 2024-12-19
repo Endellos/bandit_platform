@@ -14,6 +14,7 @@ public class DefaultUserSignUpUseCase implements UserSignUpUseCase {
 
     private final UserCreatePort userCreatePort;
 
+
     public DefaultUserSignUpUseCase(UserCreatePort userCreatePort) {
         this.userCreatePort = userCreatePort;
     }
