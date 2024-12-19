@@ -121,15 +121,23 @@ public class RabbitMQTopology {
     }
 
 
-    @Bean
+//    @Bean
+//    Binding bindLobbyExchangeToMatchMakingQueue() {
+//        Binding binding = BindingBuilder.bind(lobbyQueue())
+//                .to(lobbyExchange())
+//                .with("game.matchmaking");
+//        amqpAdmin.declareBinding(binding);
+//        return binding;
+//    }
+
+        @Bean
     Binding bindLobbyExchangeToMatchMakingQueue() {
         Binding binding = BindingBuilder.bind(lobbyQueue())
                 .to(lobbyExchange())
-                .with("game.matchmaking");
+                .with("game.*.matchmaking");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
-
 
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
 

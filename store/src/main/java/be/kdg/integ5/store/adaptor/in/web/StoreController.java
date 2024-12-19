@@ -98,9 +98,6 @@ public class StoreController {
     }
 
 
-
-
-
     @DeleteMapping("/single-game/name/{gameId}")
     public ResponseEntity<String> singleGameRemovedByAdmin(@PathVariable UUID gameId) {
         log.info("Game removed: {}", gameId);
