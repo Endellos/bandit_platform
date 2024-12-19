@@ -1,12 +1,14 @@
 package be.kdg.integ5.store.adaptor.out.db.publisher;
 
+import be.kdg.integ5.common.events.GameWasAddedEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
+import be.kdg.integ5.store.ports.out.GameAddedPublishPort;
 import be.kdg.integ5.store.ports.out.GameWasBoughtPublishPort;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
-public class StorePublisher implements GameWasBoughtPublishPort {
+public class StorePublisher implements GameWasBoughtPublishPort, GameAddedPublishPort {
 
     private final RabbitTemplate template;
 
@@ -22,4 +24,10 @@ public class StorePublisher implements GameWasBoughtPublishPort {
     }
 
 
+    @Override
+    public void publishGameAddedEvent(GameWasAddedEvent event) {
+        final String exchangeName = "store_exchange";
+        final String eventRoutingKey = "store.added.game";
+        template.convertAndSend(exchangeName, eventRoutingKey, event);
+    }
 }

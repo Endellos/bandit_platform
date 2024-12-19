@@ -61,6 +61,8 @@ public class RabbitMQTopology {
 
     // ACHIEVEMENT EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
+
+
     @Bean
     TopicExchange achievementExchange() {
         TopicExchange exchange = new TopicExchange("achievement_exchange");
@@ -101,6 +103,34 @@ public class RabbitMQTopology {
         amqpAdmin.declareBinding(binding);
         return binding;
     }
+    // STORE EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+
+    @Bean
+    TopicExchange storeExchange() {
+        TopicExchange exchange = new TopicExchange("store_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue storeAddedGameQueue() {
+        Queue queue = new Queue("store_added_game_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+
+    @Bean
+    Binding bindStoreExchangeToStoreAddedGameQueue() {
+        Binding binding = BindingBuilder.bind(storeAddedGameQueue())
+                .to(storeExchange())
+                .with("store.added.game");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
 
     // LOBBY EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
@@ -121,14 +151,6 @@ public class RabbitMQTopology {
     }
 
 
-//    @Bean
-//    Binding bindLobbyExchangeToMatchMakingQueue() {
-//        Binding binding = BindingBuilder.bind(lobbyQueue())
-//                .to(lobbyExchange())
-//                .with("game.matchmaking");
-//        amqpAdmin.declareBinding(binding);
-//        return binding;
-//    }
 
         @Bean
     Binding bindLobbyExchangeToMatchMakingQueue() {
