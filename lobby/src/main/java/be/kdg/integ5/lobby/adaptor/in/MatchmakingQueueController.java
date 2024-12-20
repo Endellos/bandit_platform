@@ -52,6 +52,4 @@ public class MatchmakingQueueController {
         return ResponseEntity.ok().build();
     }
 
-
-
 }
