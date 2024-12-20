@@ -10,6 +10,7 @@ dependencies {
     implementation project(':user')
     implementation project(':achievement')
     implementation project(':lobby')
+    implementation project(':llm')
 
     implementation 'com.mysql:mysql-connector-j:8.2.0'
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
@@ -27,6 +28,8 @@ dependencies {
     testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
     implementation 'com.rabbitmq:amqp-client:5.18.0'
+
+    implementation "org.springframework.boot:spring-boot-starter-websocket"
 }
 
 
