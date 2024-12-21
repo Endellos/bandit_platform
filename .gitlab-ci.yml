@@ -28,13 +28,20 @@ build:
 
 push:
   stage: push
-  image: docker:20.10 # Official Docker image with Docker CLI pre-installed
+  image: docker:20.10 # Use Docker CLI image
+  services:
+    - docker:dind # Enable Docker-in-Docker service
+  variables:
+    DOCKER_HOST: tcp://docker:2375 # Point to the Docker-in-Docker daemon
+    DOCKER_TLS_CERTDIR: "" # Disable TLS for simplicity
   script:
     - echo "Pushing Docker image to Docker Hub..."
     - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
-    - docker push $DOCKER_IMAGE # Push the built Docker image
+    - docker tag application:latest hamedmahdavifar/spring-backend:latest # Tag the image
+    - docker push hamedmahdavifar/spring-backend:latest # Push the image
   rules:
     - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
+
 
 
 
