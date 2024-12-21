@@ -1,6 +1,7 @@
 stages:
   - build
   - push
+  - deploy
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -38,17 +39,15 @@ push:
     - build # Ensure the push stage depends on the build stage artifacts
 
 
-#
-#
-#deploy:
-#  stage: deploy
-#  before_script:
-#    - mkdir -p ~/.ssh # Create the .ssh directory if it does not exist
-#    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key to a file for SSH authentication
-#    - chmod 600 ~/.ssh/id_rsa # Set correct permissions for the private key
-#    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Add the VM's host key to known_hosts
-#  script:
-#    - echo "Deploying to Azure VM using deploy.sh..."
-#    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH into the VM and run deploy.sh
-#  rules:
-#    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+deploy:
+  stage: deploy
+  before_script:
+    - mkdir -p ~/.ssh # Ensure the .ssh directory exists
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key for SSH authentication
+    - chmod 600 ~/.ssh/id_rsa # Secure the SSH private key
+    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Prevent host authenticity prompt
+  script:
+    - echo "Deploying to Azure VM using deploy.sh..."
+    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH and execute deploy.sh
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED # Ensure deployment occurs on protected branches only
