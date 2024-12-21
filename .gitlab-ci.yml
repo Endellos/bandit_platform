@@ -1,57 +1,56 @@
 stages:
-  - build   # Build the Spring Boot application and Docker image
-  - push    # Push the Docker image to Docker Hub
-  - deploy  # Deploy the application on the Azure VM
+  - build
 
 variables:
-  DOCKER_REGISTRY: "docker.io" #ssh azureuser@104.40.146.31
-  DOCKER_IMAGE: "hamedmahdavifar/spring-backend:latest"
-  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY # SSH private key for accessing the Azure VM
-  VM_IP: "104.40.146.31"
-  VM_USER: "azureuser" # SSH username for the Azure VM
+  DOCKER_DRIVER: overlay2
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
+
+image: gradle:8.5.0-jdk17
+services:
+  - docker:dind
 
 build:
   stage: build
-  image: gradle:7.6-jdk17
   script:
-    - ./gradlew clean build -x test # Build the Spring Boot application and skip tests
+    - gradle clean bootBuildImage
+    - echo "Checking for the built JAR file..."
+    - ls -l application/build/libs/ # List files in the JAR directory
   artifacts:
     paths:
-      - application/build/libs/application.jar # Save the JAR as an artifact
+      - application/build/libs/application.jar # Corrected relative path
 
 
-
-
-push:
-  stage: push
-  image: docker:20.10
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-  script:
-    - echo "Verifying JAR file..."
-    - ls -l application/build/libs/ # Debug step to confirm the JAR exists
-    - echo "Building Docker image..."
-    - docker build -t hamedmahdavifar/spring-backend:latest . # Build and tag the Docker image
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
-    - docker push hamedmahdavifar/spring-backend:latest # Push the Docker image to Docker Hub
-  dependencies:
-    - build # Use the artifact from the build stage
-
-
-
-
-deploy:
-  stage: deploy
-  before_script:
-    - mkdir -p ~/.ssh # Create the .ssh directory if it does not exist
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key to a file for SSH authentication
-    - chmod 600 ~/.ssh/id_rsa # Set correct permissions for the private key
-    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Add the VM's host key to known_hosts
-  script:
-    - echo "Deploying to Azure VM using deploy.sh..."
-    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH into the VM and run deploy.sh
-  rules:
-    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+#push:
+#  stage: push
+#  image: docker:20.10
+#  services:
+#    - docker:dind
+#  variables:
+#    DOCKER_HOST: tcp://docker:2375
+#    DOCKER_TLS_CERTDIR: ""
+#  script:
+#    - echo "Verifying JAR file..."
+#    - ls -l application/build/libs/ # Debug step to confirm the JAR exists
+#    - echo "Building Docker image..."
+#    - docker build -t hamedmahdavifar/spring-backend:latest . # Build and tag the Docker image
+#    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
+#    - docker push hamedmahdavifar/spring-backend:latest # Push the Docker image to Docker Hub
+#  dependencies:
+#    - build # Use the artifact from the build stage
+#
+#
+#
+#
+#deploy:
+#  stage: deploy
+#  before_script:
+#    - mkdir -p ~/.ssh # Create the .ssh directory if it does not exist
+#    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key to a file for SSH authentication
+#    - chmod 600 ~/.ssh/id_rsa # Set correct permissions for the private key
+#    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Add the VM's host key to known_hosts
+#  script:
+#    - echo "Deploying to Azure VM using deploy.sh..."
+#    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH into the VM and run deploy.sh
+#  rules:
+#    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
