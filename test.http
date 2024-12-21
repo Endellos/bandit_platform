@@ -1,0 +1,37 @@
+POST https://104.40.146.31:8443/realms/master/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=backend&password=password&grant_type=password&scope=openid
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+##################################################################################
+#                         Sign Up a New User Using Basic Info                    #
+##################################################################################
+POST https://104.40.146.31:443/api/user/signup
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "username": "j2ohndoe",
+  "email": "johndoe@example.com",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+#####
+
+##################################################################################
+#                Fetch User Information Based on User ID                         #
+##################################################################################
+
+GET https://104.40.146.31:443/api/user/123e4567-e89b-12d3-a456-426614174001
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+##################################################################################
+#                Add a Friend for the User                                       #
+##################################################################################

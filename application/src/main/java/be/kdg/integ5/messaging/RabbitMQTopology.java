@@ -161,6 +161,53 @@ public class RabbitMQTopology {
         return binding;
     }
 
+
+
+    // LLM EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+    @Bean
+    TopicExchange llmExchange() {
+        TopicExchange exchange = new TopicExchange("llm_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue llmQueue() {
+        Queue queue = new Queue("request_made_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Queue llmResponseQueue() {
+        Queue queue = new Queue("llm_answered_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+
+    @Bean
+    Binding bindLlmExchangeToResponseReceivedQueue() {
+        Binding binding = BindingBuilder.bind(llmResponseQueue())
+                .to(llmExchange())
+                .with("response.received");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
+    @Bean
+    Binding bindLlmExchangeToRequestMadeQueue() {
+        Binding binding = BindingBuilder.bind(llmQueue())
+                .to(llmExchange())
+                .with("request.made");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
+
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
 
     @Bean
