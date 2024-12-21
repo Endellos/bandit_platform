@@ -26,16 +26,16 @@ build:
 
 
 
-
-
 push:
   stage: push
+  image: docker:20.10 # Official Docker image with Docker CLI pre-installed
   script:
     - echo "Pushing Docker image to Docker Hub..."
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Hardcoded username
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
     - docker push $DOCKER_IMAGE # Push the built Docker image
   rules:
-    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+    - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
+
 
 
 
