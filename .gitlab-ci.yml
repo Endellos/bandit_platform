@@ -6,20 +6,6 @@ variables:
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
 
-#image: gradle:8.5.0-jdk17
-#services:
-#  - docker:dind
-#
-#build:
-#  stage: build
-#  script:
-#    - gradle clean bootBuildImage
-#    - echo "Checking for the built JAR file..."
-#    - ls -l application/build/libs/ # List files in the JAR directory
-#  artifacts:
-#    paths:
-#      - application/build/libs/application.jar # Corrected relative path
-
 build-and-push:
   stage: build-and-push
   image: docker:20.10
