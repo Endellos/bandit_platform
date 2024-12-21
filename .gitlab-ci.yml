@@ -21,7 +21,7 @@ build:
     - ./gradlew clean build -x test # Run Gradle build
   artifacts:
     paths:
-      - build/libs/*.jar
+      - /application/build/libs/application.jar # Archive the built JAR file
 
 
 
