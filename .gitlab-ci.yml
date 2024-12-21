@@ -1,19 +1,47 @@
 stages:
-  - build
+  - build   # Build the Spring Boot application and Docker image
+  - push    # Push the Docker image to Docker Hub
+  - deploy  # Deploy the application on the Azure VM
 
 variables:
-  DOCKER_DRIVER: overlay2
-  DOCKER_HOST: "tcp://docker:2375"
-  DOCKER_TLS_CERTDIR: ""
-
-image: gradle:8.5.0-jdk17
-services:
-  - docker:dind
+  DOCKER_REGISTRY: "docker.io" #ssh azureuser@104.40.146.31
+  DOCKER_IMAGE: "hamedmahdavifar/spring-backend:latest"
+  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY # SSH private key for accessing the Azure VM
+  VM_IP: "104.40.146.31"
+  VM_USER: "azureuser" # SSH username for the Azure VM
 
 build:
   stage: build
   script:
-    - gradle clean bootBuildImage
-  artifacts:
-    paths:
-      - build/libs/*.jar
+    # Package the Spring Boot application using Gradle
+    - echo "Building Spring Boot application with Gradle..."
+    - ./gradlew clean build -x test # Clean and build the project, skipping tests
+    - echo "Building Docker image..."
+    - docker build -t $DOCKER_IMAGE . # Build Docker image using the Dockerfile in the project root
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+
+
+push:
+  stage: push
+  script:
+    - echo "Pushing Docker image to Docker Hub..."
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Hardcoded username
+    - docker push $DOCKER_IMAGE # Push the built Docker image
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+
+
+
+deploy:
+  stage: deploy
+  before_script:
+    - mkdir -p ~/.ssh # Create the .ssh directory if it does not exist
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key to a file for SSH authentication
+    - chmod 600 ~/.ssh/id_rsa # Set correct permissions for the private key
+    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Add the VM's host key to known_hosts
+  script:
+    - echo "Deploying to Azure VM using deploy.sh..."
+    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH into the VM and run deploy.sh
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
