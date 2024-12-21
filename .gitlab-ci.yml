@@ -12,16 +12,20 @@ variables:
 
 build:
   stage: build
-  image: openjdk:17-slim # Slim image with apt-get included
-  before_script:
-    - apt-get update && apt-get install -y findutils # Install xargs
-    - echo "Building Spring Boot application with Gradle..."
+  image: docker:20.10
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - chmod +x gradlew # Make Gradle wrapper executable
-    - ./gradlew clean build -x test # Run Gradle build
+    - echo "Building Docker image..."
+    - docker build -t application:latest . # Build the Docker image
+    - docker tag application:latest hamedmahdavifar/spring-backend:latest # Tag the image for Docker Hub
   artifacts:
     paths:
-      - application/build/libs/application.jar # Archive the built JAR file
+      - application/build/libs/*.jar # Include the JAR as an artifact for later stages
+
 
 
 
@@ -41,8 +45,6 @@ push:
     - docker push hamedmahdavifar/spring-backend:latest # Push the image
   rules:
     - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
-
-
 
 
 
