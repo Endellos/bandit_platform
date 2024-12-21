@@ -1,25 +1,40 @@
 stages:
-  - build-and-push
+  - build
+  - push
 
 variables:
   DOCKER_DRIVER: overlay2
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
 
-build-and-push:
-  stage: build-and-push
+# Build Stage
+build:
+  stage: build
+  image: gradle:8.5.0-jdk17
+  script:
+    - ./gradlew clean build -x test # Build the application and skip tests
+    - ls -l application/build/libs/ # Verify the application JAR file exists
+  artifacts:
+    paths:
+      - application/build/libs/application.jar # Save the JAR file for the next stage
+
+# Push Stage
+push:
+  stage: push
   image: docker:20.10
   services:
     - docker:dind
-  before_script:
-    - apk add --no-cache openjdk17 gradle # Install Java and Gradle in the Docker image
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   script:
-    - gradle clean bootBuildImage # Build the Docker image
+    - ls -l application/build/libs/ # Verify the JAR file exists in the artifact
+    - cp application/build/libs/application.jar . # Copy the JAR to the current directory for Docker context
+    - docker build -t hamedmahdavifar/spring-backend:latest . # Build the Docker image
     - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
-    - docker push hamedmahdavifar/spring-backend:latest # Push the Docker image
+    - docker push hamedmahdavifar/spring-backend:latest # Push the image to Docker Hub
+  dependencies:
+    - build # Ensure the push stage depends on the build stage artifacts
 
 
 
