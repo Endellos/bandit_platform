@@ -11,7 +11,8 @@ public class DefaultAskLLMUseCase implements AskLLMUseCase {
     private final RequestCreatePort requestCreatePort;
     private final RequestPublishPort requestPublishPort;
 
-    public DefaultAskLLMUseCase(RequestCreatePort requestCreatePort, RequestPublishPort requestPublishPort) {
+    public DefaultAskLLMUseCase(RequestCreatePort requestCreatePort,
+                                RequestPublishPort requestPublishPort) {
         this.requestCreatePort = requestCreatePort;
         this.requestPublishPort = requestPublishPort;
     }

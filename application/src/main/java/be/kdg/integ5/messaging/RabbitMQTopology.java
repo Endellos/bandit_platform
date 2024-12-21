@@ -178,10 +178,10 @@ public class RabbitMQTopology {
         amqpAdmin.declareQueue(queue);
         return queue;
     }
-    // response received queue
+
     @Bean
     Queue llmResponseQueue() {
-        Queue queue = new Queue("response_received_q", false);
+        Queue queue = new Queue("llm_answered_q", false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }

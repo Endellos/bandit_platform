@@ -23,7 +23,7 @@ public class JpaResponse {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
 
-    @Column(name = "response", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "response", columnDefinition = "TEXT")
     private String response;
 
     @Column(name = "response_time")

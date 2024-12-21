@@ -8,7 +8,6 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=p
 %}
 
 
-
 ### Request to Ask LLM About a Game
 POST http://localhost:8090/api/llm/ask
 Content-Type: application/json
@@ -17,3 +16,21 @@ Authorization: Bearer {{access_token}}
 {
   "question": "Tell me about the game Chess"
 }
+
+
+###
+POST http://localhost:8090/api/llm/answer
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "answer": "Chess is a timeless strategy game played on an 8x8 board, involving two players who command armies of 16 pieces each: a king, queen, rooks, knights, bishops, and pawns. The objective is to checkmate the opponent's king, trapping it so it cannot escape capture. The game is rich in strategy and tactics, requiring players to plan moves several steps ahead while adapting to their opponent's actions. Opening strategies like the Sicilian Defense or Ruy-Lopez lay the groundwork for strong positioning and development, while mid-game tactics such as forks, pins, and discovered attacks create opportunities to gain material advantage. The endgame demands precise calculations, often focusing on pawn promotion and king activity. Chess teaches patience, critical thinking, and foresight, as each move contributes to a broader strategy while responding dynamically to evolving challenges. The game also includes psychological elements, as understanding your opponent's tendencies can shape decisions. Its depth and complexity have made chess a global phenomenon, embraced both as a competitive sport and a tool for intellectual development. Whether you're a beginner learning the basics or a grandmaster analyzing intricate positions, chess offers endless possibilities for growth and discovery."
+}
+
+
+###
+# Test WebSocket Push
+GET http://localhost:8090/api/llm/test/websocket?message=Hello%20from%20test.http
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+###

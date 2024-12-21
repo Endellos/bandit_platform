@@ -1,7 +1,12 @@
 server:
-  port: ${PORT:8090}
+  port: 443  # Default port is 8443 for HTTPS, overridden by PORT env variable if defined
   servlet:
     context-path: /api
+  ssl:
+    enabled: true
+    key-store: classpath:keystore.p12  # Reference the keystore file in the resources folder
+    key-store-password: password  # Replace with your actual keystore password
+    key-store-type: PKCS12  # Specify the keystore type as PKCS12
 
 spring:
   main:
@@ -18,7 +23,7 @@ spring:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
     defer-datasource-initialization: true
   datasource:
-    url: jdbc:mysql://104.40.146.31:3306/app_db
+    url: jdbc:mysql://app-deployment-mysql_app_db-1:3306/app_db
     username: user
     password: password
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -29,19 +34,12 @@ spring:
     password: mypassword
   config:
     additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
-
   security:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: https://104.40.146.31:8443/realms/BG/protocol/openid-connect/certs
-          issuer-uri: https://104.40.146.31:8443/realms/BG
-
-logging:
-  level:
-    root: WARN
-    org.springframework: INFO
-    org.hibernate.SQL: DEBUG # Optional, for debugging SQL queries during development
+          jwk-set-uri: https://idp_keycloak:8443/realms/master/protocol/openid-connect/certs
+          issuer-uri: https://idp_keycloak:8443/realms/master
 
 management:
   endpoints:
@@ -52,4 +50,3 @@ management:
     export:
       prometheus:
         enabled: true
-

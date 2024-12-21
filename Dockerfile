@@ -8,7 +8,7 @@ WORKDIR /app
 COPY /application/build/libs/application.jar /app.jar
 
 # Expose the port your Spring Boot app runs on
-EXPOSE 8090
+EXPOSE 443
 
 # Force the 'prod' profile by setting an environment variable
 ENV SPRING_PROFILES_ACTIVE=prod
