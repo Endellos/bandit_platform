@@ -20,26 +20,22 @@ build:
     paths:
       - application/build/libs/application.jar # Corrected relative path
 
+push:
+  stage: push
+  image: docker:20.10
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
+    - docker push hamedmahdavifar/spring-backend:latest # Push the pre-built image to Docker Hub
+  dependencies:
+    - build # Ensure this stage depends on the build stage
+  rules:
+    - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
 
-#push:
-#  stage: push
-#  image: docker:20.10
-#  services:
-#    - docker:dind
-#  variables:
-#    DOCKER_HOST: tcp://docker:2375
-#    DOCKER_TLS_CERTDIR: ""
-#  script:
-#    - echo "Verifying JAR file..."
-#    - ls -l application/build/libs/ # Debug step to confirm the JAR exists
-#    - echo "Building Docker image..."
-#    - docker build -t hamedmahdavifar/spring-backend:latest . # Build and tag the Docker image
-#    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
-#    - docker push hamedmahdavifar/spring-backend:latest # Push the Docker image to Docker Hub
-#  dependencies:
-#    - build # Use the artifact from the build stage
-#
-#
 #
 #
 #deploy:
