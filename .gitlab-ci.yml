@@ -1,41 +1,38 @@
 stages:
   - build
-  - push
 
 variables:
   DOCKER_DRIVER: overlay2
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
 
-image: gradle:8.5.0-jdk17
-services:
-  - docker:dind
+#image: gradle:8.5.0-jdk17
+#services:
+#  - docker:dind
+#
+#build:
+#  stage: build
+#  script:
+#    - gradle clean bootBuildImage
+#    - echo "Checking for the built JAR file..."
+#    - ls -l application/build/libs/ # List files in the JAR directory
+#  artifacts:
+#    paths:
+#      - application/build/libs/application.jar # Corrected relative path
 
 build:
   stage: build
-  script:
-    - gradle clean bootBuildImage
-    - echo "Checking for the built JAR file..."
-    - ls -l application/build/libs/ # List files in the JAR directory
-  artifacts:
-    paths:
-      - application/build/libs/application.jar # Corrected relative path
-
-push:
-  stage: push
-  image: docker:20.10
+  image: gradle:8.5.0-jdk17
   services:
     - docker:dind
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   script:
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
-    - docker push hamedmahdavifar/spring-backend:latest # Push the pre-built image to Docker Hub
-  dependencies:
-    - build # Ensure this stage depends on the build stage
-  rules:
-    - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
+    - gradle clean bootBuildImage
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
+    - docker push hamedmahdavifar/spring-backend:latest
+
 
 #
 #
