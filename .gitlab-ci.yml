@@ -12,6 +12,18 @@ variables:
 
 build:
   stage: build
+  image: gradle:7.6-jdk17
+  script:
+    - ./gradlew clean build -x test # Build the Spring Boot application and skip tests
+  artifacts:
+    paths:
+      - application/build/libs/application.jar # Save the JAR as an artifact
+
+
+
+
+push:
+  stage: push
   image: docker:20.10
   services:
     - docker:dind
@@ -19,32 +31,15 @@ build:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   script:
+    - echo "Verifying JAR file..."
+    - ls -l application/build/libs/ # Debug step to confirm the JAR exists
     - echo "Building Docker image..."
-    - docker build -t application:latest . # Build the Docker image
-    - docker tag application:latest hamedmahdavifar/spring-backend:latest # Tag the image for Docker Hub
-  artifacts:
-    paths:
-      - application/build/libs/*.jar # Include the JAR as an artifact for later stages
+    - docker build -t hamedmahdavifar/spring-backend:latest . # Build and tag the Docker image
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
+    - docker push hamedmahdavifar/spring-backend:latest # Push the Docker image to Docker Hub
+  dependencies:
+    - build # Use the artifact from the build stage
 
-
-
-
-
-push:
-  stage: push
-  image: docker:20.10 # Use Docker CLI image
-  services:
-    - docker:dind # Enable Docker-in-Docker service
-  variables:
-    DOCKER_HOST: tcp://docker:2375 # Point to the Docker-in-Docker daemon
-    DOCKER_TLS_CERTDIR: "" # Disable TLS for simplicity
-  script:
-    - echo "Pushing Docker image to Docker Hub..."
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
-    - docker tag application:latest hamedmahdavifar/spring-backend:latest # Tag the image
-    - docker push hamedmahdavifar/spring-backend:latest # Push the image
-  rules:
-    - if: $CI_COMMIT_REF_PROTECTED # Run only on protected branches
 
 
 
