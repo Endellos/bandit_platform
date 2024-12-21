@@ -12,6 +12,7 @@ build:
   stage: build
   image: gradle:8.5.0-jdk17
   script:
+    - chmod +x gradlew # Fix permissions for the Gradle wrapper
     - ./gradlew clean build -x test # Build the application and skip tests
     - ls -l application/build/libs/ # Verify the application JAR file exists
   artifacts:
@@ -35,7 +36,6 @@ push:
     - docker push hamedmahdavifar/spring-backend:latest # Push the image to Docker Hub
   dependencies:
     - build # Ensure the push stage depends on the build stage artifacts
-
 
 
 #
