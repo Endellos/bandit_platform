@@ -41,7 +41,10 @@ logging:
   level:
     root: WARN
     org.springframework: INFO
-    org.hibernate.SQL: DEBUG # Optional, for debugging SQL queries during development
+    org.hibernate.SQL: DEBUG
+
+
+    # Optional, for debugging SQL queries during development
 
 management:
   endpoints:
@@ -52,4 +55,7 @@ management:
     export:
       prometheus:
         enabled: true
+
+frontend:
+  url: https://www.banditgames.be/
 
