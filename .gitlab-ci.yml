@@ -8,17 +8,16 @@ variables:
   DOCKER_HOST: "tcp://docker:2375"
   DOCKER_TLS_CERTDIR: ""
 
-# Build Stage
 build:
   stage: build
   image: gradle:8.5.0-jdk17
   script:
-    - chmod +x gradlew # Fix permissions for the Gradle wrapper
-    - ./gradlew clean build -x test # Build the application and skip tests
-    - ls -l application/build/libs/ # Verify the application JAR file exists
+    - chmod +x gradlew
+    - ./gradlew clean build -x test
+    - ls -l application/build/libs/
   artifacts:
     paths:
-      - application/build/libs/application.jar # Save the JAR file for the next stage
+      - application/build/libs/application.jar
 
 # Push Stage
 push:
@@ -30,24 +29,24 @@ push:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   script:
-    - ls -l application/build/libs/ # Verify the JAR file exists in the artifact
-    - cp application/build/libs/application.jar . # Copy the JAR to the current directory for Docker context
-    - docker build -t hamedmahdavifar/spring-backend:latest . # Build the Docker image
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin # Log in to Docker Hub
-    - docker push hamedmahdavifar/spring-backend:latest # Push the image to Docker Hub
+    - ls -l application/build/libs/
+    - cp application/build/libs/application.jar .
+    - docker build -t hamedmahdavifar/spring-backend:latest .
+    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
+    - docker push hamedmahdavifar/spring-backend:latest
   dependencies:
-    - build # Ensure the push stage depends on the build stage artifacts
+    - build
 
 
 deploy:
   stage: deploy
   before_script:
-    - mkdir -p ~/.ssh # Ensure the .ssh directory exists
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa # Write the SSH private key for SSH authentication
-    - chmod 600 ~/.ssh/id_rsa # Secure the SSH private key
-    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts # Prevent host authenticity prompt
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts
   script:
     - echo "Deploying to Azure VM using deploy.sh..."
-    - ssh $VM_USER@$VM_IP "cd /path/to/deployment && ./deploy.sh" # SSH and execute deploy.sh
+    - ssh $VM_USER@$VM_IP "cd /home/azureuser/app-deployment && ./deploy.sh"
   rules:
-    - if: $CI_COMMIT_REF_PROTECTED # Ensure deployment occurs on protected branches only
+    - if: $CI_COMMIT_REF_PROTECTED
