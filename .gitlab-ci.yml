@@ -13,13 +13,14 @@ variables:
 build:
   stage: build
   script:
-    # Package the Spring Boot application using Gradle
     - echo "Building Spring Boot application with Gradle..."
+    - chmod +x gradlew # Add this line to make gradlew executable
     - ./gradlew clean build -x test # Clean and build the project, skipping tests
     - echo "Building Docker image..."
     - docker build -t $DOCKER_IMAGE . # Build Docker image using the Dockerfile in the project root
   rules:
     - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+
 
 
 push:
