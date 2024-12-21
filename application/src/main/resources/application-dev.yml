@@ -12,7 +12,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
       show-sql: true
       properties:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
@@ -36,3 +36,13 @@ spring:
         jwt:
           jwk-set-uri: http://localhost:8180/realms/BG/protocol/openid-connect/certs
           issuer-uri: http://localhost:8180/realms/BG
+
+
+frontend:
+  url: https://localhost:5173/
+
+#logging:
+#  level:
+#    org.springframework.security: DEBUG
+#    org.springframework.web.socket: DEBUG
+
