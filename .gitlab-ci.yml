@@ -12,13 +12,16 @@ variables:
 
 build:
   stage: build
-  image: openjdk:17 # Use OpenJDK 17 with Java pre-installed
+  image: openjdk:17 # Use OpenJDK 17 as the base image
   script:
+    - echo "Installing required tools..."
+    - apt-get update && apt-get install -y findutils # Install xargs (part of findutils)
     - echo "Building Spring Boot application with Gradle..."
     - chmod +x gradlew # Make Gradle wrapper executable
     - ./gradlew clean build -x test # Run Gradle build, skipping tests
   rules:
     - if: $CI_COMMIT_REF_PROTECTED # Run on protected branches only
+
 
 
 
