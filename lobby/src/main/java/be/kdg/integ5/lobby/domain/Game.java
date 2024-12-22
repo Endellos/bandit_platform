@@ -11,6 +11,13 @@ public class Game {
 
     private String url;
 
+    public Game(UUID id, String gameName, String routingKey, String url) {
+        this.id = id;
+        this.gameName = gameName;
+        this.routingKey = routingKey;
+        this.url = url;
+    }
+
     public UUID getId() {
         return id;
     }

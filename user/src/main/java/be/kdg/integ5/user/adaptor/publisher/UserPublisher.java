@@ -14,7 +14,7 @@ public class UserPublisher  implements UserRegisteredPublishPort {
 
     @Override
     public void publishUserRegistered(UserRegisteredEvent event) {
-        final String exchangeName = "user_exchange";
+        final String exchangeName = "user_signup_exchange";
         final String eventRoutingKey = "user.signup";
         template.convertAndSend(exchangeName, eventRoutingKey, event);
     }

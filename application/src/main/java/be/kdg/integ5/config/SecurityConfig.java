@@ -19,7 +19,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/ws/**").permitAll() // Secure WebSocket endpoint
-                        .requestMatchers("/").permitAll() // Allow unauthenticated access to root
+                        .requestMatchers("/", "/user/signup").permitAll() // Allow unauthenticated access to root
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(mgmt -> mgmt.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

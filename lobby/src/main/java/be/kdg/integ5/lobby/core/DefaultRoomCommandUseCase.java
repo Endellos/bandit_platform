@@ -16,7 +16,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.UUID;
 
 @Component
 @Slf4j
@@ -45,8 +44,8 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
     public void createRoom(MakeRoomCommand makeRoomCommand) {
 //        get users and game
         Game game = gamePort.getGame(makeRoomCommand.gameId()).orElseThrow();
-        Player inviter = playerDataPort.getPlayer(makeRoomCommand.inviterId()).orElseThrow();
-        Player invitee = playerDataPort.getPlayer(makeRoomCommand.inviteeId()).orElseThrow();
+        Player inviter = playerDataPort.getPlayerWithOutGames(makeRoomCommand.inviterId()).orElseThrow();
+        Player invitee = playerDataPort.getPlayerWithOutGames(makeRoomCommand.inviteeId()).orElseThrow();
 
 
 //        check if both users own the game
@@ -107,7 +106,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
         }
 
         // Retrieve the invitee by ID
-        Player invitee = playerDataPort.getPlayer(answerInviteCommand.playerId()).orElseThrow();
+        Player invitee = playerDataPort.getPlayerWithOutGames(answerInviteCommand.playerId()).orElseThrow();
 
         // Check if the room is expired
         if (room.isExpired()) {

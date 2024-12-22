@@ -1,4 +1,4 @@
-package be.kdg.integ5.lobby.adaptor.in;
+package be.kdg.integ5.lobby.adaptor.in.web;
 
 import be.kdg.integ5.lobby.commands.JoinMatchmakingQueueCommand;
 import be.kdg.integ5.lobby.exceptions.PlayerDoesNotOwnGameException;

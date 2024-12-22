@@ -12,4 +12,7 @@ public interface GamePort {
     String getGameRoutingKey(UUID gameId);
 
     Optional<Game> getGame(UUID gameId);
+
+    void addGame(Game game);
+
 }
