@@ -18,7 +18,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: none
       show-sql: false
       properties:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
@@ -44,8 +44,8 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://140.40.146.31:8443/realms/master/protocol/openid-connect/certs
-        issuer-uri: https://140.40.146.31:8443/realms/master
+        jwk-set-uri: https://104.40.146.31:8443/realms/master/protocol/openid-connect/certs
+        issuer-uri: https://104.40.146.31:8443/realms/master
 
 
 logging:
