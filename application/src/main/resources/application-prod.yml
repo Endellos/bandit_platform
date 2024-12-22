@@ -4,7 +4,7 @@ server:
     context-path: /api
   ssl:
     enabled: true
-    key-store: classpath:keystore.p12
+    key-store: /certs/keystore.p12
     key-store-password: hamed1234
     key-store-type: PKCS12
 
@@ -44,8 +44,9 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://idp_keycloak:8443/realms/master/protocol/openid-connect/certs
-        issuer-uri: https://idp_keycloak:8443/realms/master
+        jwk-set-uri: https://banditgames.be:8443/realms/master/protocol/openid-connect/certs
+        issuer-uri: https://banditgames.be:8443/realms/master
+
 
 logging:
   level:
