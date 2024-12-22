@@ -13,10 +13,7 @@ EXPOSE 443
 # Force the 'prod' profile by setting an environment variable
 ENV SPRING_PROFILES_ACTIVE=prod
 
-# Run the application with the SSL configuration
-ENTRYPOINT ["java",
-            "-Dspring.profiles.active=prod",
-            "-Dserver.ssl.key-store=classpath:keystore.p12",
-            "-Dserver.ssl.key-store-password=hamed1234",
-            "-Dserver.ssl.key-store-type=PKCS12",
-            "-jar", "/app.jar"]
+# Run the application
+#ENTRYPOINT ["java", "-jar", "/app.jar"]
+ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "-jar", "/app.jar"]
+
