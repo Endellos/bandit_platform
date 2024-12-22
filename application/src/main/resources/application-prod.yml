@@ -44,8 +44,8 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://banditgames.be:8443/realms/master/protocol/openid-connect/certs
-        issuer-uri: https://banditgames.be:8443/realms/master
+        jwk-set-uri: https://140.40.146.31:8443/realms/master/protocol/openid-connect/certs
+        issuer-uri: https://140.40.146.31:8443/realms/master
 
 
 logging:
