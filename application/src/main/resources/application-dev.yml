@@ -38,11 +38,11 @@ spring:
           issuer-uri: http://localhost:8180/realms/BG
 
 
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.socket: DEBUG
+
+# application-prod.yml
 frontend:
-  url: https://localhost:5173/
-
-#logging:
-#  level:
-#    org.springframework.security: DEBUG
-#    org.springframework.web.socket: DEBUG
-
+  url: https://mango-sky-053dae803.4.azurestaticapps.net/

@@ -41,7 +41,7 @@ logging:
   level:
     root: WARN
     org.springframework: INFO
-    org.hibernate.SQL: DEBUG # Optional, for debugging SQL queries during development
+    org.hibernate.SQL: DEBUG
 
 management:
   endpoints:
@@ -53,3 +53,6 @@ management:
       prometheus:
         enabled: true
 
+# application-prod.yml
+frontend:
+  url: https://mango-sky-053dae803.4.azurestaticapps.net/
