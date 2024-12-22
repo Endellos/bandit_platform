@@ -16,43 +16,86 @@ public class RabbitMQTopology {
     private AmqpAdmin amqpAdmin;
 
     // USER EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
-
     @Bean
-    TopicExchange userExchange() {
-        TopicExchange exchange = new TopicExchange("user_exchange");
+    FanoutExchange userSignupExchange() {
+        // Create a Fanout Exchange for broadcasting "user.signup" messages
+        FanoutExchange exchange = new FanoutExchange("user_signup_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
 
     @Bean
-    Queue userBoughtNewGameQueue() {
-        Queue queue = new Queue("user_bought_game_q", false);
+    Queue userSignUpQueueToAnalytics() {
+
+        Queue queue = new Queue("user_signup_analytics_q", false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }
 
     @Bean
-    Binding bindUserExchangeToUserBoughtNewGameQueue() {
-        Binding binding = BindingBuilder.bind(userBoughtNewGameQueue())
-                .to(userExchange())
-                .with("user.bought.game");
+    Queue userSignUpQueueToLobby() {
+
+        Queue queue = new Queue("user_signup_lobby_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindUserSignupExchangeToQueueToAnalytics() {
+
+        Binding binding = BindingBuilder.bind(userSignUpQueueToAnalytics())
+                .to(userSignupExchange());
         amqpAdmin.declareBinding(binding);
         return binding;
     }
 
+    @Bean
+    Binding bindUserSignupExchangeToQueueToLobby() {
+        // Bind the second queue to the Fanout Exchange
+        Binding binding = BindingBuilder.bind(userSignUpQueueToLobby())
+                .to(userSignupExchange());
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
 
     @Bean
-    Queue userSignUpQueue() {
-        Queue queue = new Queue("user_signup_q", false);
+    FanoutExchange userBuyingExchange() {
+        // Create a Fanout Exchange for broadcasting "user.bought.game" messages
+        FanoutExchange exchange = new FanoutExchange("user_buying_exchange");
+        amqpAdmin.declareExchange(exchange);
+        return exchange;
+    }
+
+    @Bean
+    Queue userBoughtNewGameQueueToUser() {
+        // Queue 1 for consumer 1 (buying event)
+        Queue queue = new Queue("user_bought_game_user_q", false);
         amqpAdmin.declareQueue(queue);
         return queue;
     }
 
     @Bean
-    Binding bindUserExchangeToUserSignUpQueue() {
-        Binding binding = BindingBuilder.bind(userSignUpQueue())
-                .to(userExchange())
-                .with("user.signup");
+    Queue userBoughtNewGameQueueToLobby() {
+        // Queue 2 for consumer 2 (buying event)
+        Queue queue = new Queue("user_bought_game_lobby_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindUserBuyingExchangeToQueueToUser() {
+        // Bind the first queue to the Fanout Exchange
+        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToUser())
+                .to(userBuyingExchange());
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+    @Bean
+    Binding bindUserBuyingExchangeToQueueToLobby() {
+        // Bind the second queue to the Fanout Exchange
+        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToLobby())
+                .to(userBuyingExchange());
         amqpAdmin.declareBinding(binding);
         return binding;
     }

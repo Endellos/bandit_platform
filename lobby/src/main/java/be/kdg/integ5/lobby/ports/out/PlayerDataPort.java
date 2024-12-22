@@ -10,5 +10,12 @@ public interface PlayerDataPort {
 
     String getUsername(UUID playerId);
 
-    Optional<Player> getPlayer(UUID playerId);
+    Optional<Player> getPlayerWithOutGames(UUID playerId);
+
+    Optional<Player> getPlayerWithGames(UUID playerId);
+
+    void savePlayer(Player player);
+
+
+
 }

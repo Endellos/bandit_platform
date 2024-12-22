@@ -26,7 +26,7 @@ public class UserListener {
     }
 
 
-    @RabbitListener(queues = "user_bought_game_q")
+    @RabbitListener(queues = "user_bought_game_user_q")
     public void handleUserBoughtGameEvent(UserBoughtGameEvent event) {
         userBoughtNewGameUseCase.boughtThisGame(event);
     }

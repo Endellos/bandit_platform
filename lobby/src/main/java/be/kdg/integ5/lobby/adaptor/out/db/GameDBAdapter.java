@@ -1,5 +1,6 @@
 package be.kdg.integ5.lobby.adaptor.out.db;
 
+import be.kdg.integ5.lobby.adaptor.out.db.entities.GameJpaEntity;
 import be.kdg.integ5.lobby.domain.Game;
 import be.kdg.integ5.lobby.ports.out.GamePort;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,6 +29,12 @@ public class GameDBAdapter implements GamePort {
     public Optional<Game> getGame(UUID gameId) {
         var gameEntityOptional = jpaGameRepository.findById(gameId);
         return gameEntityOptional.map(gameEntity -> objectMapper.convertValue(gameEntity, Game.class));
+    }
+
+    @Override
+    public void addGame(Game game) {
+        var gameEntity = objectMapper.convertValue(game, GameJpaEntity.class);
+        jpaGameRepository.save(gameEntity);
     }
 
 }

@@ -1,4 +1,4 @@
-package be.kdg.integ5.lobby.adaptor.in;
+package be.kdg.integ5.lobby.adaptor.in.web;
 
 import be.kdg.integ5.lobby.commands.AnswerInviteCommand;
 import be.kdg.integ5.lobby.commands.MakeRoomCommand;
@@ -8,7 +8,10 @@ import be.kdg.integ5.lobby.ports.in.RoomCommandUseCase;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping
