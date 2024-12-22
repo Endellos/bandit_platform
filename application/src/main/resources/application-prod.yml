@@ -45,6 +45,7 @@ security:
         issuer-uri: https://idp_keycloak:8443/realms/master
 
 
+
 logging:
   level:
     root: WARN
