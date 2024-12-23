@@ -27,10 +27,10 @@ spring:
 
 
   datasource:
-    url: jdbc:mysql://mysql_app_db:3306/app_db
+    url: jdbc:sqlserver://springdb-server.database.windows.net:1433;databaseName=springdb
     username: user
-    password: password
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: SecureP@ssw0rd123!
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
 
   rabbitmq:
@@ -47,6 +47,12 @@ security:
       jwt:
         jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
         issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
+
+keycloak:
+  realm: integ5
+  auth-server-url: https://lemur-1.cloud-iam.com/auth
+  client-id: banditgames
+  token-url: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
 
 
 logging:

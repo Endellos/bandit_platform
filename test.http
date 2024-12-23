@@ -1,7 +1,7 @@
-POST https://104.40.146.31:8443/realms/master/protocol/openid-connect/token
+POST https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
-client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=backend&password=password&grant_type=password&scope=openid
+client_id=banditgames&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=hamed&password=password&grant_type=password&scope=openid
 
 > {%
     client.global.set("access_token", response.body.access_token);
@@ -10,7 +10,7 @@ client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=b
 ##################################################################################
 #                         Sign Up a New User Using Basic Info                    #
 ##################################################################################
-POST https://104.40.146.31:443/api/user/signup
+POST https://banditgames.be:443/api/user/signup
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

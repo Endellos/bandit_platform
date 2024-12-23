@@ -22,6 +22,8 @@ dependencies {
     // add jackson
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
     implementation "org.springframework.boot:spring-boot-starter-websocket"
+    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.2.0.jre8'
+
 
 
 }
