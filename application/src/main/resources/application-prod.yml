@@ -8,11 +8,9 @@ server:
     key-store-password: hamed1234
     key-store-type: PKCS12
 
-
 spring:
   main:
     allow-bean-definition-overriding: true
-
   sql:
     init:
       mode: never
@@ -25,21 +23,17 @@ spring:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
     defer-datasource-initialization: true
 
-
   datasource:
     url: jdbc:sqlserver://springdb-server.database.windows.net:1433;databaseName=springdb
     username: user
     password: SecureP@ssw0rd123!
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
-
   rabbitmq:
-    host: rabbitmq-app.redbay-1889bcf4.westeurope.azurecontainerapps.io
+    host: 108.141.102.187
     port: 5672
     username: myuser
     password: mypassword
-  config:
-    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
 
 
 security:
@@ -54,7 +48,6 @@ keycloak:
   auth-server-url: https://lemur-1.cloud-iam.com/auth
   client-id: banditgames
   token-url: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
-
 
 logging:
   level:
