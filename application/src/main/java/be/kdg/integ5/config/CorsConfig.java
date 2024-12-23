@@ -13,6 +13,6 @@ public class CorsConfig implements WebMvcConfigurer {
                 .allowedOrigins("*") // Allow all origins
                 .allowedMethods("*") // Allow all HTTP methods (GET, POST, etc.)
                 .allowedHeaders("*") // Allow all headers
-                .allowCredentials(false); // Disallow credentials (e.g., cookies, authorization headers)
+                .allowCredentials(true); // Disallow credentials (e.g., cookies, authorization headers)
     }
 }
