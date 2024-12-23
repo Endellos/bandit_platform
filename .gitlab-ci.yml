@@ -51,27 +51,43 @@ push:
 #  rules:
 #    - if: $CI_COMMIT_REF_PROTECTED
 
+#deploy:
+#  stage: deploy
+#  image: mcr.microsoft.com/azure-cli:2.50.0
+#  script:
+#    - echo "Logging into Azure..."
+#    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+#
+#    - echo "Setting Azure subscription..."
+#    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+#
+#    - echo "Installing Azure Spring Apps extension..."
+#    - az extension add --name spring --upgrade
+#
+#    - echo "Deploying Docker image to Azure Spring Apps..."
+#    - az spring app deploy \
+#      --name spring-backend \
+#      --service integ5-spring-app-service \
+#      -g integ5 \
+#      --container-image "hamadmahdavifar/spring-backend:latest" \
+#      --env SPRING_PROFILES_ACTIVE=prod
+#
+#  dependencies:
+#    - push
+
+
+
 deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:2.50.0
   script:
     - echo "Logging into Azure..."
     - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
-
     - echo "Setting Azure subscription..."
     - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
-
     - echo "Installing Azure Spring Apps extension..."
     - az extension add --name spring --upgrade
-
     - echo "Deploying Docker image to Azure Spring Apps..."
-    - az spring app deploy \
-      --name spring-backend \
-      --service integ5-spring-app-service \
-      --resource-group integ5 \
-      --container-image "hamadmahdavifar/spring-backend:latest" \
-      --env SPRING_PROFILES_ACTIVE=prod
-
+    - az spring app deploy -n spring-backend -s integ5-spring-app-service -g integ5 --container-image "hamadmahdavifar/spring-backend:latest" --env SPRING_PROFILES_ACTIVE=prod
   dependencies:
     - push
-
