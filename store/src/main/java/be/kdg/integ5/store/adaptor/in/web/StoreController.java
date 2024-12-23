@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @RestController
 @RequestMapping("/store")
+@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
 public class StoreController {
 
     private final StoreAddGameUseCase storeAddGameUseCase;

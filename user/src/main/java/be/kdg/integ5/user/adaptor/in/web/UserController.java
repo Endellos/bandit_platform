@@ -17,6 +17,7 @@ import java.util.UUID;
 @Slf4j
 @RestController
 @RequestMapping("/user")
+@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
 public class UserController {
 
 

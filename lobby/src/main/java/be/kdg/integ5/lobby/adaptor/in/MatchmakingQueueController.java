@@ -13,6 +13,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping
+@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
 public class MatchmakingQueueController {
 
     private final MatchmakingQueueCommandUseCase matchmakingQueueCommandUseCase;
