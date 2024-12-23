@@ -31,11 +31,19 @@ push:
   script:
     - ls -l application/build/libs/
     - cp application/build/libs/application.jar .
-    - docker build -t hamedmahdavifar/spring-backend:latest .
-    - echo $DOCKER_HUB_PASSWORD | docker login -u hamedmahdavifar --password-stdin
-    - docker push hamedmahdavifar/spring-backend:latest
+    - docker build -t acrspring.azurecr.io/spring-backend:latest .
+    # Log in to ACR
+    - az acr login --name acrspring
+    - docker push acrspring.azurecr.io/spring-backend:latest
   dependencies:
     - build
+  before_script:
+    # Install Azure CLI in Docker image
+    - apk add --no-cache curl bash jq
+    - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+    # Log in to Azure CLI
+    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+
 
 
 #deploy:
@@ -63,9 +71,11 @@ deploy:
     - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     - echo "Installing Azure Spring Apps extension..."
     - az extension add --name spring --upgrade
+    - echo "Logging into Azure Container Registry (ACR)..."
+    - az acr login --name acrspring
     - echo "Creating app spring-backend if it does not exist..."
     - az spring app create -n spring-backend -s integ5-spring-apps -g integ5 --cpu 1 --memory 2Gi --instance-count 1
-    - echo "Deploying Docker image to Azure Spring Apps..."
-    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --container-image "hamadmahdavifar/spring-backend:latest" --env SPRING_PROFILES_ACTIVE=prod
+    - echo "Deploying Docker image to Azure Spring Apps from ACR..."
+    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --container-image "acrspring.azurecr.io/spring-backend:latest" --env SPRING_PROFILES_ACTIVE=prod
   dependencies:
     - push
