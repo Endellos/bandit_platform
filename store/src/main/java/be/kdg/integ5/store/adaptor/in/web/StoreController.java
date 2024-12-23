@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @RestController
 @RequestMapping("/store")
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class StoreController {
 
     private final StoreAddGameUseCase storeAddGameUseCase;

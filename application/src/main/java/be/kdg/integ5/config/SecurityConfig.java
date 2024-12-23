@@ -27,7 +27,7 @@ public class SecurityConfig {
                 .sessionManagement(mgmt -> mgmt.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .oauth2ResourceServer(rs -> rs.jwt(Customizer.withDefaults())) // Use JWT for authentication
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(Customizer.withDefaults());
+                .cors(AbstractHttpConfigurer::disable);
 
         return http.build();
     }
