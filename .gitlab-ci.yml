@@ -87,7 +87,10 @@ deploy:
     - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     - echo "Installing Azure Spring Apps extension..."
     - az extension add --name spring --upgrade
+    - echo "Creating app spring-backend if it does not exist..."
+    - az spring app create -n spring-backend -s integ5-spring-app-service -g integ5 --cpu 1 --memory 2Gi --instance-count 1
     - echo "Deploying Docker image to Azure Spring Apps..."
     - az spring app deploy -n spring-backend -s integ5-spring-app-service -g integ5 --container-image "hamadmahdavifar/spring-backend:latest" --env SPRING_PROFILES_ACTIVE=prod
   dependencies:
     - push
+
