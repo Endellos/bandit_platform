@@ -1,6 +1,6 @@
 stages:
   - build
-  - push
+#  - push
   - deploy
 
 variables:
@@ -20,22 +20,22 @@ build:
       - application/build/libs/application.jar
 
 # Push Stage
-push:
-  stage: push
-  image: mcr.microsoft.com/azure-cli:2.50.0
-  services:
-    - docker:dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-  script:
-    - ls -l application/build/libs/
-    - cp application/build/libs/application.jar .
-    - docker build -t acrspring.azurecr.io/spring-backend:latest .
-    - az acr login --name acrspring
-    - docker push acrspring.azurecr.io/spring-backend:latest
-  dependencies:
-    - build
+#push:
+#  stage: push
+#  image: mcr.microsoft.com/azure-cli:2.50.0
+#  services:
+#    - docker:dind
+#  variables:
+#    DOCKER_HOST: tcp://docker:2375
+#    DOCKER_TLS_CERTDIR: ""
+#  script:
+#    - ls -l application/build/libs/
+#    - cp application/build/libs/application.jar .
+#    - docker build -t acrspring.azurecr.io/spring-backend:latest .
+#    - az acr login --name acrspring
+#    - docker push acrspring.azurecr.io/spring-backend:latest
+#  dependencies:
+#    - build
 
 
 
@@ -55,7 +55,6 @@ push:
 #    - if: $CI_COMMIT_REF_PROTECTED
 
 
-
 deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:2.50.0
@@ -66,11 +65,7 @@ deploy:
     - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
     - echo "Installing Azure Spring Apps extension..."
     - az extension add --name spring --upgrade
-    - echo "Logging into Azure Container Registry (ACR)..."
-    - az acr login --name acrspring
     - echo "Creating app spring-backend if it does not exist..."
-    - az spring app create -n spring-backend -s integ5-spring-apps -g integ5 --cpu 1 --memory 2Gi --instance-count 1
-    - echo "Deploying Docker image to Azure Spring Apps from ACR..."
-    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --container-image "acrspring.azurecr.io/spring-backend:latest" --env SPRING_PROFILES_ACTIVE=prod
-  dependencies:
-    - push
+    - az spring app create -n spring-backend -s integ5-spring-apps -g integ5 --cpu 1 --memory 2Gi --instance-count 1 --runtime-version Java_17 || echo "App already exists"
+    - echo "Deploying JAR file to Azure Spring Apps..."
+    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --artifact-path application/build/libs/application.jar --env SPRING_PROFILES_ACTIVE=prod
