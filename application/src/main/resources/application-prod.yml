@@ -4,11 +4,9 @@ server:
     context-path: /api
   ssl:
     enabled: true
-    key-store: /etc/x509/https/springboot-keystore.p12
-    key-store-password: springbootpass
+    key-store: classpath:certs/keystore.p12
+    key-store-password: hamed1234
     key-store-type: PKCS12
-
-
 
 
 spring:
