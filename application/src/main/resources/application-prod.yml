@@ -45,8 +45,8 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://lemur-1.cloud-iam.com/realms/banditgames/protocol/openid-connect/certs
-        issuer-uri: https://lemur-1.cloud-iam.com/realms/banditgames
+        jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+        issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
 
 
 logging:
@@ -68,4 +68,4 @@ management:
 
 # application-prod.yml
 frontend:
-  url: https://mango-sky-053dae803.4.azurestaticapps.net/
+  url: https://mango-sky-053dae803.4.azurestaticapps.net
