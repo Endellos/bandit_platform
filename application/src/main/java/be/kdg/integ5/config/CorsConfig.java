@@ -10,9 +10,9 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("https://mango-sky-053dae803.4.azurestaticapps.net")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*")
-                .allowCredentials(false);
+                .allowedOrigins("*") // Allow all origins
+                .allowedMethods("*") // Allow all HTTP methods (GET, POST, etc.)
+                .allowedHeaders("*") // Allow all headers
+                .allowCredentials(false); // Disallow credentials (e.g., cookies, authorization headers)
     }
 }

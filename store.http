@@ -90,16 +90,23 @@ Authorization: Bearer {{access_token}}
 #                           Keycloak Authentication Token                        #
 ##################################################################################
 
-POST https://104.40.146.31:8443/realms/master/protocol/openid-connect/token HTTP/1.1
+POST https://banditgames.be:8443/realms/banditgames/protocol/openid-connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
-client_id=bandit-games&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=backend&password=password&grant_type=password&scope=openid
+client_id=banditgames&client_secret=Ag8M9P9cQNJo03MgfeyBDcfeiL5JLh5j&username=ted&password=password&grant_type=password&scope=openid
 
 # Saving the access token to use in subsequent API calls
 > {%
     client.global.set("access_token", response.body.access_token);
 %}
+###
+##################################################################################
+#                     Retrieve All Games in the Store                            #
+##################################################################################
 
+GET https://banditgames.be:443/api/store/all-games
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ##################################################################################
 
