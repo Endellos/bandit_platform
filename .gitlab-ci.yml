@@ -22,18 +22,12 @@ build:
 # Push Stage
 push:
   stage: push
-  image: docker:20.10
+  image: mcr.microsoft.com/azure-cli:2.50.0
   services:
     - docker:dind
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
-  before_script:
-    # Install Azure CLI on Alpine Linux
-    - apk add --no-cache curl bash jq py3-pip
-    - pip install --no-cache-dir azure-cli
-    # Log in to Azure
-    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
   script:
     - ls -l application/build/libs/
     - cp application/build/libs/application.jar .
@@ -42,6 +36,7 @@ push:
     - docker push acrspring.azurecr.io/spring-backend:latest
   dependencies:
     - build
+
 
 
 
