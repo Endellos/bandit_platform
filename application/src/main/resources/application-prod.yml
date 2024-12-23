@@ -45,8 +45,8 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://banditgames.be:8443/realms/banditgames/protocol/openid-connect/certs
-        issuer-uri: https://banditgames.be:8443/realms/banditgames
+        jwk-set-uri: https://lemur-1.cloud-iam.com/realms/banditgames/protocol/openid-connect/certs
+        issuer-uri: https://lemur-1.cloud-iam.com/realms/banditgames
 
 
 logging:
