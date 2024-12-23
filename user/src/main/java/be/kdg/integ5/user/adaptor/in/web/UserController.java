@@ -10,6 +10,7 @@ import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
 import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
@@ -17,7 +18,7 @@ import java.util.UUID;
 @Slf4j
 @RestController
 @RequestMapping("/user")
-@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
+@CrossOrigin(origins = "*")
 public class UserController {
 
 
@@ -47,6 +48,7 @@ public class UserController {
     }
 
 
+    @PreAuthorize("hasRole('normal-player')")
     @PostMapping("/signup")
     public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
         log.info("Received user sign up request: {}", userSignUpCommand);
