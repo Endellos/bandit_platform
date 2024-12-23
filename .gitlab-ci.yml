@@ -28,21 +28,21 @@ push:
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
+  before_script:
+    # Install Azure CLI on Alpine Linux
+    - apk add --no-cache curl bash jq py3-pip
+    - pip install --no-cache-dir azure-cli
+    # Log in to Azure
+    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
   script:
     - ls -l application/build/libs/
     - cp application/build/libs/application.jar .
     - docker build -t acrspring.azurecr.io/spring-backend:latest .
-    # Log in to ACR
     - az acr login --name acrspring
     - docker push acrspring.azurecr.io/spring-backend:latest
   dependencies:
     - build
-  before_script:
-    # Install Azure CLI in Docker image
-    - apk add --no-cache curl bash jq
-    - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
-    # Log in to Azure CLI
-    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+
 
 
 
