@@ -19,41 +19,6 @@ build:
     paths:
       - application/build/libs/application.jar
 
-# Push Stage
-#push:
-#  stage: push
-#  image: mcr.microsoft.com/azure-cli:2.50.0
-#  services:
-#    - docker:dind
-#  variables:
-#    DOCKER_HOST: tcp://docker:2375
-#    DOCKER_TLS_CERTDIR: ""
-#  script:
-#    - ls -l application/build/libs/
-#    - cp application/build/libs/application.jar .
-#    - docker build -t acrspring.azurecr.io/spring-backend:latest .
-#    - az acr login --name acrspring
-#    - docker push acrspring.azurecr.io/spring-backend:latest
-#  dependencies:
-#    - build
-
-
-
-
-
-#deploy:
-#  stage: deploy
-#  before_script:
-#    - mkdir -p ~/.ssh
-#    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-#    - chmod 600 ~/.ssh/id_rsa
-#    - ssh-keyscan -H $VM_IP >> ~/.ssh/known_hosts
-#  script:
-#    - echo "Deploying to Azure VM using deploy.sh..."
-#    - ssh $VM_USER@$VM_IP "cd /home/azureuser/app-deployment && ./deploy.sh"
-#  rules:
-#    - if: $CI_COMMIT_REF_PROTECTED
-
 
 deploy:
   stage: deploy

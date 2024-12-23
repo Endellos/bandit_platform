@@ -33,13 +33,14 @@ spring:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
 
 
-#  rabbitmq:
-#    host: app_rabbitmq
-#    port: 5672
-#    username: myuser
-#    password: mypassword
-#  config:
-#    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
+  rabbitmq:
+    host: rabbitmq-app.redbay-1889bcf4.westeurope.azurecontainerapps.io
+    port: 5672
+    username: myuser
+    password: mypassword
+  config:
+    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
+
 
 security:
   oauth2:
