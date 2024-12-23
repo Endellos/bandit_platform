@@ -2,11 +2,6 @@ server:
   port: 443
   servlet:
     context-path: /api
-  ssl:
-    enabled: true
-    key-store: classpath:certs/keystore.p12
-    key-store-password: hamed1234
-    key-store-type: PKCS12
 
 spring:
   main:
@@ -22,19 +17,16 @@ spring:
       properties:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
     defer-datasource-initialization: true
-
   datasource:
     url: jdbc:sqlserver://springdb-server.database.windows.net:1433;databaseName=springdb
     username: user
     password: SecureP@ssw0rd123!
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-
   rabbitmq:
     host: 108.141.102.187
     port: 5672
     username: myuser
     password: mypassword
-
 
 security:
   oauth2:
@@ -60,12 +52,10 @@ management:
     web:
       exposure:
         include: "*"
-
   metrics:
     export:
       prometheus:
         enabled: true
 
-# application-prod.yml
 frontend:
   url: https://mango-sky-053dae803.4.azurestaticapps.net
