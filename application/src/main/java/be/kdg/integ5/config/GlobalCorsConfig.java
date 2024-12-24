@@ -13,16 +13,12 @@ public class GlobalCorsConfig {
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
 
-        config.addAllowedOrigin("https://mango-sky-053dae803.4.azurestaticapps.net");
-
-        config.addAllowedMethod("GET");
-        config.addAllowedMethod("POST");
-        config.addAllowedMethod("PUT");
-        config.addAllowedMethod("DELETE");
-        config.addAllowedMethod("OPTIONS");
-
+        // Allow all origins, methods, and headers
+        config.addAllowedOriginPattern("*");
+        config.addAllowedMethod("*");
         config.addAllowedHeader("*");
 
+        // Allow credentials
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

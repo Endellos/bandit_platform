@@ -46,7 +46,7 @@ Authorization: Bearer {{access_token}}
 #                Fetch User Information Based on User ID                         #
 ##################################################################################
 
-GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174001
+GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174000
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
