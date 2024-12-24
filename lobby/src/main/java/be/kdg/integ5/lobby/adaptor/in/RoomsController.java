@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping
 @Slf4j
-@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
 public class RoomsController {
     private final RoomCommandUseCase roomCommandUseCase;
 

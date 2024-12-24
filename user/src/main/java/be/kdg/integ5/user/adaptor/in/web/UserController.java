@@ -1,5 +1,4 @@
 package be.kdg.integ5.user.adaptor.in.web;
-import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;
@@ -10,7 +9,6 @@ import be.kdg.integ5.user.core.commands.UserUpdateDemographicCommand;
 import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
@@ -18,7 +16,6 @@ import java.util.UUID;
 @Slf4j
 @RestController
 @RequestMapping("/user")
-//@CrossOrigin(origins = "*")
 public class UserController {
 
 

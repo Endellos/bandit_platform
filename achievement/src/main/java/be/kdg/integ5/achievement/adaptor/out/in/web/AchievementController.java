@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/achievement")
-@CrossOrigin(origins = "https://mango-sky-053dae803.4.azurestaticapps.net")
 public class AchievementController {
 
     private final AchievementEvaluationForUserFinishedGameUseCase achievementEvaluationForUserFinishedGameUseCase;
