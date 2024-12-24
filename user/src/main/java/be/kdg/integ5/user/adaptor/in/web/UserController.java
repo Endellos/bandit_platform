@@ -48,7 +48,6 @@ public class UserController {
     }
 
 
-    @PreAuthorize("hasRole('normal-player')")
     @PostMapping("/signup")
     public void addNewUser(@RequestBody UserSignUpCommand userSignUpCommand) {
         log.info("Received user sign up request: {}", userSignUpCommand);

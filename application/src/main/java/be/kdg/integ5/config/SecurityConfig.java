@@ -1,4 +1,5 @@
 package be.kdg.integ5.config;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -12,7 +13,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(AbstractHttpConfigurer::disable)
+                .cors(cors -> {}) // Enable CORS (will rely on GlobalCorsConfig)
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
 
         return http.build();

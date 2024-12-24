@@ -69,7 +69,7 @@ public class StoreController {
     }
 
 
-    @PreAuthorize("hasRole('normal-player')")
+
     @GetMapping("/all-games")
     public ResponseEntity<List<GameDto>> getAllGamesInfo() {
         final List<Game> games = storeAllGamesInforQuery.getGamesInfo();
