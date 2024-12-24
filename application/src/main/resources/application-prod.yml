@@ -68,4 +68,4 @@ management:
         enabled: true
 
 frontend:
-  url: https://mango-sky-053dae803.4.azurestaticapps.net
+  url: https://mango-sky-053dae803.4.azurestaticapps.net/

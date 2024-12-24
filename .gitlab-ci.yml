@@ -36,4 +36,3 @@ deploy:
     - az webapp deploy --resource-group integ5 --name spring-web --src-path deployment.zip --type zip --timeout 600
     - echo "Setting app settings for production..."
     - az webapp config appsettings set --resource-group integ5 --name spring-web --settings SPRING_PROFILES_ACTIVE=prod
-
