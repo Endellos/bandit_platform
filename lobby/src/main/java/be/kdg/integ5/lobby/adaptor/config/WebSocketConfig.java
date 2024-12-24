@@ -49,7 +49,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/ws")  // Endpoint for WebSocket connection
+        registry.addEndpoint("/wss")  // Endpoint for WebSocket connection
                 .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
