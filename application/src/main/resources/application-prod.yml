@@ -1,5 +1,5 @@
 server:
-  port: ${PORT:8080}
+  port: 8080
   servlet:
     context-path: /api
 
@@ -43,9 +43,19 @@ keycloak:
 
 logging:
   level:
-    root: WARN
-    org.springframework: INFO
-    org.hibernate.SQL: DEBUG
+    root: INFO # General logging level for the entire application
+    org.springframework: INFO # Focus on Spring framework logs
+    org.springframework.web: DEBUG # Debugging for Spring Web (HTTP requests/responses)
+    org.springframework.security: DEBUG # Debugging for security-related logs
+    org.hibernate.SQL: DEBUG # Log all Hibernate SQL queries
+    org.hibernate.type.descriptor.sql: TRACE # Log SQL parameter binding details
+    org.apache.catalina: INFO # Logs from Tomcat (embedded server)
+    com.yourcompany: DEBUG # Custom logging for your application's package (replace with your actual package name)
+  file:
+    name: application.log # Log file name (if using file-based logging)
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n" # Console logging format
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n" # File logging format
 
 management:
   endpoints:
