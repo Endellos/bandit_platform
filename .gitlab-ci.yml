@@ -19,7 +19,21 @@ build:
     paths:
       - application/build/libs/application.jar
 
-
+#
+#deploy:
+#  stage: deploy
+#  image: mcr.microsoft.com/azure-cli:2.50.0
+#  script:
+#    - echo "Logging into Azure..."
+#    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+#    - echo "Setting Azure subscription..."
+#    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+#    - echo "Installing Azure Spring Apps extension..."
+#    - az extension add --name spring --upgrade
+#    - echo "Creating app spring-backend if it does not exist..."
+#    - az spring app create -n spring-backend -s integ5-spring-apps -g integ5 --cpu 1 --memory 2Gi --instance-count 1 --runtime-version Java_17 || echo "App already exists"
+#    - echo "Deploying JAR file to Azure Spring Apps..."
+#    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --artifact-path application/build/libs/application.jar --env SPRING_PROFILES_ACTIVE=prod
 deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:2.50.0
@@ -28,9 +42,11 @@ deploy:
     - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
     - echo "Setting Azure subscription..."
     - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
-    - echo "Installing Azure Spring Apps extension..."
-    - az extension add --name spring --upgrade
-    - echo "Creating app spring-backend if it does not exist..."
-    - az spring app create -n spring-backend -s integ5-spring-apps -g integ5 --cpu 1 --memory 2Gi --instance-count 1 --runtime-version Java_17 || echo "App already exists"
-    - echo "Deploying JAR file to Azure Spring Apps..."
-    - az spring app deploy -n spring-backend -s integ5-spring-apps -g integ5 --artifact-path application/build/libs/application.jar --env SPRING_PROFILES_ACTIVE=prod
+    - echo "Creating App Service Plan if it does not exist..."
+    - az appservice plan create --name integ5-app-service-plan --resource-group integ5 --sku B1 --is-linux || echo "App Service Plan already exists"
+    - echo "Creating Web App spring-web if it does not exist..."
+    - az webapp create --resource-group integ5 --plan integ5-app-service-plan --name spring-web --runtime "JAVA:17-java17" || echo "Web App already exists"
+    - echo "Deploying JAR file to Azure Web App..."
+    - az webapp deploy --resource-group integ5 --name spring-web --src-path application/build/libs/application.jar
+    - echo "Setting app settings for production..."
+    - az webapp config appsettings set --resource-group integ5 --name spring-web --settings SPRING_PROFILES_ACTIVE=prod
