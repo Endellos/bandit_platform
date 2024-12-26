@@ -8,7 +8,7 @@ spring:
     allow-bean-definition-overriding: true
   sql:
     init:
-      mode: always
+      mode: never
   jpa:
     open-in-view: false
     hibernate:
@@ -18,30 +18,44 @@ spring:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
     defer-datasource-initialization: true
   datasource:
-    url: jdbc:mysql://104.40.146.31:3306/app_db
+    url: jdbc:sqlserver://springdb-server.database.windows.net:1433;databaseName=springdb
     username: user
-    password: password
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: SecureP@ssw0rd123!
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   rabbitmq:
-    host: app_rabbitmq
+    host: 108.141.102.187
     port: 5672
     username: myuser
     password: mypassword
-  config:
-    additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          jwk-set-uri: https://104.40.146.31:8443/realms/BG/protocol/openid-connect/certs
-          issuer-uri: https://104.40.146.31:8443/realms/BG
+security:
+  oauth2:
+    resourceserver:
+      jwt:
+        jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+        issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
+
+keycloak:
+  realm: integ5
+  auth-server-url: https://lemur-1.cloud-iam.com/auth
+  client-id: banditgames
+  token-url: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
 
 logging:
   level:
-    root: WARN
-    org.springframework: INFO
-    org.hibernate.SQL: DEBUG # Optional, for debugging SQL queries during development
+    root: INFO # General logging level for the entire application
+    org.springframework: INFO # Focus on Spring framework logs
+    org.springframework.web: DEBUG # Debugging for Spring Web (HTTP requests/responses)
+    org.springframework.security: DEBUG # Debugging for security-related logs
+    org.hibernate.SQL: DEBUG # Log all Hibernate SQL queries
+    org.hibernate.type.descriptor.sql: TRACE # Log SQL parameter binding details
+    org.apache.catalina: INFO # Logs from Tomcat (embedded server)
+    com.yourcompany: DEBUG # Custom logging for your application's package (replace with your actual package name)
+  file:
+    name: application.log # Log file name (if using file-based logging)
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n" # Console logging format
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n" # File logging format
 
 management:
   endpoints:
@@ -53,3 +67,5 @@ management:
       prometheus:
         enabled: true
 
+frontend:
+  url: https://mango-sky-053dae803.4.azurestaticapps.net/

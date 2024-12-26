@@ -1,5 +1,4 @@
 package be.kdg.integ5.user.adaptor.in.web;
-import be.kdg.integ5.common.events.sharedKernel.UserAchievedSomethingEvent;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;

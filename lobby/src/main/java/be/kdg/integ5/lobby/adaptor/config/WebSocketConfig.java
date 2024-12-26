@@ -41,15 +41,14 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void configureMessageBroker(MessageBrokerRegistry registry) {
         registry.enableSimpleBroker( "/user");  // Enable message brokers for topics
 
-//
         registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
 
-//
+
     }
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/ws")  // Endpoint for WebSocket connection
+        registry.addEndpoint("/wss")  // Endpoint for WebSocket connection
                 .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
