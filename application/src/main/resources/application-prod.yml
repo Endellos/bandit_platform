@@ -18,12 +18,13 @@ spring:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
     defer-datasource-initialization: true
   datasource:
-    url: jdbc:sqlserver://springdb-server.database.windows.net:1433;databaseName=springdb
-    username: user
-    password: SecureP@ssw0rd123!
+    url: jdbc:sqlserver://spring-db-server.database.windows.net:1433;database=springdb
+    username: user@spring-db-server
+    password: Passw0rd
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
   rabbitmq:
-    host: 108.141.102.187
+    host: 48.209.190.184
     port: 5672
     username: myuser
     password: mypassword

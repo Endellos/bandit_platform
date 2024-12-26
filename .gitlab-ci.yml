@@ -18,6 +18,7 @@ build:
     paths:
       - application/build/libs/application.jar
 
+
 deploy:
   stage: deploy
   image: mcr.microsoft.com/azure-cli:2.50.0
