@@ -16,8 +16,7 @@ public class UserRegisteredAMQPListener {
         this.userRegisteredUseCase = userRegisteredUseCase;
     }
 
-    @RabbitListener(queues = "user_signup_q")
-    public void handleUserRegisteredEvent(UserRegisteredEvent event) {
+    @RabbitListener(queues = "user_signup_lobby_q")    public void handleUserRegisteredEvent(UserRegisteredEvent event) {
         log.info("Received UserRegisteredEvent: {}", event);
         userRegisteredUseCase.handleUserRegistered(event);
     }
