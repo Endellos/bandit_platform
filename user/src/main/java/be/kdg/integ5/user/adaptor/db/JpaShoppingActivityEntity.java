@@ -4,6 +4,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.JdbcTypeCode;
+
+import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.UUID;
 @Data
@@ -15,14 +19,16 @@ import java.util.UUID;
 public class JpaShoppingActivityEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(Types.VARCHAR)
     @Column(name = "id")
     private UUID id;
 
+    @JdbcTypeCode(Types.VARCHAR)
     @Column(name = "user_id")
     private UUID userId;
 
     @Column(name = "game_id")
+    @JdbcTypeCode(Types.VARCHAR)
     private UUID gameId;
 
     @Column(name = "game_name")
