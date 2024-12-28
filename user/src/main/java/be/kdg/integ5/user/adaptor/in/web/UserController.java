@@ -1,5 +1,6 @@
 package be.kdg.integ5.user.adaptor.in.web;
 import be.kdg.integ5.common.events.sharedKernel.UserBoughtGameEvent;
+import be.kdg.integ5.common.events.sharedKernel.UserFindFriendsWithSameGamesCommand;
 import be.kdg.integ5.user.adaptor.db.UserMapper;
 import be.kdg.integ5.user.adaptor.dto.UserDto;
 import be.kdg.integ5.user.core.commands.UserAddFriendCommand;
@@ -10,6 +11,9 @@ import be.kdg.integ5.user.port.in.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 
@@ -27,13 +31,14 @@ public class UserController {
     private final UserBoughtNewGameUseCase userBoughtNewGameUseCase;
     private final UserAchievedUseCase userAchievedUseCase;
     private final UserProfileUseCase userProfileUseCase;
+    private final UserFindFriendsWithSameGamesUseCase userFindFriendsWithSameGamesUseCase;
 
     public UserController(UserSignUpUseCase userSignUpUseCase,
                           UserDemographicUseCase userUpdateDemographicUseCase,
                           UserMapper userMapper, UserAddFriendUseCase userAddFriendUseCase,
                           UserRemoveFriendUseCase userRemoveFriendUseCase,
                           UserBoughtNewGameUseCase userBoughtNewGameUseCase,
-                          UserAchievedUseCase userAchievedUseCase, UserProfileUseCase userProfileUseCase) {
+                          UserAchievedUseCase userAchievedUseCase, UserProfileUseCase userProfileUseCase, UserFindFriendsWithSameGamesUseCase userFindFriendsWithSameGamesUseCase) {
         this.userSignUpUseCase = userSignUpUseCase;
         this.userUpdateDemographicUseCase = userUpdateDemographicUseCase;
         this.userMapper = userMapper;
@@ -42,6 +47,7 @@ public class UserController {
         this.userBoughtNewGameUseCase = userBoughtNewGameUseCase;
         this.userAchievedUseCase = userAchievedUseCase;
         this.userProfileUseCase = userProfileUseCase;
+        this.userFindFriendsWithSameGamesUseCase = userFindFriendsWithSameGamesUseCase;
     }
 
 
@@ -92,5 +98,12 @@ public class UserController {
         userBoughtNewGameUseCase.boughtThisGame(event);
         return ResponseEntity.ok("Game added successfully");
     }
+
+
+    @PostMapping("/friends-with-same-games/userId/{userId}/gameId/{gameId}")
+    public ResponseEntity<Map<UUID, String>> findFriendsWithSameGames(@RequestBody UserFindFriendsWithSameGamesCommand command) {
+        return ResponseEntity.ok(userFindFriendsWithSameGamesUseCase.findFriendsWithSameGames(command.userId(), command.gameId()));
+    }
+
 
 }

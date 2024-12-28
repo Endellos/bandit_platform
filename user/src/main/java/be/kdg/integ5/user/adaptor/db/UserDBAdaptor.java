@@ -10,7 +10,7 @@ import java.util.*;
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
         FriendshipActivityCreatePort, FriendShipActivityRemovePort, FriendshipActivityLoadPort,
-ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, AchievementMinimalLoadPort, AchievementMinimalCreatePort {
+ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, AchievementMinimalLoadPort, AchievementMinimalCreatePort, ShoppingActivityLoadPort {
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
@@ -106,14 +106,14 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
 
     @Override
-    public void createShoppingActivity(String userId, UUID gameId, String gameName, String description, String genre, double price, String date, int ageLimit) {
+    public void createShoppingActivity(UUID userId, UUID gameId, String gameName, String description, String genre, double price, LocalDateTime date, int ageLimit) {
         JpaShoppingActivityEntity jpaShoppingActivityEntity = new JpaShoppingActivityEntity();
-        jpaShoppingActivityEntity.setUserId(UUID.fromString(userId));
+        jpaShoppingActivityEntity.setUserId(userId);
         jpaShoppingActivityEntity.setGameName(gameName);
         jpaShoppingActivityEntity.setDescription(description);
         jpaShoppingActivityEntity.setGenre(genre);
         jpaShoppingActivityEntity.setPrice(price);
-        jpaShoppingActivityEntity.setDate(LocalDateTime.parse(date));
+        jpaShoppingActivityEntity.setDate(date);
         jpaShoppingActivityEntity.setAgeLimit(ageLimit);
         jpaShoppingActivityEntity.setGameId(gameId);
         shoppingActivityRepository.save(jpaShoppingActivityEntity);
@@ -242,6 +242,24 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
         return shoppingActivity.stream()
                 .map(jpaShoppingActivityEntity -> new UserShoppingActivity(
                         jpaShoppingActivityEntity.getUserId(),
+                        jpaShoppingActivityEntity.getGameId(),
+                        jpaShoppingActivityEntity.getGameName(),
+                        jpaShoppingActivityEntity.getDescription(),
+                        jpaShoppingActivityEntity.getGenre(),
+                        jpaShoppingActivityEntity.getPrice(),
+                        jpaShoppingActivityEntity.getDate(),
+                        jpaShoppingActivityEntity.getAgeLimit()))
+                .toList();
+    }
+
+    @Override
+    public List<UserShoppingActivity> loadShoppingActivities(UUID userId) {
+        List<JpaShoppingActivityEntity> shoppingActivity = shoppingActivityRepository.findAllByUserId(userId);
+
+        return shoppingActivity.stream()
+                .map(jpaShoppingActivityEntity -> new UserShoppingActivity(
+                        jpaShoppingActivityEntity.getUserId(),
+                        jpaShoppingActivityEntity.getGameId(),
                         jpaShoppingActivityEntity.getGameName(),
                         jpaShoppingActivityEntity.getDescription(),
                         jpaShoppingActivityEntity.getGenre(),

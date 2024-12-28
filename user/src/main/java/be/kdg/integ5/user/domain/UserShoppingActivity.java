@@ -11,6 +11,7 @@ import java.util.UUID;
 @EqualsAndHashCode(of = {"userId", "gameName"})
 public class UserShoppingActivity {
     private UUID userId;
+    private UUID gameId;
     private String gameName;
     private String description;
     private String genre;

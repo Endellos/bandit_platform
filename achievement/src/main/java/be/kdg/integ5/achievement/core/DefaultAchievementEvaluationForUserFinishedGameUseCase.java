@@ -34,7 +34,7 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
     @Override
     public void evaluateUserAchievements(GameTerminatedEvent event) throws Exception {
 
-        List<Achievement> achievements = achievementLoadPort.loadAchievementForGame(event.gameId());
+        List<Achievement> achievements = achievementLoadPort.loadAchievementForGame(event.gameName());
         // this loads all the achievements for the game in raw format and not related to a user
 
         for (Achievement achievement : achievements){
@@ -47,10 +47,10 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
 
                 UserAchievedSomethingEvent userAchievedSomethingEvent = new UserAchievedSomethingEvent(event.userId(), achievementId, gameId, gameName, achievementName, 10, timestamp.toString());
 
-                AchievementObtainedProjection achievementObtainedProjection = achievementsObtainedProjectionLoadPort.loadAchievementsObtainedProjection(event.userId(), event.gameId(), achievementId);
+                AchievementObtainedProjection achievementObtainedProjection = achievementsObtainedProjectionLoadPort.loadAchievementsObtainedProjection(event.userId(), gameId, achievementId);
 
                 if (achievementObtainedProjection.getRecordId() == null){
-                    achievementsObtainedProjectionCreatePort.createAchievementsObtainedProjection(event.userId(), event.gameId(), achievementId);
+                    achievementsObtainedProjectionCreatePort.createAchievementsObtainedProjection(event.userId(), gameId, achievementId);
                     userAchievedSomethingPublishPort.publishUserAchievedSomethingEvent(userAchievedSomethingEvent);
                 }
 

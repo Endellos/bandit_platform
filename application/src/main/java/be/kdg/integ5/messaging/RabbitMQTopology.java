@@ -40,14 +40,14 @@ public class RabbitMQTopology {
         return queue;
     }
 
-    @Bean
-    Binding bindUserSignupExchangeToQueueToAnalytics() {
-
-        Binding binding = BindingBuilder.bind(userSignUpQueueToAnalytics())
-                .to(userSignupExchange());
-        amqpAdmin.declareBinding(binding);
-        return binding;
-    }
+//    @Bean
+//    Binding bindUserSignupExchangeToQueueToAnalytics() {
+//
+//        Binding binding = BindingBuilder.bind(userSignUpQueueToAnalytics())
+//                .to(userSignupExchange());
+//        amqpAdmin.declareBinding(binding);
+//        return binding;
+//    }
 
     @Bean
     Binding bindUserSignupExchangeToQueueToLobby() {
