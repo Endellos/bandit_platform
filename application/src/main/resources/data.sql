@@ -53,18 +53,19 @@ CREATE TABLE player
 );
 
 -- Create the 'jpa_user_shopping_activity' table
-CREATE TABLE jpa_user_shopping_activity
-(
-    id          VARCHAR(36) NOT NULL PRIMARY KEY,
-    age_limit   INT          NULL,
-    date        DATETIME(6)  NULL,
-    description VARCHAR(255) NULL,
-    game_id     VARCHAR(36)  NOT NULL,
-    game_name   VARCHAR(255) NULL,
-    genre       VARCHAR(255) NULL,
-    price       DOUBLE       NULL,
-    user_id     VARCHAR(36)  NULL
+CREATE TABLE jpa_user_shopping_activity (
+id          VARCHAR(36) NOT NULL PRIMARY KEY,
+age_limit   INT          NULL,
+date        DATETIME(6)  NULL,
+description VARCHAR(255) NULL,
+game_id     VARCHAR(36)  NOT NULL,
+game_name   VARCHAR(255) NULL,
+genre       VARCHAR(255) NULL,
+price       DOUBLE       NULL,
+user_id     VARCHAR(36)  NULL,
+gameId      VARCHAR(36)  NULL
 );
+
 
 -- Create the 'jpa_users' table
 CREATE TABLE jpa_users

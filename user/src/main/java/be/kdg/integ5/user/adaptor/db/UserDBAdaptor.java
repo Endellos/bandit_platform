@@ -10,7 +10,7 @@ import java.util.*;
 @Repository
 public class UserDBAdaptor implements UserCreatePort, UserLoadPort, UserUpdatePort,
         FriendshipActivityCreatePort, FriendShipActivityRemovePort, FriendshipActivityLoadPort,
-ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, AchievementMinimalLoadPort, AchievementMinimalCreatePort {
+ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, AchievementMinimalLoadPort, AchievementMinimalCreatePort, ShoppingActivityLoadPort {
 
     private final JpaUserRepository userRepository;
     private final FriendshipActivityRepository friendshipActivityRepository;
@@ -242,6 +242,24 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
         return shoppingActivity.stream()
                 .map(jpaShoppingActivityEntity -> new UserShoppingActivity(
                         jpaShoppingActivityEntity.getUserId(),
+                        jpaShoppingActivityEntity.getGameId(),
+                        jpaShoppingActivityEntity.getGameName(),
+                        jpaShoppingActivityEntity.getDescription(),
+                        jpaShoppingActivityEntity.getGenre(),
+                        jpaShoppingActivityEntity.getPrice(),
+                        jpaShoppingActivityEntity.getDate(),
+                        jpaShoppingActivityEntity.getAgeLimit()))
+                .toList();
+    }
+
+    @Override
+    public List<UserShoppingActivity> loadShoppingActivities(UUID userId) {
+        List<JpaShoppingActivityEntity> shoppingActivity = shoppingActivityRepository.findAllByUserId(userId);
+
+        return shoppingActivity.stream()
+                .map(jpaShoppingActivityEntity -> new UserShoppingActivity(
+                        jpaShoppingActivityEntity.getUserId(),
+                        jpaShoppingActivityEntity.getGameId(),
                         jpaShoppingActivityEntity.getGameName(),
                         jpaShoppingActivityEntity.getDescription(),
                         jpaShoppingActivityEntity.getGenre(),

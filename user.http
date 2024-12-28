@@ -83,8 +83,13 @@ Authorization: Bearer {{access_token}}
 ##################################################################################
 
 ###
-# curl http://104.40.146.31:8090/api
-GET http://104.40.146.31:8090/api
+POST http://localhost:8090/api/user/friends-with-same-games
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
-###
+{
+  "userId": "2132153f-7dd0-455a-a26c-963df4ea6ec0",
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab"
+}
+
 
