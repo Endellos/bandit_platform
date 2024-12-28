@@ -15,6 +15,21 @@ DROP TABLE IF EXISTS jpa_achievements;
 DROP TABLE IF EXISTS game;
 DROP TABLE IF EXISTS jpa_game;
 
+
+DROP TABLE IF EXISTS jpa_user_achievement_activity;
+
+CREATE TABLE jpa_user_achievement_activity (
+                                               activity_id VARCHAR(36) NOT NULL PRIMARY KEY,
+                                               ach_id VARCHAR(36) NOT NULL,
+                                               ach_name VARCHAR(255) NOT NULL,
+                                               game_name VARCHAR(255) NOT NULL,
+                                               image_url VARCHAR(255),
+                                               is_locked BOOLEAN NOT NULL DEFAULT TRUE,
+                                               ach_points INT NOT NULL,
+                                               timestamp DATETIME(6) NOT NULL,
+                                               player_id VARCHAR(36) NOT NULL
+);
+
 -- Drop the 'jpa_achievements' table if it exists
 
 -- Create the 'jpa_achievements' table
