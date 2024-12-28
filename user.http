@@ -20,7 +20,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3d",
   "username": "j2ohndoe",
   "email": "johndoe@example.com",
   "firstName": "John",
@@ -36,7 +36,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3d",
   "country": "USA",
   "birthDate": "1990-05-20",
   "gender": "MALE"
@@ -46,7 +46,9 @@ Authorization: Bearer {{access_token}}
 #                Fetch User Information Based on User ID                         #
 ##################################################################################
 
-GET http://localhost:8090/api/user/123e4567-e89b-12d3-a456-426614174000
+GET http://localhost:8090/api/user/54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3c
+
+
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -59,7 +61,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3c",
   "friendId": "123e4567-e89b-12d3-a456-426614174003"
 }
 
@@ -72,7 +74,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "123e4567-e89b-12d3-a456-426614174000",
+  "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3c",
   "friendId": "123e4567-e89b-12d3-a456-426614174003"
 }
 

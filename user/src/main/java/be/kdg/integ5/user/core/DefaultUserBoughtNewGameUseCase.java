@@ -17,8 +17,8 @@ public class DefaultUserBoughtNewGameUseCase implements UserBoughtNewGameUseCase
 
     @Override
     public void boughtThisGame(UserBoughtGameEvent event) {
-        shoppingActivityCreatePort.createShoppingActivity(event.userId().toString(), event.gameId(), event.gameName(), event.description(),
-                event.genre(), event.price(), event.date().toString(), event.ageLimit());
+        shoppingActivityCreatePort.createShoppingActivity(event.userId(), event.gameId(), event.gameName(), event.description(),
+                event.genre(), event.price(), event.date(), event.ageLimit());
 
     }
 }

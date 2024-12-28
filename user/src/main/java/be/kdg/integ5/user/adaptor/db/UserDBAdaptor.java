@@ -106,14 +106,14 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
 
     @Override
-    public void createShoppingActivity(String userId, UUID gameId, String gameName, String description, String genre, double price, String date, int ageLimit) {
+    public void createShoppingActivity(UUID userId, UUID gameId, String gameName, String description, String genre, double price, LocalDateTime date, int ageLimit) {
         JpaShoppingActivityEntity jpaShoppingActivityEntity = new JpaShoppingActivityEntity();
-        jpaShoppingActivityEntity.setUserId(UUID.fromString(userId));
+        jpaShoppingActivityEntity.setUserId(userId);
         jpaShoppingActivityEntity.setGameName(gameName);
         jpaShoppingActivityEntity.setDescription(description);
         jpaShoppingActivityEntity.setGenre(genre);
         jpaShoppingActivityEntity.setPrice(price);
-        jpaShoppingActivityEntity.setDate(LocalDateTime.parse(date));
+        jpaShoppingActivityEntity.setDate(date);
         jpaShoppingActivityEntity.setAgeLimit(ageLimit);
         jpaShoppingActivityEntity.setGameId(gameId);
         shoppingActivityRepository.save(jpaShoppingActivityEntity);
