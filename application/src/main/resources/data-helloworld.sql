@@ -1,0 +1,212 @@
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+-- -- -- Begin a transaction with the correct syntax
+-- BEGIN TRANSACTION MyTransaction;
+--
+-- -- -- Disable foreign key checks
+-- DECLARE @sql NVARCHAR(MAX);
+-- SET @sql = N'';
+-- --
+-- -- Generate SQL to disable all constraints
+-- SELECT @sql = @sql + 'ALTER TABLE ' + QUOTENAME(TABLE_SCHEMA) + '.' + QUOTENAME(TABLE_NAME) + ' NOCHECK CONSTRAINT ALL; '
+-- FROM INFORMATION_SCHEMA.TABLES
+-- WHERE TABLE_TYPE = 'BASE TABLE';
+-- --
+-- EXEC sp_executesql @sql;
+--
+--
+--
+-- INSERT INTO jpa_game (age_limit, price, rating, release_date, id, description, genre, name, url)
+-- VALUES
+--     (
+--         3,
+--         14.99,
+--         2.3,
+--         '2022-10-15',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'A childinsh game when you are stressed , hhahahha',
+--         'ACTION',
+--         'HelloWorld',
+--         'replace this with the frontend of the helloword game'
+--     );
+--
+-- -- Insert data into the 'jpa_user_shopping_activity' table
+-- INSERT INTO jpa_user_shopping_activity (id, age_limit, date, description, game_id, game_name, genre, price, user_id)
+-- VALUES
+--     (
+--         '10caf145-493c-4873-8213-cf83aa316e43',
+--         3,
+--         '2022-11-01 12:00:00',
+--         'A childinsh game when you are stressed , hhahahha',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         'ACTION',
+--         14.99,
+--         '2132153f-7dd0-455a-a26c-963df4ea6ec0'
+--     ),
+--     (
+--         '905b41b8-d830-45dc-b1fc-0a4f8885ac4a',
+--         3,
+--         '2022-11-01 12:05:00',
+--         'A childinsh game when you are stressed , hhahahha',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         'ACTION',
+--         14.99,
+--         'fc093084-4faa-40ea-9295-bf5ae4e6e092'
+--     );
+--
+--
+-- INSERT INTO jpa_achievements (
+--     id, game_id, game_name, name, description, criteria, reward_points
+-- )
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         '30 seconds 15 hits',
+--         'Win your first game of HelloWorld.',
+--         '{
+--             "criteria": [
+--                 {"key": "hits", "operator": ">=", "value": 15},
+--                 {"key": "duration", "operator": "<=", "value": 30}
+--             ]
+--         }',
+--         10
+--     );
+--
+-- INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586', -- ID
+--         '30 seconds 15 hits', -- Name
+--         'HelloWorld', -- Game Name
+--         'Win your first game of HelloWorld.', -- Description
+--         10 -- Points
+--     );
+--
+--
+-- INSERT INTO jpa_achievements (
+--     id, game_id, game_name, name, description, criteria, reward_points
+-- )
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         '30 seconds 25 hits',
+--         'Win your second game of HelloWorld.',
+--         '{
+--             "criteria": [
+--                 {"key": "hits", "operator": ">=", "value": 25},
+--                 {"key": "duration", "operator": "<=", "value": 30}
+--             ]
+--         }',
+--         20
+--     );
+--
+--
+-- INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586', -- ID
+--         '30 seconds 15 hits', -- Name
+--         'HelloWorld', -- Game Name
+--         'Win your second game of HelloWorld.', -- Description
+--         20 -- Points
+--     );
+--
+-- INSERT INTO jpa_achievements (
+--     id, game_id, game_name, name, description, criteria, reward_points
+-- )
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         '30 seconds 30 hits',
+--         'Win your third game of HelloWorld.',
+--         '{
+--             "criteria": [
+--                 {"key": "hits", "operator": ">=", "value": 30},
+--                 {"key": "duration", "operator": "<=", "value": 30}
+--             ]
+--         }',
+--         30
+--     );
+-- INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)
+-- VALUES
+--     (
+--         'e2eed4aa-ca7d-4e50-9e2d-41591da26586', -- ID
+--         '30 seconds 15 hits', -- Name
+--         'HelloWorld', -- Game Name
+--         'Win your third game of HelloWorld.', -- Description
+--         30 -- Points
+--     );
+--
+-- INSERT INTO game (id, game_name, routing_key, url)
+-- VALUES
+--     (
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7',
+--         'HelloWorld',
+--         'HelloWorld',
+--         'replace with the hellowords frontend url'
+--     );
+--
+--
+-- INSERT INTO player_game (player_id, game_id)
+-- VALUES
+--     (
+--         '2132153f-7dd0-455a-a26c-963df4ea6ec0',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7'
+--     ),
+--     (
+--         'fc093084-4faa-40ea-9295-bf5ae4e6e092',
+--         '9f5d5e3e-8d62-4888-8b7b-5319fae5c5f7'
+--     );
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+-- -- -- Re-enable foreign key checks
+-- SET @sql = N'';
+-- --
+-- -- -- Generate SQL to enable all constraints
+-- SELECT @sql = @sql + 'ALTER TABLE ' + QUOTENAME(TABLE_SCHEMA) + '.' + QUOTENAME(TABLE_NAME) + ' WITH CHECK CHECK CONSTRAINT ALL; '
+-- FROM INFORMATION_SCHEMA.TABLES
+-- WHERE TABLE_TYPE = 'BASE TABLE';
+-- --
+-- EXEC sp_executesql @sql;
+-- --
+-- -- -- Commit the transaction
+-- COMMIT TRANSACTION MyTransaction;
+--
+-- COMMIT;
