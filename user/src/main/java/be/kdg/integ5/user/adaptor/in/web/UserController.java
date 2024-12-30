@@ -100,7 +100,7 @@ public class UserController {
     }
 
 
-    @PostMapping("/friends-with-same-games/userId/{userId}/gameId/{gameId}")
+    @PostMapping("/friends-with-same-games")
     public ResponseEntity<Map<UUID, String>> findFriendsWithSameGames(@RequestBody UserFindFriendsWithSameGamesCommand command) {
         return ResponseEntity.ok(userFindFriendsWithSameGamesUseCase.findFriendsWithSameGames(command.userId(), command.gameId()));
     }
