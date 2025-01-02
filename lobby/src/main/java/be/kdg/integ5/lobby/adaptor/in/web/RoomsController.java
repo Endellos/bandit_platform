@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping
 @Slf4j
@@ -25,16 +27,17 @@ public class RoomsController {
 
 
     @PostMapping("/invite")
-    public ResponseEntity<Void> makeRoom(@RequestBody MakeRoomCommand command) {
+    public ResponseEntity<UUID> makeRoom(@RequestBody MakeRoomCommand command) {
         try {
-            roomCommandUseCase.createRoom(command);
+           UUID roomId =  roomCommandUseCase.createRoom(command);
+            return ResponseEntity.ok().body(roomId);
         } catch (PlayerDoesNotOwnGameException e) {
             log.error(e.getMessage());
             return new ResponseEntity<>(HttpStatus.FORBIDDEN);
         }
 
 
-        return ResponseEntity.ok().build();
+
 
     }
 

@@ -16,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -41,7 +42,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
 
 
     @Override
-    public void createRoom(MakeRoomCommand makeRoomCommand) {
+    public UUID createRoom(MakeRoomCommand makeRoomCommand) {
 //        get users and game
         Game game = gamePort.getGame(makeRoomCommand.gameId()).orElseThrow();
         Player inviter = playerDataPort.getPlayerWithOutGames(makeRoomCommand.inviterId()).orElseThrow();
@@ -59,6 +60,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
 
 //        notify invitee
         roomNotificationPort.notifyInvitee(createGameInvitationEvent(room), invitee.getId());
+        return room.getRoomId();
 
 
 

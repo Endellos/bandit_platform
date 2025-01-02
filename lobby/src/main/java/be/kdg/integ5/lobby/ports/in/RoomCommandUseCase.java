@@ -6,7 +6,7 @@ import be.kdg.integ5.lobby.commands.MakeRoomCommand;
 import java.util.UUID;
 
 public interface RoomCommandUseCase {
-    void createRoom(MakeRoomCommand makeRoomCommand);
+    UUID createRoom(MakeRoomCommand makeRoomCommand);
     void acceptInvite(AnswerInviteCommand answerInviteCommand);
     void declineInvite(AnswerInviteCommand answerInviteCommand);
 }
