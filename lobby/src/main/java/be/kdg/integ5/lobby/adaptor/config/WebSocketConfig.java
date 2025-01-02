@@ -42,8 +42,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         registry.enableSimpleBroker( "/user");  // Enable message brokers for topics
 
         registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
-
-
     }
 
     @Override
@@ -56,7 +54,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     // Custom HandshakeInterceptor to validate the origin explicitly
     private static class OriginHandshakeInterceptor extends HttpSessionHandshakeInterceptor {
 
-        public boolean beforeHandshake(HandshakeRequest request, HandshakeResponse response, WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
+        public boolean beforeHandshake(HandshakeRequest request, HandshakeResponse response,
+                                       WebSocketHandler wsHandler, Map<String, Object> attributes) throws Exception {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
 
@@ -64,7 +63,4 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 // Reject handshake if origin is not allowed
         }
     }
-
-
-
 }
