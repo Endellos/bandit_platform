@@ -36,7 +36,7 @@ public class WSRoomNotificationAdaptor implements RoomNotificationPort {
     }
 
     @Override
-    public void notifyInviteeDeclined(UUID roomId, UUID playerId) {
+    public void notifyInvitationDeclined(UUID roomId, UUID playerId) {
         messagingTemplate.convertAndSend("/user/"+playerId+"/invitation-declined", "Invitation declined");
         logger.info("Game invitation declined event sent to websocket");
     }

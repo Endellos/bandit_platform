@@ -81,4 +81,19 @@ public class Room {
     public void setRoomId(UUID roomId) {
         this.roomId = roomId;
     }
+    public Player getOtherPlayer(UUID playerId) {
+        if (playerId == null) {
+            return null; // Handle the case where playerId is null.
+        }
+        if (inviter != null && playerId.equals(inviter.getId())) {
+            return invitee;
+        } else if (invitee != null && playerId.equals(invitee.getId())) {
+            return inviter;
+        }
+        return null; // Return null if no match is found.
+    }
+    public boolean isPlayerInRoom(UUID playerId) {
+        return playerId != null && (playerId.equals(inviter.getId()) || playerId.equals(invitee.getId()));
+    }
+
 }

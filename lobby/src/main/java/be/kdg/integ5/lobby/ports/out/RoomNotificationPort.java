@@ -10,7 +10,7 @@ public interface RoomNotificationPort {
 
     void notifyInviteeAccepted(UUID roomId, UUID inviterId);
 
-    void notifyInviteeDeclined(UUID roomId, UUID playerId);
+    void notifyInvitationDeclined(UUID roomId, UUID playerId);
 
 
 }
