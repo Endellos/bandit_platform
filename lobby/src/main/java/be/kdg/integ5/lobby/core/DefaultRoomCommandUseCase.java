@@ -16,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -41,7 +42,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
 
 
     @Override
-    public void createRoom(MakeRoomCommand makeRoomCommand) {
+    public UUID createRoom(MakeRoomCommand makeRoomCommand) {
 //        get users and game
         Game game = gamePort.getGame(makeRoomCommand.gameId()).orElseThrow();
         Player inviter = playerDataPort.getPlayerWithOutGames(makeRoomCommand.inviterId()).orElseThrow();
@@ -59,6 +60,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
 
 //        notify invitee
         roomNotificationPort.notifyInvitee(createGameInvitationEvent(room), invitee.getId());
+        return room.getRoomId();
 
 
 
@@ -82,8 +84,9 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
     public void declineInvite(AnswerInviteCommand answerInviteCommand) {
         Room room = validateRoomAndInvitee(answerInviteCommand);
 
+        var otherPlayer = room.getOtherPlayer(answerInviteCommand.playerId());
         // Notify the inviter that the invitee has declined
-        roomNotificationPort.notifyInviteeDeclined(room.getRoomId(), room.getInviter().getId());
+        roomNotificationPort.notifyInvitationDeclined(room.getRoomId(), otherPlayer.getId());
 //        remove room
         roomPort.removeRoom(room.getRoomId());
     }
@@ -105,8 +108,6 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
             throw new IllegalArgumentException("Room does not exist.");
         }
 
-        // Retrieve the invitee by ID
-        Player invitee = playerDataPort.getPlayerWithOutGames(answerInviteCommand.playerId()).orElseThrow();
 
         // Check if the room is expired
         if (room.isExpired()) {
@@ -115,7 +116,7 @@ public class DefaultRoomCommandUseCase implements RoomCommandUseCase {
         }
 
         // Verify the invitee matches
-        if (!invitee.getId().equals(room.getInvitee().getId()) ) {
+        if (!room.isPlayerInRoom(answerInviteCommand.playerId()) ) {
             throw new PlayerNotInQueueException("Player is not invitee.");
         }
 
