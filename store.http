@@ -22,13 +22,13 @@ Authorization: Bearer {{access_token}}
 
 {
   "name": "clickfast",
-  "description": "Classic strategy board game",
-  "genre": "SIMULATION",
-  "price": 19.99,
+  "description": "the more you click the better you win",
+  "genre": "ACTION",
+  "price": 1.99,
   "releaseDate": "2024-01-01",
-  "rating": 4.5,
-  "ageLimit": 8,
-  "url" : "https://www.chess.com"
+  "rating": 2.3,
+  "ageLimit": 1,
+  "url" : "the url of the frontend will cme here"
 }
 
 
