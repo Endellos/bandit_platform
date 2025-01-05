@@ -47,9 +47,41 @@ Authorization: Bearer {{access_token}}
 //{"criteria":[{"key":"win","operator":"==","value":true},{"key":"misses","operator":"<=","value":0},
 //{"key":"hits","operator":">=","value":10},{"key":"duration","operator":"<=","value":250}]}
 
-{"eventHeader":{"eventID":"2f8bc317-565a-4038-98cc-6c694f6f9c71","eventType":
-    "GAME_OVER_STATISTICS_EVENT"},"eventBody":"{"matchId":"7ab62582-82db-49dc-8ba2-2f567ecdd330",
-    "game":"battleships","player1Id":"d6ff89ab-7c78-46b9-b78c-7def15eab9d4",
-    "player2Id":"cc3e99dc-fde8-404a-8ff2-d8d3837f5d83",
-    "startTime":"2024-12-02T11:13:18.8874665","endTime":"2024-12-02T11:15:03.5272672",
-    "player1MoveCounts":10,"player2MoveCounts":9,"winnerId":"d6ff89ab-7c78-46b9-b78c-7def15eab9d4"}"}
+
+###
+###
+
+POST http://localhost:8090/api/achievement/add
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "achievements": [
+    {
+      "gameName": "BattleShip",
+      "name": "First Victory",
+      "description": "Win your first game of Battleship.",
+      "criteria": [
+        { "key": "win", "operator": "==", "value": true },
+        { "key": "misses", "operator": "<=", "value": 0 },
+        { "key": "hits", "operator": ">=", "value": 1 },
+        { "key": "duration", "operator": "<=", "value": 300 }
+      ],
+      "rewardPoints": 10
+    },
+    {
+      "gameName": "BattleShip",
+      "name": "Second Victory",
+      "description": "Win your second game of Battleship.",
+      "criteria": [
+        { "key": "win", "operator": "==", "value": true },
+        { "key": "misses", "operator": "<=", "value": 2 },
+        { "key": "hits", "operator": ">=", "value": 2 },
+        { "key": "duration", "operator": "<=", "value": 400 }
+      ],
+      "rewardPoints": 20
+    }
+  ]
+}
+
+###

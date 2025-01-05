@@ -1,4 +1,5 @@
 package be.kdg.integ5.achievement.adaptor.out.db;
+import be.kdg.integ5.achievement.port.out.AchievementCreatePort;
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
 import be.kdg.integ5.achievement.port.out.AchievementLoadPort;
@@ -11,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 @Repository
 public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort,
-        AchievementsObtainedProjectionLoadPort, AchievementLoadPort {
+        AchievementsObtainedProjectionLoadPort, AchievementLoadPort, AchievementCreatePort {
 
     private final AchievementRepository achievementRepository;
     private final UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory;
@@ -82,6 +83,19 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
         jpaUserObtainedAchievementsProjectionEntity.setUserId(userId);
         userObtainedProjectedAchievementRepossitory.save(jpaUserObtainedAchievementsProjectionEntity);
 
+    }
+
+
+
+    @Override
+    public void createAchievement(Achievement achievement) {
+        JpaAchievementEntity jpaAchievementEntity = new JpaAchievementEntity();
+        jpaAchievementEntity.setGameId(achievement.getGameId());
+        jpaAchievementEntity.setGameName(achievement.getGameName());
+        jpaAchievementEntity.setCriteria(achievement.getCriteria());
+        jpaAchievementEntity.setDescription(achievement.getDescription());
+        jpaAchievementEntity.setName(achievement.getName());
+        achievementRepository.save(jpaAchievementEntity);
     }
 }
 
