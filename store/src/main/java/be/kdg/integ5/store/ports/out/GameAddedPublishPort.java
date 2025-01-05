@@ -4,4 +4,5 @@ import be.kdg.integ5.common.events.GameWasAddedEvent;
 
 public interface GameAddedPublishPort {
     void publishGameAddedEvent(final GameWasAddedEvent event);
+    void publishGameAddedForAchievementBC(final GameWasAddedEvent event);
 }

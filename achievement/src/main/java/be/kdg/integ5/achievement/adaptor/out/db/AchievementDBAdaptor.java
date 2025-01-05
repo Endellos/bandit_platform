@@ -1,9 +1,8 @@
 package be.kdg.integ5.achievement.adaptor.out.db;
+import be.kdg.integ5.achievement.domain.Game;
+import be.kdg.integ5.achievement.port.out.*;
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
-import be.kdg.integ5.achievement.port.out.AchievementLoadPort;
-import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionCreatePort;
-import be.kdg.integ5.achievement.port.out.AchievementsObtainedProjectionLoadPort;
 import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,14 +10,18 @@ import java.util.Optional;
 import java.util.UUID;
 @Repository
 public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort,
-        AchievementsObtainedProjectionLoadPort, AchievementLoadPort {
+        AchievementsObtainedProjectionLoadPort, AchievementLoadPort, AchievementCreatePort,
+        CreateGamePort, LoadGamePort {
 
     private final AchievementRepository achievementRepository;
     private final UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory;
+    private final GameRepositoryInAchievement gameRepositoryInAchievement;
 
-    public AchievementDBAdaptor(AchievementRepository achievementRepository,UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory) {
+    public AchievementDBAdaptor(AchievementRepository achievementRepository,
+                                UserObtainedProjectedAchievementRepossitory userObtainedProjectedAchievementRepossitory, GameRepositoryInAchievement gameRepositoryInAchievement) {
         this.achievementRepository = achievementRepository;
         this.userObtainedProjectedAchievementRepossitory = userObtainedProjectedAchievementRepossitory;
+        this.gameRepositoryInAchievement = gameRepositoryInAchievement;
     }
 
 
@@ -82,6 +85,41 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
         jpaUserObtainedAchievementsProjectionEntity.setUserId(userId);
         userObtainedProjectedAchievementRepossitory.save(jpaUserObtainedAchievementsProjectionEntity);
 
+    }
+
+
+
+    @Override
+    public void createAchievement(Achievement achievement) {
+        JpaAchievementEntity jpaAchievementEntity = new JpaAchievementEntity();
+        jpaAchievementEntity.setGameId(achievement.getGameId());
+        jpaAchievementEntity.setGameName(achievement.getGameName());
+        jpaAchievementEntity.setCriteria(achievement.getCriteria());
+        jpaAchievementEntity.setDescription(achievement.getDescription());
+        jpaAchievementEntity.setName(achievement.getName());
+        achievementRepository.save(jpaAchievementEntity);
+    }
+
+
+
+    @Override
+    public void createGame(String name, UUID id) {
+        JpaGameEntityInAchievement jpaGameEntityInAchievement = new JpaGameEntityInAchievement();
+        jpaGameEntityInAchievement.setName(name);
+        jpaGameEntityInAchievement.setId(id);
+        gameRepositoryInAchievement.save(jpaGameEntityInAchievement);
+    }
+
+
+    @Override
+    public Game loadGame(String gameName) {
+        Game game = new Game();
+        Optional<JpaGameEntityInAchievement> jpaGameEntityInAchievement = gameRepositoryInAchievement.findByName(gameName);
+        if (jpaGameEntityInAchievement.isPresent()) {
+            game.setId(jpaGameEntityInAchievement.get().getId());
+            game.setName(jpaGameEntityInAchievement.get().getName());
+        }
+        return game;
     }
 }
 

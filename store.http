@@ -21,15 +21,49 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "Battleship",
-  "description": "Classic strategy board game",
-  "genre": "SIMULATION",
-  "price": 19.99,
+  "name": "clickfast",
+  "description": "the more you click the better you win",
+  "genre": "ACTION",
+  "price": 1.99,
   "releaseDate": "2024-01-01",
-  "rating": 4.5,
-  "ageLimit": 8,
-  "url" : "https://www.chess.com"
+  "rating": 2.3,
+  "ageLimit": 1,
+  "url" : "the url of the frontend will cme here"
 }
+
+
+###
+
+POST http://localhost:8090/api/achievement/add
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "achievements": [
+    {
+      "gameName": "clickfast",
+      "name": "30 clicks",
+      "description": "click 30 times in 30 seconds to win this achievement.",
+      "criteria": [
+        { "key": "clicks", "operator": ">=", "value": 30 },
+        { "key": "duration", "operator": "<=", "value": 30 }
+      ],
+      "rewardPoints": 5
+    },
+    {
+      "gameName": "clickfast",
+      "name": "90 clicks",
+      "description": "click 30 times in 30 seconds to win this achievement.",
+      "criteria": [
+        { "key": "clicks", "operator": ">=", "value": 90 },
+        { "key": "duration", "operator": "<=", "value": 40 }
+      ],
+      "rewardPoints": 15
+    }
+  ]
+}
+
+###
 
 ### add url here
 

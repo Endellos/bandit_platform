@@ -16,7 +16,15 @@ public class Achievement {
     private String name;
     private String description;
     private String criteria;
-    private int winsRequired;
+//    private int winsRequired;
+
+
+    public Achievement(String gameName, String name, String description, String criteria) {
+        this.gameName = gameName;
+        this.name = name;
+        this.description = description;
+        this.criteria = criteria;
+    }
 
     public Boolean calculateIfPlayerIsWorthyOfThisAchievementOrNot(GameTerminatedEvent event) throws Exception {
 

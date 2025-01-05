@@ -21,10 +21,10 @@ Authorization: Bearer {{access_token}}
 
 {
   "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3d",
-  "username": "j2ohndoe",
-  "email": "johndoe@example.com",
-  "firstName": "John",
-  "lastName": "Doe"
+  "username": "jamesbee",
+  "email": "jamesbee@example.com",
+  "firstName": "James",
+  "lastName": "blunt"
 }
 
 ##################################################################################
@@ -37,7 +37,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3d",
-  "country": "USA",
+  "country": "Belgium",
   "birthDate": "1990-05-20",
   "gender": "MALE"
 }

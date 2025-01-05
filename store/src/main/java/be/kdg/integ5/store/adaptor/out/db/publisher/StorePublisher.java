@@ -32,4 +32,11 @@ public class StorePublisher implements GameWasBoughtPublishPort, GameAddedPublis
         final String eventRoutingKey = "store.added.game";
         template.convertAndSend(exchangeName, eventRoutingKey, event);
     }
+
+    @Override
+    public void publishGameAddedForAchievementBC(GameWasAddedEvent event) {
+        final String exchangeName = "store_exchange";
+        final String eventRoutingKey = "store.added.game.in.achievement";
+        template.convertAndSend(exchangeName, eventRoutingKey, event);
+    }
 }
