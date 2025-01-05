@@ -51,37 +51,5 @@ Authorization: Bearer {{access_token}}
 ###
 ###
 
-POST http://localhost:8090/api/achievement/add
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "achievements": [
-    {
-      "gameName": "BattleShip",
-      "name": "First Victory",
-      "description": "Win your first game of Battleship.",
-      "criteria": [
-        { "key": "win", "operator": "==", "value": true },
-        { "key": "misses", "operator": "<=", "value": 0 },
-        { "key": "hits", "operator": ">=", "value": 1 },
-        { "key": "duration", "operator": "<=", "value": 300 }
-      ],
-      "rewardPoints": 10
-    },
-    {
-      "gameName": "BattleShip",
-      "name": "Second Victory",
-      "description": "Win your second game of Battleship.",
-      "criteria": [
-        { "key": "win", "operator": "==", "value": true },
-        { "key": "misses", "operator": "<=", "value": 2 },
-        { "key": "hits", "operator": ">=", "value": 2 },
-        { "key": "duration", "operator": "<=", "value": 400 }
-      ],
-      "rewardPoints": 20
-    }
-  ]
-}
 
 ###

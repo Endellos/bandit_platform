@@ -165,6 +165,23 @@ public class RabbitMQTopology {
 
 
     @Bean
+    Queue storeAddedGameQueueForAchievement() {
+        Queue queue = new Queue("store_added_game_in_achievement_q", false);
+        amqpAdmin.declareQueue(queue);
+        return queue;
+    }
+
+    @Bean
+    Binding bindStoreExchangeToStoreAddedGameQueueForAchievement() {
+        Binding binding = BindingBuilder.bind(storeAddedGameQueueForAchievement())
+                .to(storeExchange())
+                .with("store.added.game.in.achievement");
+        amqpAdmin.declareBinding(binding);
+        return binding;
+    }
+
+
+    @Bean
     Binding bindStoreExchangeToStoreAddedGameQueue() {
         Binding binding = BindingBuilder.bind(storeAddedGameQueue())
                 .to(storeExchange())

@@ -326,6 +326,17 @@ VALUES
 );
 
 
+-- Drop the table if it exists
+DROP TABLE IF EXISTS jpa_games_in_achievement;
+
+-- Create the table
+CREATE TABLE jpa_games_in_achievement (
+                                          id VARCHAR(36) NOT NULL, -- UUID stored as a VARCHAR
+                                          name VARCHAR(255) NOT NULL UNIQUE, -- Unique constraint on the name column
+                                          PRIMARY KEY (id) -- Define the primary key
+);
+-- we need to add the battleship to this table as well
+
 
 COMMIT ;
 
