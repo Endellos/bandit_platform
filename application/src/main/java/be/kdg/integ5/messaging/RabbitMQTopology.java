@@ -130,7 +130,7 @@ public class RabbitMQTopology {
 
     @Bean
     Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
-        Binding binding = BindingBuilder.bind(userAchievedSomethingQueue())
+        Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
                 .with("user.finished.game.session.q");
         amqpAdmin.declareBinding(binding);
