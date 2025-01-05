@@ -335,8 +335,9 @@ CREATE TABLE jpa_games_in_achievement (
                                           name VARCHAR(255) NOT NULL UNIQUE, -- Unique constraint on the name column
                                           PRIMARY KEY (id) -- Define the primary key
 );
--- we need to add the battleship to this table as well
-
+INSERT INTO jpa_games_in_achievement (id, name)
+VALUES
+('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'BattleShip');
 
 COMMIT ;
 
