@@ -9,10 +9,10 @@ plugins {
 dependencies {
     implementation project(':common')
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-amqp'
-    runtimeOnly 'com.h2database:h2'
-    implementation 'com.mysql:mysql-connector-j:8.2.0'
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+//    runtimeOnly 'com.h2database:h2'
+//    implementation 'com.mysql:mysql-connector-j:8.2.0'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -22,7 +22,11 @@ dependencies {
     // add jackson
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
     implementation "org.springframework.boot:spring-boot-starter-websocket"
-    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.2.0.jre8'
+//    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.2.0.jre8'
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign:4.0.3'
+    implementation 'org.springframework.cloud:spring-cloud-circuitbreaker-resilience4j:3.0.2'
+
+
 
 
 

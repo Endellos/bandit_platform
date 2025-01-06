@@ -46,3 +46,6 @@ logging:
 # application-prod.yml
 frontend:
   url: https://localhost:5173/
+
+llm:
+    url: http://localhost:8000/

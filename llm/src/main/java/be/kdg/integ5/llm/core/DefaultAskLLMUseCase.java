@@ -1,25 +1,31 @@
 package be.kdg.integ5.llm.core;
+import be.kdg.integ5.llm.adaptor.out.web.ExternalApiClient;
+import be.kdg.integ5.llm.domain.Request;
+import be.kdg.integ5.llm.domain.Response;
 import be.kdg.integ5.llm.port.in.AskLLMUseCase;
-import be.kdg.integ5.llm.port.out.RequestCreatePort;
-import be.kdg.integ5.llm.port.out.RequestPublishPort;
+
 import be.kdg.integ5.common.events.sharedKernel.AskLLMCommand;
+import be.kdg.integ5.llm.port.out.ChatBotPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DefaultAskLLMUseCase implements AskLLMUseCase {
 
-    private final RequestCreatePort requestCreatePort;
-    private final RequestPublishPort requestPublishPort;
 
-    public DefaultAskLLMUseCase(RequestCreatePort requestCreatePort,
-                                RequestPublishPort requestPublishPort) {
-        this.requestCreatePort = requestCreatePort;
-        this.requestPublishPort = requestPublishPort;
+    private ExternalApiClient externalApiClient;
+    private final ChatBotPublisher chatBotPublisher;
+
+    public DefaultAskLLMUseCase(ExternalApiClient externalApiClient, ChatBotPublisher chatBotPublisher) {
+        this.externalApiClient = externalApiClient;
+        this.chatBotPublisher = chatBotPublisher;
     }
 
     @Override
-    public void ask(AskLLMCommand command) {
-        requestCreatePort.createRequest(command.question());
-        requestPublishPort.publish(command);
+    public String ask(AskLLMCommand command) {
+
+        Response response =externalApiClient.ask(new Request(command.question()));
+        chatBotPublisher.publish(response.getResponse(),command.userId());
+        return response.getResponse();
+
     }
 }
