@@ -107,11 +107,12 @@ public class RabbitMQTopology {
 
 
     @Bean
-    TopicExchange achievementExchange() {
-        TopicExchange exchange = new TopicExchange("achievement_exchange");
+    DirectExchange achievementExchange() {
+        DirectExchange exchange = new DirectExchange("achievement_exchange");
         amqpAdmin.declareExchange(exchange);
         return exchange;
     }
+
 
     @Bean
     Queue userAchievedSomethingQueue() {
@@ -132,7 +133,7 @@ public class RabbitMQTopology {
     Binding bindAchievementExchangeToUserFinishedGameSessionQueue() {
         Binding binding = BindingBuilder.bind(userFinishedAGameSessionQueue())
                 .to(achievementExchange())
-                .with("user.finished.game.session.q");
+                .with("user_finished_game_session");
         amqpAdmin.declareBinding(binding);
         return binding;
     }
