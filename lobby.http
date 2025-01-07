@@ -8,7 +8,7 @@ client_id=bandit-games&client_secret=&username=player1&password=password&grant_t
 %}
 
 ### Player1 Joins the lobby
-POST http://localhost:8093/api/join-lobby-queue
+POST http://localhost:8090/api/join-lobby-queue
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -19,12 +19,12 @@ Authorization: Bearer {{access_token}}
 
 
 ### Player2 Joins the lobby
-POST http://localhost:8093/api/join-lobby-queue
+POST http://localhost:8090/api/join-lobby-queue
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "gameId": "550e8400-e29b-41d4-a716-446655440000",
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
   "playerId": "20187e37-ee39-41e2-9dff-339130100048"
 }
 
@@ -34,19 +34,19 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "gameId": "550e8400-e29b-41d4-a716-446655440000",
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
   "playerId": "b4817746-a087-40b6-af8a-6504fec1b748"
 }
 
 ### Player1 invites Player2 to play BattleShip
-POST http://localhost:8093/api/invite
+POST http://localhost:8090/api/invite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
   "inviterId": "a4817746-a087-40b6-af8a-6504fec1b748",
   "inviteeId": "20187e37-ee39-41e2-9dff-339130100048",
-  "gameId": "550e8400-e29b-41d4-a716-446655440000"
+  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab"
 }
 
 
@@ -61,12 +61,12 @@ Authorization: Bearer {{access_token}}
 }
 
 ### Player1 declines the invitation
-POST http://localhost:8093/api/decline-invite
+POST http://localhost:8090/api/decline-invite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "roomId": "757827eb-4b86-4e73-b928-657155f258a0",
+  "roomId": "9c20dde1-5efa-4b8d-bdb3-d9d7481ba330",
   "playerId": "20187e37-ee39-41e2-9dff-339130100048"
 }
 

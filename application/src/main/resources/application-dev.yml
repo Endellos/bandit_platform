@@ -40,8 +40,9 @@ spring:
 
 logging:
   level:
-    org.springframework.security: DEBUG
+#    org.springframework.security: DEBUG
     org.springframework.web.socket: DEBUG
+    logging.level.org.springframework.messaging.simp: DEBUG
 
 # application-prod.yml
 frontend:

@@ -23,8 +23,8 @@ public class DefaultAskLLMUseCase implements AskLLMUseCase {
     @Override
     public String ask(AskLLMCommand command) {
 
-        Response response =externalApiClient.ask(new Request(command.question()));
-        chatBotPublisher.publish(response.getResponse(),command.userId());
+        Response response =externalApiClient.ask(new Request(command.message()));
+        chatBotPublisher.publish(response.getResponse(),command.playerId());
         return response.getResponse();
 
     }

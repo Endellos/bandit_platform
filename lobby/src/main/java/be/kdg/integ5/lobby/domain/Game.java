@@ -1,7 +1,10 @@
 package be.kdg.integ5.lobby.domain;
 
+import lombok.NoArgsConstructor;
+
 import java.util.UUID;
 
+@NoArgsConstructor
 public class Game {
     private UUID id;
 
