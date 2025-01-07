@@ -70,3 +70,5 @@ management:
 
 frontend:
   url: https://mango-sky-053dae803.4.azurestaticapps.net/
+llm:
+   url: https://platform-chatbot.azurewebsites.net
