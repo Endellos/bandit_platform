@@ -47,8 +47,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/wss")  // Endpoint for WebSocket connection
-//                .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
-                .setAllowedOrigins("*")  // Allow the frontend origin
+                .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
+//                .setAllowedOrigins("*")  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
 
@@ -61,8 +61,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             // Explicitly check if the origin is allowed
 
 //            TODO: Uncomment this code to enable the check
-            return true;
-//            return staticFrontendUrl.equals(origin); // Allow handshake
+//            return true;
+            return staticFrontendUrl.equals(origin); // Allow handshake
 //
 
 // Reject handshake if origin is not allowed
