@@ -46,12 +46,18 @@ Authorization: Bearer {{access_token}}
 #                Fetch User Information Based on User ID                         #
 ##################################################################################
 
-GET http://localhost:8090/api/user/54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3c
-
-
+GET http://localhost:8090/api/user/id/945b06c7-341b-4e07-b5de-e857d1bd052d
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+###
+
+
+GET http://localhost:8090/api/user/username/Nicolas
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
 ##################################################################################
 #                Add a Friend for the User                                       #
 ##################################################################################
@@ -91,5 +97,12 @@ Authorization: Bearer {{access_token}}
   "userId": "2132153f-7dd0-455a-a26c-963df4ea6ec0",
   "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab"
 }
+###
+
+
+GET http://localhost:8090/api/user/Nicolas
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
 
 

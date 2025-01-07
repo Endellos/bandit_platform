@@ -12,7 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -69,11 +68,18 @@ public class UserController {
 
 
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<UserDto> viewUser(@PathVariable UUID userId) {
+    @GetMapping("/id/{userId}")
+    public ResponseEntity<UserDto> viewUserById(@PathVariable UUID userId) {
         UserDto dto = userMapper.toDto(userProfileUseCase.view(userId));
         return ResponseEntity.ok(dto);
     }
+
+    @GetMapping("/username/{username}")
+    public ResponseEntity<UserDto> viewUserByUserName(@PathVariable String username) {
+        UserDto dto = userMapper.toDto(userProfileUseCase.view(username));
+        return ResponseEntity.ok(dto);
+    }
+
 
 
 

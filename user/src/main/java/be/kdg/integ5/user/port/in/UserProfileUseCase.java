@@ -4,4 +4,5 @@ import java.util.UUID;
 
 public interface UserProfileUseCase {
     User view(UUID userId);
+    User view(String username);
 }

@@ -74,6 +74,33 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
         return user;
     }
 
+    @Override
+    public User loadUser(String username) {
+        JpaUserEntity jpaUserEntity = userRepository.findByUsername(username)
+                .orElseThrow(() -> new NoSuchElementException("User with username " + username + " not found"));
+
+        List<Friend> friends = loadFriends(jpaUserEntity.getId());
+        List<UserAchievementActivity> achievementActivity = loadUserAchievements(jpaUserEntity.getId());
+        List<UserShoppingActivity> userGames = loadUserGames(jpaUserEntity.getId());
+
+        User user = new User();
+        user.setFirstName(jpaUserEntity.getFirstName());
+        user.setLastName(jpaUserEntity.getLastName());
+        user.setUserId(jpaUserEntity.getId());
+        user.setEmail(jpaUserEntity.getEmail());
+        user.setCountry(jpaUserEntity.getCountry());
+        user.setBirthDate(jpaUserEntity.getBirthDate());
+        user.setRating(jpaUserEntity.getRating());
+        user.setGamesLost(jpaUserEntity.getGamesLost());
+        user.setGamesWon(jpaUserEntity.getGamesWon());
+        user.setGender(jpaUserEntity.getGender());
+        user.setUsername(jpaUserEntity.getUsername());
+        user.setFriends(friends);
+        user.setGames(userGames);
+        user.setAchievements(achievementActivity);
+        return user;
+    }
+
 
     @Override
     public void updateDemographicData(UUID userId, String country, LocalDate birth, String gender) {

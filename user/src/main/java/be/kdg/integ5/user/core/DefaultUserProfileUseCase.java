@@ -34,6 +34,16 @@ public class DefaultUserProfileUseCase implements UserProfileUseCase {
         return user;
     }
 
+    @Override
+    public User view(String username) {
+        User user = userLoadPort.loadUser(username);
+        Map<UserShoppingActivity, List<UserAchievementActivity>> gameAchievementsMap = populateGameAchievements(user);
+        user.setGameAchievements(gameAchievementsMap);
+        user.setAchievements(null);
+        user.setGames(null);
+        return user;
+    }
+
 
     private Map<UserShoppingActivity, List<UserAchievementActivity>> populateGameAchievements(User user) {
         Map<UserShoppingActivity, List<UserAchievementActivity>> gameAchievementsMap = new HashMap<>();
