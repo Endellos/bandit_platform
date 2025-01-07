@@ -60,7 +60,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
 
-//            TODO: Uncomment this code to enable the check
+
 //            return true;
             return staticFrontendUrl.equals(origin); // Allow handshake
 //
