@@ -14,7 +14,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "gameName": "BattleShip",
-  "userId": "fc093084-4faa-40ea-9295-bf5ae4e6e036",
+  "userId": "e2ff6050-0f1e-43db-a716-e983c46ffaec",
   "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 10, \"duration\": 300}"
 }
 
