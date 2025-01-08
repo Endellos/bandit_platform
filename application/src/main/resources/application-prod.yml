@@ -8,7 +8,7 @@ spring:
     allow-bean-definition-overriding: true
   sql:
     init:
-      mode: always # Enables execution of SQL scripts in all environments
+      mode: never # Enables execution of SQL scripts in all environments
       data-locations: classpath:data-prod.sql # Ensures the application reads and executes data-prod.sql
   jpa:
     open-in-view: false

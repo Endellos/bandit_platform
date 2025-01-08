@@ -8,15 +8,16 @@ spring:
     allow-bean-definition-overriding: true
   sql:
     init:
-      mode: always
+      mode: always # Ensures SQL scripts run in all environments
+      data-locations: classpath:data-dev.sql # Path to the SQL file containing insert statements
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create
-      show-sql: true
+      ddl-auto: create # JPA will create the schema at startup
+      show-sql: true # Enable SQL logging for debugging purposes
       properties:
-        hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
-    defer-datasource-initialization: true
+        hibernate.dialect: org.hibernate.dialect.MySQL8Dialect # MySQL dialect
+    defer-datasource-initialization: true # Ensures the schema is created before executing SQL scripts
   datasource:
     url: jdbc:mysql://localhost:3306/app_db
     username: user
@@ -29,6 +30,7 @@ spring:
     password: mypassword
   config:
     additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
+
 
   security:
     oauth2:
