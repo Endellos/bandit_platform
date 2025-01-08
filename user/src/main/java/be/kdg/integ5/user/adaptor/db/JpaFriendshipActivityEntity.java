@@ -17,6 +17,7 @@ import java.util.UUID;
 public class JpaFriendshipActivityEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "id")
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
