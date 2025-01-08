@@ -33,14 +33,14 @@ security:
   oauth2:
     resourceserver:
       jwt:
-        jwk-set-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
-        issuer-uri: https://lemur-1.cloud-iam.com/auth/realms/integ5
+        jwk-set-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/certs
+        issuer-uri: https://lemur-2.cloud-iam.com/auth/realms/integ5
 
 keycloak:
   realm: integ5
-  auth-server-url: https://lemur-1.cloud-iam.com/auth
+  auth-server-url: https://lemur-2.cloud-iam.com/auth
   client-id: banditgames
-  token-url: https://lemur-1.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
+  token-url: https://lemur-2.cloud-iam.com/auth/realms/integ5/protocol/openid-connect/token
 
 logging:
   level:
