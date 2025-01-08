@@ -1,216 +1,216 @@
-USE app_db;
-
-START TRANSACTION;
-
--- Temporarily disable foreign key checks so we can drop/truncate freely
-SET FOREIGN_KEY_CHECKS = 0;
-
--- ----------------------------------------------------------------------------
--- 1) Truncate and drop all tables if they exist
--- ----------------------------------------------------------------------------
-
--- player_game
-# TRUNCATE TABLE IF EXISTS `player_game`;
-DROP TABLE IF EXISTS `player_game`;
-
--- player
-# TRUNCATE TABLE IF EXISTS `player`;
-DROP TABLE IF EXISTS `player`;
-
--- jpa_users
-# TRUNCATE TABLE IF EXISTS `jpa_users`;
-DROP TABLE IF EXISTS `jpa_users`;
-
--- jpa_user_shopping_activity
-# TRUNCATE TABLE IF EXISTS `jpa_user_shopping_activity`;
-DROP TABLE IF EXISTS `jpa_user_shopping_activity`;
-
--- jpa_user_obtained_achievements_projection
-# TRUNCATE TABLE IF EXISTS `jpa_user_obtained_achievements_projection`;
-DROP TABLE IF EXISTS `jpa_user_obtained_achievements_projection`;
-
--- jpa_user_friendship_activity
-# TRUNCATE TABLE IF EXISTS `jpa_user_friendship_activity`;
-DROP TABLE IF EXISTS `jpa_user_friendship_activity`;
-
--- jpa_user_achievement_activity
-# TRUNCATE TABLE IF EXISTS `jpa_user_achievement_activity`;
-DROP TABLE IF EXISTS `jpa_user_achievement_activity`;
-
--- jpa_responses
-# TRUNCATE TABLE IF EXISTS `jpa_responses`;
-DROP TABLE IF EXISTS `jpa_responses`;
-
--- jpa_requests
-# TRUNCATE TABLE IF EXISTS `jpa_requests`;
-DROP TABLE IF EXISTS `jpa_requests`;
-
--- jpa_games_in_achievement
-# TRUNCATE TABLE IF EXISTS `jpa_games_in_achievement`;
-DROP TABLE IF EXISTS `jpa_games_in_achievement`;
-
--- jpa_game
-# TRUNCATE TABLE IF EXISTS `jpa_game`;
-DROP TABLE IF EXISTS `jpa_game`;
-
--- jpa_achievements
-# TRUNCATE TABLE IF EXISTS `jpa_achievements`;
-DROP TABLE IF EXISTS `jpa_achievements`;
-
--- jpa_achievement_minimal_in_user
-# TRUNCATE TABLE IF EXISTS `jpa_achievement_minimal_in_user`;
-DROP TABLE IF EXISTS `jpa_achievement_minimal_in_user`;
-
--- game
-# TRUNCATE TABLE IF EXISTS `game`;
-DROP TABLE IF EXISTS `game`;
-
--- Re-enable foreign key checks
-SET FOREIGN_KEY_CHECKS = 1;
-
--- ----------------------------------------------------------------------------
--- 2) Recreate all tables
--- ----------------------------------------------------------------------------
-
-CREATE TABLE `game`(
-                       `id`         VARCHAR(36) NOT NULL,
-                       `game_name`  VARCHAR(255) NULL,
-                       `routing_key` VARCHAR(255) NULL,
-                       `url`        VARCHAR(255) NULL,
-                       PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_achievement_minimal_in_user`(
-                                                  `id`         VARCHAR(36) NOT NULL,
-                                                  `name`       VARCHAR(255) NULL,
-                                                  `game_name`  VARCHAR(255) NULL,
-                                                  `description` VARCHAR(255) NULL,
-                                                  `points`     INT NULL,
-                                                  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_achievements`(
-                                   `id`            VARCHAR(36) NOT NULL,
-                                   `game_id`       VARCHAR(36) NULL,
-                                   `game_name`     VARCHAR(255) NULL,
-                                   `name`          VARCHAR(255) NULL,
-                                   `description`   VARCHAR(255) NULL,
-                                   `criteria`      TEXT NULL,
-                                   `reward_points` INT NULL,
-                                   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_game`(
-                           `id`           VARCHAR(36) NOT NULL,
-                           `age_limit`    INT NULL,
-                           `price`        FLOAT NULL,
-                           `rating`       FLOAT NULL,
-                           `release_date` DATE NULL,
-                           `description`  VARCHAR(255) NULL,
-                           `genre`        VARCHAR(255) NULL,
-                           `name`         VARCHAR(255) NULL,
-                           `url`          VARCHAR(255) NULL,
-                           PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_games_in_achievement`(
-                                           `id`   VARCHAR(36) NOT NULL,
-                                           `name` VARCHAR(255) NOT NULL,
-                                           PRIMARY KEY (`id`),
-                                           UNIQUE KEY `UX_jpa_games_in_achievement_name` (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_requests`(
-                               `id`           VARCHAR(36) NOT NULL,
-                               `question`     TEXT NULL,
-    -- Note: SQL Server [timestamp] is a row version. Here we assume a date/time.
-                               `request_time` TIMESTAMP NOT NULL,
-                               PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_responses`(
-                                `id`           VARCHAR(36) NOT NULL,
-                                `response`     TEXT NULL,
-                                `response_time` TIMESTAMP NOT NULL,
-                                PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_user_achievement_activity`(
-                                                `activity_id` VARCHAR(36) NOT NULL,
-                                                `ach_id`      VARCHAR(36) NULL,
-                                                `ach_name`    VARCHAR(255) NULL,
-                                                `game_name`   VARCHAR(255) NULL,
-                                                `image_url`   VARCHAR(255) NULL,
-                                                `is_locked`   BIT(1) DEFAULT b'1',
-                                                `ach_points`  INT NULL,
-                                                `timestamp`   DATETIME NULL,
-                                                `player_id`   VARCHAR(36) NULL,
-                                                PRIMARY KEY (`activity_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_user_friendship_activity`(
-                                               `id`         VARCHAR(36) NOT NULL,
-                                               `invitee_id` VARCHAR(36) NULL,
-                                               `inviter_id` VARCHAR(36) NULL,
-                                               `timestamp`  DATETIME NULL,
-                                               PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_user_obtained_achievements_projection`(
-                                                            `record_id`      VARCHAR(36) NOT NULL,
-                                                            `user_id`        VARCHAR(36) NULL,
-                                                            `achievement_id` VARCHAR(36) NULL,
-                                                            `game_id`        VARCHAR(36) NULL,
-                                                            `game_name`      VARCHAR(255) NULL,
-                                                            PRIMARY KEY (`record_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_user_shopping_activity`(
-                                             `id`          VARCHAR(36) NOT NULL,
-                                             `age_limit`   INT NULL,
-                                             `date`        DATETIME NULL,
-                                             `description` VARCHAR(255) NULL,
-                                             `game_id`     VARCHAR(36) NULL,
-                                             `game_name`   VARCHAR(255) NULL,
-                                             `genre`       VARCHAR(255) NULL,
-                                             `price`       FLOAT NULL,
-                                             `user_id`     VARCHAR(36) NULL,
-                                             `gameId`      VARCHAR(36) NULL,
-                                             PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `jpa_users`(
-                            `user_id`     VARCHAR(36) NOT NULL,
-                            `birth_date`  DATE NULL,
-                            `country`     VARCHAR(255) NULL,
-                            `email`       VARCHAR(255) NULL,
-                            `first_name`  VARCHAR(255) NULL,
-                            `games_lost`  INT NULL,
-                            `games_played` INT NULL,
-                            `games_won`   INT NULL,
-                            `gender`      VARCHAR(255) NULL,
-                            `last_name`   VARCHAR(255) NULL,
-                            `rating`      FLOAT NULL,
-                            `username`    VARCHAR(255) NULL,
-                            PRIMARY KEY (`user_id`),
-                            UNIQUE KEY `UX_jpa_users_username` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `player`(
-                         `id`       VARCHAR(36) NOT NULL,
-                         `username` VARCHAR(255) NULL,
-                         PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE `player_game`(
-                              `player_id` VARCHAR(36) NOT NULL,
-                              `game_id`   VARCHAR(36) NOT NULL,
-                              PRIMARY KEY (`player_id`, `game_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-COMMIT;
-
-
+# USE app_db;
+#
+# START TRANSACTION;
+#
+# -- Temporarily disable foreign key checks so we can drop/truncate freely
+# SET FOREIGN_KEY_CHECKS = 0;
+#
+# -- ----------------------------------------------------------------------------
+# -- 1) Truncate and drop all tables if they exist
+# -- ----------------------------------------------------------------------------
+#
+# -- player_game
+# # TRUNCATE TABLE IF EXISTS `player_game`;
+# DROP TABLE IF EXISTS `player_game`;
+#
+# -- player
+# # TRUNCATE TABLE IF EXISTS `player`;
+# DROP TABLE IF EXISTS `player`;
+#
+# -- jpa_users
+# # TRUNCATE TABLE IF EXISTS `jpa_users`;
+# DROP TABLE IF EXISTS `jpa_users`;
+#
+# -- jpa_user_shopping_activity
+# # TRUNCATE TABLE IF EXISTS `jpa_user_shopping_activity`;
+# DROP TABLE IF EXISTS `jpa_user_shopping_activity`;
+#
+# -- jpa_user_obtained_achievements_projection
+# # TRUNCATE TABLE IF EXISTS `jpa_user_obtained_achievements_projection`;
+# DROP TABLE IF EXISTS `jpa_user_obtained_achievements_projection`;
+#
+# -- jpa_user_friendship_activity
+# # TRUNCATE TABLE IF EXISTS `jpa_user_friendship_activity`;
+# DROP TABLE IF EXISTS `jpa_user_friendship_activity`;
+#
+# -- jpa_user_achievement_activity
+# # TRUNCATE TABLE IF EXISTS `jpa_user_achievement_activity`;
+# DROP TABLE IF EXISTS `jpa_user_achievement_activity`;
+#
+# -- jpa_responses
+# # TRUNCATE TABLE IF EXISTS `jpa_responses`;
+# DROP TABLE IF EXISTS `jpa_responses`;
+#
+# -- jpa_requests
+# # TRUNCATE TABLE IF EXISTS `jpa_requests`;
+# DROP TABLE IF EXISTS `jpa_requests`;
+#
+# -- jpa_games_in_achievement
+# # TRUNCATE TABLE IF EXISTS `jpa_games_in_achievement`;
+# DROP TABLE IF EXISTS `jpa_games_in_achievement`;
+#
+# -- jpa_game
+# # TRUNCATE TABLE IF EXISTS `jpa_game`;
+# DROP TABLE IF EXISTS `jpa_game`;
+#
+# -- jpa_achievements
+# # TRUNCATE TABLE IF EXISTS `jpa_achievements`;
+# DROP TABLE IF EXISTS `jpa_achievements`;
+#
+# -- jpa_achievement_minimal_in_user
+# # TRUNCATE TABLE IF EXISTS `jpa_achievement_minimal_in_user`;
+# DROP TABLE IF EXISTS `jpa_achievement_minimal_in_user`;
+#
+# -- game
+# # TRUNCATE TABLE IF EXISTS `game`;
+# DROP TABLE IF EXISTS `game`;
+#
+# -- Re-enable foreign key checks
+# SET FOREIGN_KEY_CHECKS = 1;
+#
+# -- ----------------------------------------------------------------------------
+# -- 2) Recreate all tables
+# -- ----------------------------------------------------------------------------
+#
+# CREATE TABLE `game`(
+#                        `id`         VARCHAR(36) NOT NULL,
+#                        `game_name`  VARCHAR(255) NULL,
+#                        `routing_key` VARCHAR(255) NULL,
+#                        `url`        VARCHAR(255) NULL,
+#                        PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_achievement_minimal_in_user`(
+#                                                   `id`         VARCHAR(36) NOT NULL,
+#                                                   `name`       VARCHAR(255) NULL,
+#                                                   `game_name`  VARCHAR(255) NULL,
+#                                                   `description` VARCHAR(255) NULL,
+#                                                   `points`     INT NULL,
+#                                                   PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_achievements`(
+#                                    `id`            VARCHAR(36) NOT NULL,
+#                                    `game_id`       VARCHAR(36) NULL,
+#                                    `game_name`     VARCHAR(255) NULL,
+#                                    `name`          VARCHAR(255) NULL,
+#                                    `description`   VARCHAR(255) NULL,
+#                                    `criteria`      TEXT NULL,
+#                                    `reward_points` INT NULL,
+#                                    PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_game`(
+#                            `id`           VARCHAR(36) NOT NULL,
+#                            `age_limit`    INT NULL,
+#                            `price`        FLOAT NULL,
+#                            `rating`       FLOAT NULL,
+#                            `release_date` DATE NULL,
+#                            `description`  VARCHAR(255) NULL,
+#                            `genre`        VARCHAR(255) NULL,
+#                            `name`         VARCHAR(255) NULL,
+#                            `url`          VARCHAR(255) NULL,
+#                            PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_games_in_achievement`(
+#                                            `id`   VARCHAR(36) NOT NULL,
+#                                            `name` VARCHAR(255) NOT NULL,
+#                                            PRIMARY KEY (`id`),
+#                                            UNIQUE KEY `UX_jpa_games_in_achievement_name` (`name`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_requests`(
+#                                `id`           VARCHAR(36) NOT NULL,
+#                                `question`     TEXT NULL,
+#     -- Note: SQL Server [timestamp] is a row version. Here we assume a date/time.
+#                                `request_time` TIMESTAMP NOT NULL,
+#                                PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_responses`(
+#                                 `id`           VARCHAR(36) NOT NULL,
+#                                 `response`     TEXT NULL,
+#                                 `response_time` TIMESTAMP NOT NULL,
+#                                 PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_user_achievement_activity`(
+#                                                 `activity_id` VARCHAR(36) NOT NULL,
+#                                                 `ach_id`      VARCHAR(36) NULL,
+#                                                 `ach_name`    VARCHAR(255) NULL,
+#                                                 `game_name`   VARCHAR(255) NULL,
+#                                                 `image_url`   VARCHAR(255) NULL,
+#                                                 `is_locked`   BIT(1) DEFAULT b'1',
+#                                                 `ach_points`  INT NULL,
+#                                                 `timestamp`   DATETIME NULL,
+#                                                 `player_id`   VARCHAR(36) NULL,
+#                                                 PRIMARY KEY (`activity_id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_user_friendship_activity`(
+#                                                `id`         VARCHAR(36) NOT NULL,
+#                                                `invitee_id` VARCHAR(36) NULL,
+#                                                `inviter_id` VARCHAR(36) NULL,
+#                                                `timestamp`  DATETIME NULL,
+#                                                PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_user_obtained_achievements_projection`(
+#                                                             `record_id`      VARCHAR(36) NOT NULL,
+#                                                             `user_id`        VARCHAR(36) NULL,
+#                                                             `achievement_id` VARCHAR(36) NULL,
+#                                                             `game_id`        VARCHAR(36) NULL,
+#                                                             `game_name`      VARCHAR(255) NULL,
+#                                                             PRIMARY KEY (`record_id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_user_shopping_activity`(
+#                                              `id`          VARCHAR(36) NOT NULL,
+#                                              `age_limit`   INT NULL,
+#                                              `date`        DATETIME NULL,
+#                                              `description` VARCHAR(255) NULL,
+#                                              `game_id`     VARCHAR(36) NULL,
+#                                              `game_name`   VARCHAR(255) NULL,
+#                                              `genre`       VARCHAR(255) NULL,
+#                                              `price`       FLOAT NULL,
+#                                              `user_id`     VARCHAR(36) NULL,
+#                                              `gameId`      VARCHAR(36) NULL,
+#                                              PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `jpa_users`(
+#                             `user_id`     VARCHAR(36) NOT NULL,
+#                             `birth_date`  DATE NULL,
+#                             `country`     VARCHAR(255) NULL,
+#                             `email`       VARCHAR(255) NULL,
+#                             `first_name`  VARCHAR(255) NULL,
+#                             `games_lost`  INT NULL,
+#                             `games_played` INT NULL,
+#                             `games_won`   INT NULL,
+#                             `gender`      VARCHAR(255) NULL,
+#                             `last_name`   VARCHAR(255) NULL,
+#                             `rating`      FLOAT NULL,
+#                             `username`    VARCHAR(255) NULL,
+#                             PRIMARY KEY (`user_id`),
+#                             UNIQUE KEY `UX_jpa_users_username` (`username`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `player`(
+#                          `id`       VARCHAR(36) NOT NULL,
+#                          `username` VARCHAR(255) NULL,
+#                          PRIMARY KEY (`id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# CREATE TABLE `player_game`(
+#                               `player_id` VARCHAR(36) NOT NULL,
+#                               `game_id`   VARCHAR(36) NOT NULL,
+#                               PRIMARY KEY (`player_id`, `game_id`)
+# ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+#
+# COMMIT;
+#
+#
 
 
 

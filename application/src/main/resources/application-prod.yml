@@ -8,15 +8,16 @@ spring:
     allow-bean-definition-overriding: true
   sql:
     init:
-      mode: never
+      mode: always # Enables execution of SQL scripts in all environments
+      data-locations: classpath:data-prod.sql # Ensures the application reads and executes data-prod.sql
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none
+      ddl-auto: update # Avoid recreating or dropping schema automatically
       show-sql: false
       properties:
-        hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
-    defer-datasource-initialization: true
+        hibernate.dialect: org.hibernate.dialect.SQLServerDialect
+    defer-datasource-initialization: false # Ensures SQL scripts run after schema initialization
   datasource:
     url: jdbc:sqlserver://spring-db-server.database.windows.net:1433;database=springdb
     username: user@spring-db-server
@@ -71,4 +72,4 @@ management:
 frontend:
   url: https://mango-sky-053dae803.4.azurestaticapps.net/
 llm:
-   url: https://platform-chatbot.azurewebsites.net
+  url: https://platform-chatbot.azurewebsites.net
