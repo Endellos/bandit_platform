@@ -1,25 +1,33 @@
 package be.kdg.integ5.llm.core;
+
+import be.kdg.integ5.llm.domain.Request;
+import be.kdg.integ5.llm.domain.Response;
 import be.kdg.integ5.llm.port.in.AskLLMUseCase;
-import be.kdg.integ5.llm.port.out.RequestCreatePort;
-import be.kdg.integ5.llm.port.out.RequestPublishPort;
+
 import be.kdg.integ5.common.events.sharedKernel.AskLLMCommand;
+import be.kdg.integ5.llm.port.out.AskLlmPort;
+import be.kdg.integ5.llm.port.out.ChatBotPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DefaultAskLLMUseCase implements AskLLMUseCase {
 
-    private final RequestCreatePort requestCreatePort;
-    private final RequestPublishPort requestPublishPort;
 
-    public DefaultAskLLMUseCase(RequestCreatePort requestCreatePort,
-                                RequestPublishPort requestPublishPort) {
-        this.requestCreatePort = requestCreatePort;
-        this.requestPublishPort = requestPublishPort;
+    private final AskLlmPort askLlmPort;
+    private final ChatBotPublisher chatBotPublisher;
+
+    public DefaultAskLLMUseCase(AskLlmPort askLlmPort, ChatBotPublisher chatBotPublisher) {
+        this.askLlmPort = askLlmPort;
+        this.chatBotPublisher = chatBotPublisher;
     }
 
+
     @Override
-    public void ask(AskLLMCommand command) {
-        requestCreatePort.createRequest(command.question());
-        requestPublishPort.publish(command);
+    public String ask(AskLLMCommand command) {
+
+        Response response = askLlmPort.askLlm(new Request(command.message()));
+        chatBotPublisher.publish(response.getResponse(), command.playerId());
+        return response.getResponse();
+
     }
 }

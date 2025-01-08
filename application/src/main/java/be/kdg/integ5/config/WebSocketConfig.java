@@ -1,4 +1,4 @@
-package be.kdg.integ5.lobby.adaptor.config;
+package be.kdg.integ5.config;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.websocket.HandshakeResponse;
@@ -27,7 +27,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     private Logger logger = LoggerFactory.getLogger(WebSocketConfig.class);
 
     @Value("${frontend.url}")
-    private  String frontendUrl;
+    private String frontendUrl;
 
     private static String staticFrontendUrl;
 
@@ -39,7 +39,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker( "/user");  // Enable message brokers for topics
+        registry.enableSimpleBroker("/user");  // Enable message brokers for topics
 
         registry.setApplicationDestinationPrefixes("/app");  // Prefix for messages from clients to the server
     }
@@ -48,6 +48,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/wss")  // Endpoint for WebSocket connection
                 .setAllowedOrigins(frontendUrl)  // Allow the frontend origin
+//                .setAllowedOrigins("*")  // Allow the frontend origin
                 .addInterceptors(new OriginHandshakeInterceptor()); // Custom HandshakeInterceptor
     }
 
@@ -59,7 +60,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             String origin = request.getHeaders().get("Origin").get(0);
             // Explicitly check if the origin is allowed
 
+
+//            return true;
             return staticFrontendUrl.equals(origin); // Allow handshake
+//
+
 // Reject handshake if origin is not allowed
         }
     }
