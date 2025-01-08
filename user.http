@@ -67,8 +67,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "userId": "54ef8a21-7d4a-4e92-b8d3-768b4b5e8c3c",
-  "friendId": "123e4567-e89b-12d3-a456-426614174003"
+  "userId": "945b06c7-341b-4e07-b5de-e857d1bd052d",
+  "friendId": "e2ff6050-0f1e-43db-a716-e983c46ffaec"
 }
 
 ##################################################################################
