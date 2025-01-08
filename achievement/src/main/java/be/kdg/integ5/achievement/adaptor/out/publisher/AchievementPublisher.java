@@ -14,6 +14,10 @@ public class AchievementPublisher implements AchievementImmedietelyObtainedByUse
 
     @Override
     public void publishUserAchievedSomethingEvent(final UserAchievedSomethingEvent event) {
+        // log the class and the function name and the event
+        System.out.println("Class: " + this.getClass().getName());
+        System.out.println("Function: " + Thread.currentThread().getStackTrace()[1].getMethodName());
+        System.out.println("Event: " + event);
         final String exchangeName = "achievement_exchange";
         final String eventRoutingKey = "user.achieved.something";
         template.convertAndSend(exchangeName, eventRoutingKey, event);

@@ -95,6 +95,14 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
 
     @Override
     public void createAchievementsObtainedProjection(UUID achievementId, UUID gameId, UUID userId, String gameName) {
+        // log the class the function and the parameters
+        log.info("Class: " + this.getClass().getName());
+        log.info("Function: " + Thread.currentThread().getStackTrace()[1].getMethodName());
+        log.info("AchievementId: " + achievementId);
+        log.info("GameId: " + gameId);
+        log.info("UserId: " + userId);
+        log.info("GameName: " + gameName);
+
         JpaUserObtainedAchievementsProjectionEntity jpaUserObtainedAchievementsProjectionEntity = new JpaUserObtainedAchievementsProjectionEntity();
         jpaUserObtainedAchievementsProjectionEntity.setAchievementId(achievementId);
         jpaUserObtainedAchievementsProjectionEntity.setGameId(gameId);

@@ -30,6 +30,11 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
 
     @Override
     public void evaluateUserAchievements(GameTerminatedEvent event) throws Exception {
+        //log the class and the function name and the event
+        log.info("Class: " + this.getClass().getName());
+        log.info("Function: " + Thread.currentThread().getStackTrace()[1].getMethodName());
+        log.info("Event: " + event);
+
 
         List<Achievement> achievements = achievementLoadPort.loadAchievementForGame(event.gameName());
         log.info("Achievements: " + achievements);
@@ -49,8 +54,6 @@ public class DefaultAchievementEvaluationForUserFinishedGameUseCase implements A
 
                 AchievementObtainedProjection achievementObtainedProjection = achievementsObtainedProjectionLoadPort.loadAchievementsObtainedProjection(achievementId, event.userId());
                 log.info("AchievementObtainedProjection single each: " + achievementObtainedProjection);
-//                List<AchievementObtainedProjection> achievementsObtainedProjections = achievementsObtainedProjectionLoadPort.loadAllAchievementsObtainedProjection(event.userId(), gameName, achievementId);
-//                log.info("AchievementsObtainedProjections: " + achievementsObtainedProjections);
 
                 if (achievementObtainedProjection.getRecordId() == null) {
                     achievementsObtainedProjectionCreatePort.createAchievementsObtainedProjection(achievementId, gameId, event.userId(), gameName);

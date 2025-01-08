@@ -34,6 +34,9 @@ public class UserListener {
 
     @RabbitListener(queues = "user_achieved_something_q")
     public void handleUserAchievedSomethingEvent(UserAchievedSomethingEvent event) {
+        //log the class and the function name and the event
+        log.info("Class: " + this.getClass().getName());
+        log.info("Function: " + Thread.currentThread().getStackTrace()[1].getMethodName());
         log.info("Received UserAchievedSomethingEvent: {}", event);
         userAchievedUseCase.userAchieved(event);
     }
@@ -46,3 +49,7 @@ public class UserListener {
 //        // i need a usecase here that is going to
 //    }
 }
+//
+//{"eventHeader":{"eventID":"decdf4be-9203-4d30-8a9a-f732f840cfc5","eventType":"GAME_OVER_PLAYER_ACHIEVEMENT_EVENT"},
+//        "eventBody":"{"sessionId":"20187e37-ee39-41e2-9dff-339130100048","gameName":"BattleShip",
+//        "playerId":"945b06c7-341b-4e07-b5de-e857d1bd052d","userPerformance":{"win":true,"misses":0,"hits":10,"duration":12}}"}

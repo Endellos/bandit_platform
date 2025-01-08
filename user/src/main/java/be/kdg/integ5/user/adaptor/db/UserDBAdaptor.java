@@ -150,6 +150,11 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
 
     @Override
     public void createAchievementForUser(UUID userId, UUID achievementId, String achievementName, int points, String timestamp, String gameName) {
+        // log the class and the function name and the event
+        System.out.println("Class: " + this.getClass().getName());
+        System.out.println("Function: " + Thread.currentThread().getStackTrace()[1].getMethodName());
+
+
         JpaAchievementActivityEntity jpaAchievementActivityEntity = new JpaAchievementActivityEntity();
 
         jpaAchievementActivityEntity.setUserId(userId);
