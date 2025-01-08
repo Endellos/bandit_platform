@@ -3,6 +3,8 @@ package be.kdg.integ5.lobby.adaptor.out.db.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.sql.Types;
 import java.util.Set;
@@ -24,6 +26,7 @@ public class PlayerJpaEntity {
             inverseJoinColumns = @JoinColumn(name = "game_id")
     )
     @JsonIgnore
+//    @OnDelete(action = OnDeleteAction.SET_DEFAULT)
     Set<GameJpaEntity> ownedGames;
 
     public UUID getId() {

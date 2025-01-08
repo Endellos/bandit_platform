@@ -329,9 +329,16 @@ VALUES
     ('2132153f-7dd0-455a-a26c-963df4ea6ec0', 'hamed'),
     ('fc093084-4faa-40ea-9295-bf5ae4e6e092', 'nicolas');
 
-INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)
-VALUES
-    ('7d29cd1b-23ac-41cb-8ca2-ce43b509c287', 'First Victory', 'BattleShip', 'Win your first game of Battleship.', 10);
+INSERT INTO game (id, game_name, routing_key, url)
+Values ('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'BattleShip', 'battleship', 'https://gray-pond-06ad62603.4.azurestaticapps.net');
+
+Insert into player_game (player_id, game_id)
+values ('2132153f-7dd0-455a-a26c-963df4ea6ec0', '1a2b3c4d-5678-90ab-cdef-1234567890ab'),
+       ('fc093084-4faa-40ea-9295-bf5ae4e6e092', '1a2b3c4d-5678-90ab-cdef-1234567890ab');
+
+# INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)
+# VALUES
+#     ('7d29cd1b-23ac-41cb-8ca2-ce43b509c287', 'First Victory', 'BattleShip', 'Win your first game of Battleship.', 10);
 
 INSERT INTO jpa_achievements (id, game_id, game_name, name, description, criteria, reward_points)
 VALUES

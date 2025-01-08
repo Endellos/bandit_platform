@@ -13,7 +13,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create # JPA will create the schema at startup
+      ddl-auto: create-drop # JPA will create the schema at startup
       show-sql: true # Enable SQL logging for debugging purposes
       properties:
         hibernate.dialect: org.hibernate.dialect.MySQL8Dialect # MySQL dialect
