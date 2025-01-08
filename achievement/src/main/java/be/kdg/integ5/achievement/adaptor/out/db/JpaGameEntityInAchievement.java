@@ -7,7 +7,6 @@ import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
 import java.sql.Types;
 import java.util.UUID;
-
 @Data
 @Entity
 @Table(name = "jpa_games_in_achievement")
@@ -17,7 +16,6 @@ public class JpaGameEntityInAchievement {
     @JdbcTypeCode(Types.VARCHAR)
     private UUID id;
 
-    @Column(name = "name", unique = true)
+    @Column(name = "name")
     private String name;
-
 }
