@@ -8,12 +8,12 @@ spring:
     allow-bean-definition-overriding: true
   sql:
     init:
-      mode: always # Enables execution of SQL scripts in all environments
+      mode: never # Enables execution of SQL scripts in all environments
       data-locations: classpath:data-prod.sql # Ensures the application reads and executes data-prod.sql
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create-drop # Avoid recreating or dropping schema automatically
+      ddl-auto: update # Avoid recreating or dropping schema automatically
       show-sql: false
       properties:
         hibernate.dialect: org.hibernate.dialect.SQLServerDialect
