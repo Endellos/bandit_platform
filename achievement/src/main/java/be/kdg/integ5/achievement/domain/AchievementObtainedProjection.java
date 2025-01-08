@@ -15,11 +15,4 @@ public class AchievementObtainedProjection {
     private UUID achievementId;
     private UUID gameId;
     private String gameName;
-
-    public AchievementObtainedProjection(UUID recordId, UUID userId, UUID achievementId, UUID gameId) {
-        this.recordId = recordId;
-        this.userId = userId;
-        this.achievementId = achievementId;
-        this.gameId = gameId;
-    }
 }

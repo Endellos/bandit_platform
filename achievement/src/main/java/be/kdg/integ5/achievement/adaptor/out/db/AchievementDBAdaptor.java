@@ -71,8 +71,9 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
                 userObtainedAchievementsProjectionEntity.getRecordId(),
                 userObtainedAchievementsProjectionEntity.getUserId(),
                 userObtainedAchievementsProjectionEntity.getAchievementId(),
-                userObtainedAchievementsProjectionEntity.getGameId()
-        )).orElse(new AchievementObtainedProjection(null, null, null, null));
+                userObtainedAchievementsProjectionEntity.getGameId(),
+                userObtainedAchievementsProjectionEntity.getGameName()
+        )).orElse(new AchievementObtainedProjection(null, null, null, null, null));
 
     }
 
