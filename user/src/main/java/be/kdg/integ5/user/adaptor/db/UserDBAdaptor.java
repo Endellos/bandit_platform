@@ -160,7 +160,7 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
         jpaAchievementActivityEntity.setGameName(gameName);
         jpaAchievementActivityEntity.setGameName(gameName);
         jpaAchievementActivityEntity.setImageUrl("https://www.pixels.com");// this is just a placeholder for this project scope
-        jpaAchievementActivityEntity.setLocked(false);
+//        jpaAchievementActivityEntity.setLocked(false);
         achievementActivityRepository.save(jpaAchievementActivityEntity);
     }
 
