@@ -1,8 +1,11 @@
 package be.kdg.integ5.achievement.domain;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.UUID;
 @AllArgsConstructor
+@NoArgsConstructor
 @Data
 public class AchievementObtainedProjection {
     // when a user achieve an achievement it the associateion is recorded here in this table so that we dont have to

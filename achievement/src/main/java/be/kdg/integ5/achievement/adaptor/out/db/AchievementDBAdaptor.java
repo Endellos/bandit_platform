@@ -3,11 +3,13 @@ import be.kdg.integ5.achievement.domain.Game;
 import be.kdg.integ5.achievement.port.out.*;
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.achievement.domain.AchievementObtainedProjection;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+@Slf4j
 @Repository
 public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreatePort,
         AchievementsObtainedProjectionLoadPort, AchievementLoadPort, AchievementCreatePort,
@@ -61,9 +63,10 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
 
 
     @Override
-    public AchievementObtainedProjection loadAchievementsObtainedProjection(UUID achievementId, UUID gameId, UUID userId) {
+    public AchievementObtainedProjection loadAchievementsObtainedProjection(UUID achievementId,  UUID userId) {
         Optional<JpaUserObtainedAchievementsProjectionEntity> jpaUserObtainedAchievementsProjectionEntity =
-                userObtainedProjectedAchievementRepossitory.findByAchievementIdAndGameIdAndUserId(achievementId, gameId, userId);
+                userObtainedProjectedAchievementRepossitory.findByAchievementIdAndUserId(achievementId, userId);
+        log.info("AchievementObtainedProjection: " + jpaUserObtainedAchievementsProjectionEntity);
         return jpaUserObtainedAchievementsProjectionEntity.map(userObtainedAchievementsProjectionEntity -> new AchievementObtainedProjection(
                 userObtainedAchievementsProjectionEntity.getRecordId(),
                 userObtainedAchievementsProjectionEntity.getUserId(),
@@ -73,16 +76,30 @@ public class AchievementDBAdaptor implements AchievementsObtainedProjectionCreat
 
     }
 
-
-
+    @Override
+    public List<AchievementObtainedProjection> loadAllAchievementsObtainedProjection(UUID userId, String gameName, UUID achievementId) {
+        List<JpaUserObtainedAchievementsProjectionEntity> jpaUserObtainedAchievementsProjectionEntities =
+                userObtainedProjectedAchievementRepossitory.findAllByAchievementIdAndGameNameAndUserId(achievementId, gameName, userId);
+        List<AchievementObtainedProjection> achievementObtainedProjections = new ArrayList<>();
+        for (JpaUserObtainedAchievementsProjectionEntity jpaUserObtainedAchievementsProjectionEntity : jpaUserObtainedAchievementsProjectionEntities) {
+            AchievementObtainedProjection achievementObtainedProjection = new AchievementObtainedProjection();
+            achievementObtainedProjection.setRecordId(jpaUserObtainedAchievementsProjectionEntity.getRecordId());
+            achievementObtainedProjection.setUserId(jpaUserObtainedAchievementsProjectionEntity.getUserId());
+            achievementObtainedProjection.setAchievementId(jpaUserObtainedAchievementsProjectionEntity.getAchievementId());
+            achievementObtainedProjection.setGameId(jpaUserObtainedAchievementsProjectionEntity.getGameId());
+            achievementObtainedProjections.add(achievementObtainedProjection);
+        }
+        return achievementObtainedProjections;
+    }
 
 
     @Override
-    public void createAchievementsObtainedProjection(UUID achievementId, UUID gameId, UUID userId) {
+    public void createAchievementsObtainedProjection(UUID achievementId, UUID gameId, UUID userId, String gameName) {
         JpaUserObtainedAchievementsProjectionEntity jpaUserObtainedAchievementsProjectionEntity = new JpaUserObtainedAchievementsProjectionEntity();
         jpaUserObtainedAchievementsProjectionEntity.setAchievementId(achievementId);
         jpaUserObtainedAchievementsProjectionEntity.setGameId(gameId);
         jpaUserObtainedAchievementsProjectionEntity.setUserId(userId);
+        jpaUserObtainedAchievementsProjectionEntity.setGameName(gameName);
         userObtainedProjectedAchievementRepossitory.save(jpaUserObtainedAchievementsProjectionEntity);
 
     }

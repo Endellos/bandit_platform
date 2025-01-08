@@ -13,9 +13,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "gameId": "1a2b3c4d-5678-90ab-cdef-1234567890ab",
-  "userId": "123e4567-e89b-12d3-a456-426614174001",
-  "sessionId": "123e4567-e89b-12d3-a456-426614174009",
+  "gameName": "BattleShip",
+  "userId": "fc093084-4faa-40ea-9295-bf5ae4e6e093",
   "userPerformance": "{\"win\": true, \"misses\": 0, \"hits\": 10, \"duration\": 300}"
 }
 

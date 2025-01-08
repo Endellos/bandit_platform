@@ -8,7 +8,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@EqualsAndHashCode(of = "achievementId")
+@EqualsAndHashCode(of = { "achievementId", "userId", "gameName" })
 public class UserAchievementActivity {
     private UUID userId;
     private UUID achievementId;

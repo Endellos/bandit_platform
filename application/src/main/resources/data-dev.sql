@@ -114,7 +114,9 @@ CREATE TABLE jpa_user_obtained_achievements_projection (
 record_id VARCHAR(36) PRIMARY KEY,
 user_id VARCHAR(36),
 achievement_id VARCHAR(36),
-game_id VARCHAR(36)
+game_id VARCHAR(36),
+game_name VARCHAR(255)
+
 );
 
 DROP TABLE IF EXISTS jpa_responses;
@@ -283,7 +285,7 @@ VALUES
 'First Victory', -- Achievement Name
 'BattleShip', -- Game Name
 'https://example.com/first-victory.png', -- Image URL
-1, -- Is Locked
+0, -- Is Locked
 10, -- Achievement Points
 '2024-12-26 12:00:00', -- Timestamp
 '2132153f-7dd0-455a-a26c-963df4ea6ec0' -- Player ID (Hamed)
@@ -294,25 +296,27 @@ VALUES
 'First Victory', -- Achievement Name
 'BattleShip', -- Game Name
 'https://example.com/first-victory.png', -- Image URL
-1, -- Is Locked
+0, -- Is Locked
 10, -- Achievement Points
 '2024-12-26 12:05:00', -- Timestamp
 'fc093084-4faa-40ea-9295-bf5ae4e6e092' -- Player ID (Nicolas)
 );
 
-INSERT INTO jpa_user_obtained_achievements_projection (record_id, user_id, achievement_id, game_id)
+INSERT INTO jpa_user_obtained_achievements_projection (record_id, user_id, achievement_id, game_id, game_name)
 VALUES
 (
 'f46c4e27-d4fa-41d1-af6f-9ed60bfcca10', -- Record ID
 '2132153f-7dd0-455a-a26c-963df4ea6ec0', -- User ID (Hamed)
 '7d29cd1b-23ac-41cb-8ca2-ce43b509c287', -- Achievement ID
-'1a2b3c4d-5678-90ab-cdef-1234567890ab'  -- Game ID
+'1a2b3c4d-5678-90ab-cdef-1234567890ab',
+'BattleShip'
 ),
 (
 '05ca85c0-2d98-4212-8482-7539384b28ef', -- Record ID
 'fc093084-4faa-40ea-9295-bf5ae4e6e092', -- User ID (Nicolas)
 '7d29cd1b-23ac-41cb-8ca2-ce43b509c287', -- Achievement ID
-'1a2b3c4d-5678-90ab-cdef-1234567890ab'  -- Game ID
+'1a2b3c4d-5678-90ab-cdef-1234567890ab',
+'BattleShip'
 );
 
 INSERT INTO jpa_achievement_minimal_in_user (id, name, game_name, description, points)

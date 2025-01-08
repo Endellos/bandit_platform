@@ -15,11 +15,17 @@ public class JpaUserObtainedAchievementsProjectionEntity {
     private UUID recordId;
 
     @Column(name = "user_id")
+    @JdbcTypeCode(Types.VARCHAR)
     private UUID userId;
 
     @Column(name = "achievement_id")
+    @JdbcTypeCode(Types.VARCHAR)
     private UUID achievementId;
 
     @Column(name = "game_id")
+    @JdbcTypeCode(Types.VARCHAR)
     private UUID gameId;
+
+    @Column(name = "game_name")
+    private String gameName;
 }
