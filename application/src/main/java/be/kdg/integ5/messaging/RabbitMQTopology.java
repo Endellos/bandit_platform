@@ -129,7 +129,7 @@ public class RabbitMQTopology {
 
     @Bean
     Queue storeAddAchievementToUserMinimalTable() {
-        Queue queue = new Queue("store_added_achievement_to_user_minimal_q", false);
+        Queue queue = new Queue("store_added_achievement_to_user_minimal_q", true);
         return queue;
     }
 
