@@ -1,4 +1,4 @@
-package be.kdg.battleships.auth;
+package be.kdg.integ5.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -52,6 +52,7 @@ public class SecurityConfig {
         http.cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
 //                    config.addAllowedOrigin("http://localhost:5174");  // Allow this origin for CORS requests
+                     config.addAllowedOrigin("*");
                     config.addAllowedOriginPattern("*");
                     config.addAllowedMethod("*"); // Allow all HTTP methods
                     config.addAllowedHeader("*"); // Allow all headers
@@ -79,16 +80,16 @@ public class SecurityConfig {
 //        return source;
 //    }
 
-    @Bean
-    CorsConfigurationSource corsConfigurationSource() {
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.asList(frontendUrl));  // Allow the frontend origin
-        config.setAllowedMethods(Arrays.asList("GET", "POST", "OPTIONS", "PUT", "DELETE", "PATCH"));
-        config.setAllowedHeaders(Arrays.asList("*"));
-        source.registerCorsConfiguration("/**", config); // Apply CORS globally
-        return source;
-    }
+//    @Bean
+//    CorsConfigurationSource corsConfigurationSource() {
+//        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+//        CorsConfiguration config = new CorsConfiguration();
+//        config.setAllowedOrigins(Arrays.asList(frontendUrl));  // Allow the frontend origin
+//        config.setAllowedMethods(Arrays.asList("GET", "POST", "OPTIONS", "PUT", "DELETE", "PATCH"));
+//        config.setAllowedHeaders(Arrays.asList("*"));
+//        source.registerCorsConfiguration("/**", config); // Apply CORS globally
+//        return source;
+//    }
 
 
 }
