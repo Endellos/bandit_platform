@@ -15,30 +15,65 @@ public class RabbitMQTopology {
     // USER EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
 
+//    @Bean
+//    FanoutExchange userSignupExchange() {
+//        FanoutExchange exchange = new FanoutExchange("user_signup_exchange");
+//        return exchange;
+//    }
+//
+//    @Bean
+//    Queue userSignUpQueueToAnalytics() {
+//        Queue queue = new Queue("user_signup_analytics_q", false);
+//        return queue;
+//    }
+//
+//    @Bean
+//    Queue userSignUpQueueToLobby() {
+//        Queue queue = new Queue("user_signup_lobby_q", false);
+//        return queue;
+//    }
+//
+//    @Bean
+//    Binding bindUserSignupExchangeToQueueToLobby() {
+//        Binding binding = BindingBuilder.bind(userSignUpQueueToLobby())
+//                .to(userSignupExchange());
+//        return binding;
+//    }
+
+
     @Bean
-    FanoutExchange userSignupExchange() {
-        FanoutExchange exchange = new FanoutExchange("user_signup_exchange");
-        return exchange;
+    DirectExchange userSignupExchange() {
+        return new DirectExchange("user_signup_exchange");
     }
 
+    // Declare the first queue
     @Bean
     Queue userSignUpQueueToAnalytics() {
-        Queue queue = new Queue("user_signup_analytics_q", false);
-        return queue;
+        return new Queue("user_signup_analytics_q", false);
     }
 
+    // Declare the second queue
     @Bean
     Queue userSignUpQueueToLobby() {
-        Queue queue = new Queue("user_signup_lobby_q", false);
-        return queue;
+        return new Queue("user_signup_lobby_q", false);
     }
 
+    // Bind the first queue to the Direct Exchange with routing key "user.signup"
+    @Bean
+    Binding bindUserSignupExchangeToQueueToAnalytics() {
+        return BindingBuilder.bind(userSignUpQueueToAnalytics())
+                .to(userSignupExchange())
+                .with("user.signup");
+    }
+
+    // Bind the second queue to the Direct Exchange with routing key "user.signup"
     @Bean
     Binding bindUserSignupExchangeToQueueToLobby() {
-        Binding binding = BindingBuilder.bind(userSignUpQueueToLobby())
-                .to(userSignupExchange());
-        return binding;
+        return BindingBuilder.bind(userSignUpQueueToLobby())
+                .to(userSignupExchange())
+                .with("user.signup");
     }
+
 
     @Bean
     FanoutExchange userBuyingExchange() {
