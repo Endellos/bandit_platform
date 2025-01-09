@@ -37,6 +37,9 @@ public class JpaAchievementEntity {
     @Column(name = "criteria", columnDefinition = "NVARCHAR(MAX)")
     private String criteria;
 
+//    @Column(name = "criteria", columnDefinition = "LONGTEXT")
+//    private String criteria;
+
     @Column(name = "reward_points")
     private int rewardPoints;
 

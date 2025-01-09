@@ -4,6 +4,7 @@ import be.kdg.integ5.achievement.adaptor.out.Dtos.AchievementDTO;
 import be.kdg.integ5.achievement.adaptor.out.Dtos.AchievementMapper;
 import be.kdg.integ5.achievement.port.in.AddAchievementCommand;
 import be.kdg.integ5.achievement.port.in.AddGameAchievementUseCase;
+import be.kdg.integ5.achievement.port.out.AchievementAddPublishPort;
 import be.kdg.integ5.achievement.port.out.AchievementCreatePort;
 import be.kdg.integ5.achievement.port.out.LoadGamePort;
 import be.kdg.integ5.common.events.sharedKernel.Achievement;
@@ -20,15 +21,14 @@ public class DefaultAddGameAchievementUseCase implements AddGameAchievementUseCa
     private final AchievementMapper achievementMapper;
     private final ObjectMapper objectMapper;
     private final LoadGamePort loadGamePort;
+    private final AchievementAddPublishPort achievementAddPublishPort;
 
-    public DefaultAddGameAchievementUseCase(
-            AchievementCreatePort achievementCreatePort,
-            AchievementMapper achievementMapper,
-            ObjectMapper objectMapper, LoadGamePort loadGamePort) {
+    public DefaultAddGameAchievementUseCase(AchievementCreatePort achievementCreatePort, AchievementMapper achievementMapper, ObjectMapper objectMapper, LoadGamePort loadGamePort, AchievementAddPublishPort achievementAddPublishPort) {
         this.achievementCreatePort = achievementCreatePort;
         this.achievementMapper = achievementMapper;
         this.objectMapper = objectMapper;
         this.loadGamePort = loadGamePort;
+        this.achievementAddPublishPort = achievementAddPublishPort;
     }
 
     @Override
@@ -50,6 +50,7 @@ public class DefaultAddGameAchievementUseCase implements AddGameAchievementUseCa
                 achievement.setGameId(gameId);
 
                 achievementCreatePort.createAchievement(achievement);
+                achievementAddPublishPort.publishUserAchievedSomethingEvent(achievement);
             }
         } catch (Exception e) {
             throw new RuntimeException("Failed to process achievement objects", e);

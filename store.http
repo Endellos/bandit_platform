@@ -21,10 +21,10 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "clickfast",
-  "description": "the more you click the better you win",
+  "name": "Click Fast",
+  "description": "click more than 10 times",
   "genre": "ACTION",
-  "price": 1.99,
+  "price": 11.99,
   "releaseDate": "2024-01-01",
   "rating": 2.3,
   "ageLimit": 1,
@@ -41,24 +41,16 @@ Authorization: Bearer {{access_token}}
 {
   "achievements": [
     {
-      "gameName": "clickfast",
-      "name": "30 clicks",
-      "description": "click 30 times in 30 seconds to win this achievement.",
+      "gameName": "Click Fast",
+      "name": "10 clicks",
+      "description": "Click more than 10 times.",
       "criteria": [
-        { "key": "clicks", "operator": ">=", "value": 30 },
-        { "key": "duration", "operator": "<=", "value": 30 }
-      ],
-      "rewardPoints": 5
-    },
-    {
-      "gameName": "clickfast",
-      "name": "90 clicks",
-      "description": "click 30 times in 30 seconds to win this achievement.",
-      "criteria": [
-        { "key": "clicks", "operator": ">=", "value": 90 },
-        { "key": "duration", "operator": "<=", "value": 40 }
-      ],
-      "rewardPoints": 15
+        {
+          "key": "score",
+          "operator": ">=",
+          "value": 10
+        }
+      ]
     }
   ]
 }

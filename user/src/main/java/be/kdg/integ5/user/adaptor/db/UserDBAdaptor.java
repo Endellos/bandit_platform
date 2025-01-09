@@ -1,4 +1,5 @@
 package be.kdg.integ5.user.adaptor.db;
+import be.kdg.integ5.common.events.sharedKernel.Achievement;
 import be.kdg.integ5.user.domain.*;
 import be.kdg.integ5.user.port.out.*;
 import lombok.extern.slf4j.Slf4j;
@@ -301,5 +302,16 @@ ShoppingActivityCreatePort, AchievementActivityCreatePort, FriendLoadPort, Achie
                         jpaShoppingActivityEntity.getDate(),
                         jpaShoppingActivityEntity.getAgeLimit()))
                 .toList();
+    }
+
+    @Override
+    public void createAchievementMinimal(Achievement achievement) {
+        JpaAchievementMinimal jpaAchievementMinimal = new JpaAchievementMinimal();
+        jpaAchievementMinimal.setId(achievement.getAchievementId());
+        jpaAchievementMinimal.setName(achievement.getName());
+        jpaAchievementMinimal.setGameName(achievement.getGameName());
+        jpaAchievementMinimal.setPoints(5);
+        jpaAchievementMinimal.setDescription(achievement.getDescription());
+        achievementMinimalRepository.save(jpaAchievementMinimal);
     }
 }

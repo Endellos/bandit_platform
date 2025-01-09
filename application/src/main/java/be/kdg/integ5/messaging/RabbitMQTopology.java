@@ -5,50 +5,36 @@ import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitMQTopology {
 
-//    @Autowired
-//    private AmqpAdmin amqpAdmin;
 
     // USER EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
+
+
     @Bean
     FanoutExchange userSignupExchange() {
-        // Create a Fanout Exchange for broadcasting "user.signup" messages
         FanoutExchange exchange = new FanoutExchange("user_signup_exchange");
         return exchange;
     }
 
     @Bean
     Queue userSignUpQueueToAnalytics() {
-
         Queue queue = new Queue("user_signup_analytics_q", false);
         return queue;
     }
 
     @Bean
     Queue userSignUpQueueToLobby() {
-
         Queue queue = new Queue("user_signup_lobby_q", false);
         return queue;
     }
 
-//    @Bean
-//    Binding bindUserSignupExchangeToQueueToAnalytics() {
-//
-//        Binding binding = BindingBuilder.bind(userSignUpQueueToAnalytics())
-//                .to(userSignupExchange());
-//        amqpAdmin.declareBinding(binding);
-//        return binding;
-//    }
-
     @Bean
     Binding bindUserSignupExchangeToQueueToLobby() {
-        // Bind the second queue to the Fanout Exchange
         Binding binding = BindingBuilder.bind(userSignUpQueueToLobby())
                 .to(userSignupExchange());
         return binding;
@@ -56,45 +42,37 @@ public class RabbitMQTopology {
 
     @Bean
     FanoutExchange userBuyingExchange() {
-        // Create a Fanout Exchange for broadcasting "user.bought.game" messages
         FanoutExchange exchange = new FanoutExchange("user_buying_exchange");
         return exchange;
     }
 
     @Bean
     Queue userBoughtNewGameQueueToUser() {
-        // Queue 1 for consumer 1 (buying event)
         Queue queue = new Queue("user_bought_game_user_q", false);
         return queue;
     }
 
     @Bean
     Queue userBoughtNewGameQueueToLobby() {
-        // Queue 2 for consumer 2 (buying event)
         Queue queue = new Queue("user_bought_game_lobby_q", false);
         return queue;
     }
 
     @Bean
     Binding bindUserBuyingExchangeToQueueToUser() {
-        // Bind the first queue to the Fanout Exchange
-        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToUser())
-                .to(userBuyingExchange());
+        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToUser()).to(userBuyingExchange());
         return binding;
     }
 
     @Bean
     Binding bindUserBuyingExchangeToQueueToLobby() {
-        // Bind the second queue to the Fanout Exchange
-        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToLobby())
-                .to(userBuyingExchange());
+        Binding binding = BindingBuilder.bind(userBoughtNewGameQueueToLobby()).to(userBuyingExchange());
         return binding;
     }
 
 
 
     // ACHIEVEMENT EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
-
 
 
     @Bean
@@ -127,11 +105,12 @@ public class RabbitMQTopology {
 
     @Bean
     Binding bindAchievementExchangeToUserAchievedSomethingQueue() {
-        Binding binding = BindingBuilder.bind(userAchievedSomethingQueue())
-                .to(achievementExchange())
-                .with("user.achieved.something");
+        Binding binding = BindingBuilder.bind(userAchievedSomethingQueue()).to(achievementExchange()).with("user.achieved.something");
         return binding;
     }
+
+
+
     // STORE EXCHANGE AND QUEUE ----------------------------------------------------------------------------------
 
 
@@ -145,6 +124,19 @@ public class RabbitMQTopology {
     Queue storeAddedGameQueue() {
         Queue queue = new Queue("store_added_game_q", false);
         return queue;
+    }
+
+
+    @Bean
+    Queue storeAddAchievementToUserMinimalTable() {
+        Queue queue = new Queue("store_added_achievement_to_user_minimal_q", false);
+        return queue;
+    }
+
+    @Bean
+    Binding bindStoreExchangeToStoreAddAchievementToUserMinimalTable() {
+        Binding binding = BindingBuilder.bind(storeAddAchievementToUserMinimalTable()).to(storeExchange()).with("store.added.achievement.to.user.minimal");
+        return binding;
     }
 
 
@@ -209,11 +201,13 @@ public class RabbitMQTopology {
         return exchange;
     }
 
+
     @Bean
     Queue llmQueue() {
         Queue queue = new Queue("request_made_q", false);
         return queue;
     }
+
 
     @Bean
     Queue llmResponseQueue() {
@@ -242,6 +236,8 @@ public class RabbitMQTopology {
 
 
     // RABBIT TEMPLATE AND MESSAGE CONVERTER ----------------------------------------------------------------------------------
+
+
 
     @Bean
     RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {
