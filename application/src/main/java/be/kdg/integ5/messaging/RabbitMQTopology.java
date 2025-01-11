@@ -218,13 +218,6 @@ public class RabbitMQTopology {
 
 
 
-        @Bean
-    Binding bindLobbyExchangeToMatchMakingQueue() {
-        Binding binding = BindingBuilder.bind(lobbyQueue())
-                .to(lobbyExchange())
-                .with("game.*.matchmaking");
-        return binding;
-    }
 
 
 
